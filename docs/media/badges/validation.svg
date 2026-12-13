@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="145" height="22" viewBox="0 0 145 22" role="img" aria-label="validation · CI status" font-family='ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
+<title>validation · CI status</title>
+<rect x=".5" y=".5" width="144" height="21" rx="5" fill="#22343e" stroke="#73838a"/>
+<path d="M75 1H140q4 0 4 4v12q0 4-4 4H75Z" fill="#eceae4"/>
+<g font-size="12" text-anchor="middle"><text x="37.5" y="15" fill="#faf9f6">validation</text><text x="110.0" y="15" fill="#15282e" font-weight="600">CI status</text></g>
+</svg>
