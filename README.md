@@ -5,7 +5,7 @@
 
 [English](README.md) · [Français](README.fr.md)
 
-[![Apache-2.0](docs/media/badges/license.svg)](LICENSE) ![Built for geroscience](docs/media/badges/built-for.svg) [![React 19 · Next.js 16 · Cloudflare Workers](docs/media/badges/stack.svg)](package.json) [![Validation](docs/media/badges/validation.svg)](https://github.com/offflinerpsy/geromtology-ai-lab/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/offflinerpsy/geromtology-ai-lab)](https://github.com/offflinerpsy/geromtology-ai-lab/releases) [![Last commit](https://img.shields.io/github/last-commit/offflinerpsy/geromtology-ai-lab/cloudflare/production)](https://github.com/offflinerpsy/geromtology-ai-lab/commits/cloudflare/production/) [![Roadmap](docs/media/badges/roadmap.svg)](https://github.com/offflinerpsy/geromtology-ai-lab/issues)
+[![Apache-2.0](docs/media/badges/license.svg)](LICENSE) ![Built for geroscience](docs/media/badges/built-for.svg) [![React 19 · Next.js 16 · Cloudflare Workers](docs/media/badges/stack.svg)](package.json) [![Validation](docs/media/badges/validation.svg)](https://github.com/offflinerpsy/geromtology-ai-lab/commits/cloudflare/production) [![Release](https://img.shields.io/github/v/release/offflinerpsy/geromtology-ai-lab)](https://github.com/offflinerpsy/geromtology-ai-lab/releases) [![Last commit](https://img.shields.io/github/last-commit/offflinerpsy/geromtology-ai-lab/cloudflare/production)](https://github.com/offflinerpsy/geromtology-ai-lab/commits/cloudflare/production/) [![Roadmap](docs/media/badges/roadmap.svg)](https://github.com/offflinerpsy/geromtology-ai-lab/issues)
 
 # ProAge Atlas
 
@@ -73,6 +73,8 @@ pnpm lint
 pnpm build
 ```
 
+This repository does not use GitHub Actions. Vercel builds each pull request’s head commit and reports its status on the pull request, while Cloudflare Workers Builds validates and deploys every push to `cloudflare/production`. The four checks above run at the start of `pnpm build`, and `scripts/validate-pr.sh` runs the same checks locally and can report a commit status.
+
 Tests compare calculations with independent PhenoAge and SciPy power fixtures. They cover unit conversion, questionnaire scoring boundaries, source classification, retrieval normalization, citation checks, topic restrictions, failure handling, input limits, anonymous quotas and signed inbox access tokens.
 
 A build cannot establish clinical validity, accessibility, visual quality or frame rate. For interface changes, test real interactions on desktop and mobile. Preserve the mineral background, blue-black text, editorial typography and original green WebGL hero. Transparent canvas scenes should loop gently, pause offscreen and respect reduced motion without visible playback controls.
@@ -87,6 +89,13 @@ A build cannot establish clinical validity, accessibility, visual quality or fra
 | [#11](https://github.com/offflinerpsy/geromtology-ai-lab/issues/11) | Machine-readable exports for the Study Planner and Evidence Copilot | Export power curves with assumptions and briefs with citation metadata. |
 | [#12](https://github.com/offflinerpsy/geromtology-ai-lab/issues/12) | Study Planner sensitivity table | Compare power across effect sizes, sample sizes and dropout rates. |
 | [#13](https://github.com/offflinerpsy/geromtology-ai-lab/issues/13) | Versioned releases archived with a DOI | Archive releases on Zenodo so researchers can cite the version they used. |
+| [#21](https://github.com/offflinerpsy/geromtology-ai-lab/issues/21) | Cognitive tasks for research | Measure reaction time, digit span and Stroop interference in the browser. |
+| [#22](https://github.com/offflinerpsy/geromtology-ai-lab/issues/22) | More study designs | Plan studies comparing two proportions, testing a correlation, analysing paired measurements or assessing non-inferiority. |
+| [#23](https://github.com/offflinerpsy/geromtology-ai-lab/issues/23) | Effect sizes and multiple comparisons | Convert between effect measures and adjust p-values for multiple comparisons. |
+| [#24](https://github.com/offflinerpsy/geromtology-ai-lab/issues/24) | Published geriatric instruments | Apply Fried’s frailty criteria and score anticholinergic burden using published rules. |
+| [#25](https://github.com/offflinerpsy/geromtology-ai-lab/issues/25) | Routine laboratory calculators | Estimate glomerular filtration rate with the published CKD-EPI 2021 equation. |
+| [#26](https://github.com/offflinerpsy/geromtology-ai-lab/issues/26) | Reusable research calculations | Publish PhenoAge and Study Planner calculations as a versioned package that other projects can install and cite. |
+| [#27](https://github.com/offflinerpsy/geromtology-ai-lab/issues/27) | Automated browser tests | Test calculators, check-in exports, keyboard navigation and reduced motion without GitHub Actions. |
 
 ## Contribution and community
 
