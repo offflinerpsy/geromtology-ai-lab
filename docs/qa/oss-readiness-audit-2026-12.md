@@ -81,10 +81,10 @@ Command: `pnpm test` (exit 0) and `pnpm typecheck` (exit 0).
 | Check | Result | Status |
 | --- | --- | --- |
 | Remote branches | 20 remote branches (excluding `origin` placeholder). Newest: `cloudflare/production` and `feature/startup-seo-20261029` (2026-10-29); 8 `backup/*` branches dated 2026-09-16…2026-10-25; 4 `design/*`, 4 `feature/*` merged work | warn |
-| Files > 300 KB in tree | `pnpm-lock.yaml` (340 KB), `tsconfig.tsbuildinfo` (876 KB, tracked build artifact despite being git-ignored), `docs/hero-original.zip` (400 KB), 4 `public/images/*.webp` (312–472 KB), `public/reports/rapport-rdc-aging-project.pdf` (800 KB) | warn |
+| Files > 300 KB in tree | `pnpm-lock.yaml` (340 KB), `docs/hero-original.zip` (400 KB), 4 `public/images/*.webp` (312–472 KB), `public/reports/rapport-rdc-aging-project.pdf` (800 KB) | warn |
 | Ten largest blobs in history | `src/assets/images/mitochondrial_core_*.jpg` 1052 KB, `cellular_longevity_*.jpg` 863 KB, `rapport-rdc-aging-project.pdf` 797 KB, `proage_hero_biotech_*.jpg` 702 KB, `epigenetic_sequencer_*.jpg` 698 KB, `proage_test_kit_*.jpg` 561 KB, `cellular-inquiry-atlas.webp` 468 KB, `cellular-inquiry-transparent.webp` 461 KB, `kiryl-prashchayeu-portrait.webp` 416 KB, `docs/hero-original.zip` 397 KB | warn |
 | Commits on `cloudflare/production` | 39 | pass |
-| Tracked `node_modules`, `dist`, `.next`, `.dev.vars` | 0 (only `.dev.vars.example`, which is intended) | pass |
+| Tracked `node_modules`, `dist`, `.next`, `.dev.vars`, `*.tsbuildinfo` | 0 (only `.dev.vars.example`, which is intended; `tsconfig.tsbuildinfo` is git-ignored and not tracked on any branch) | pass |
 
 Follow-ups: remove the tracked `tsconfig.tsbuildinfo`; consider deleting merged `backup/*` and `design/*` branches once the release is accepted; large `src/assets/images/*.jpg` blobs were removed from the tree but remain in history.
 
@@ -104,9 +104,8 @@ Command: `gh api repos/offflinerpsy/geromtology-ai-lab`, `gh issue list`, `gh pr
 
 ## Follow-ups
 
-1. Add `LICENSE` so GitHub detects the licence (in progress by the hygiene worker).
-2. Remove the tracked `tsconfig.tsbuildinfo` build artifact from the repository.
-3. Confirm redistribution permission and attribution for the two third-party PDFs in `public/reports/`.
-4. Review the GSAP Standard "no charge" licence (commercial restriction on redistribution in some contexts) or replace it.
-5. Delete merged `backup/*` and `design/*` remote branches after release acceptance.
-6. Optionally note in docs that Europe PMC and Pfizer URLs return 403 to bots but are valid.
+0. Add `LICENSE` so GitHub detects the licence (in progress by the hygiene worker).
+2. Confirm redistribution permission and attribution for the two third-party PDFs in `public/reports/`.
+3. Review the GSAP Standard "no charge" licence (commercial restriction on redistribution in some contexts) or replace it.
+4. Delete merged `backup/*` and `design/*` remote branches after release acceptance.
+5. Optionally note in docs that Europe PMC and Pfizer URLs return 403 to bots but are valid.
