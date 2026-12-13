@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { gsap } from 'gsap';
+import { createNumericTween, linear, power2Out } from './motion/tween';
 
 /** Etched, sectional geometry. No photographic planes or endlessly floating props. */
 export function mountScientificScene(root: HTMLElement, canvas: HTMLCanvasElement, kind: 'cell' | 'molecule') {
@@ -89,8 +89,8 @@ export function mountScientificScene(root: HTMLElement, canvas: HTMLCanvasElemen
   const requestDraw=()=>{if(!frame&&!disposed)frame=requestAnimationFrame(draw);};
   const resize=()=>{const bounds=root.getBoundingClientRect();if(!bounds.width||!bounds.height)return;camera.aspect=bounds.width/bounds.height;camera.position.z=(kind==='cell'?10.7:10.2)*Math.max(1,1/camera.aspect*.9);camera.updateProjectionMatrix();renderer.setSize(bounds.width,bounds.height,false);requestDraw();};
   const observer=new ResizeObserver(resize);observer.observe(root);resize();
-  const entrance=gsap.to(state,{reveal:1,duration:4.2,ease:'power2.out',paused:true,onUpdate:requestDraw});
-  const loop=gsap.to(state,{phase:Math.PI*2,duration:24,ease:'none',repeat:-1,paused:true,onUpdate:requestDraw});
+  const entrance=createNumericTween({from:0,to:1,duration:4.2,ease:power2Out,paused:true,onUpdate:value=>{state.reveal=value;requestDraw();}});
+  const loop=createNumericTween({from:0,to:Math.PI*2,duration:24,ease:linear,repeat:-1,paused:true,onUpdate:value=>{state.phase=value;requestDraw();}});
   const intersection=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible){if(!document.hidden){entrance.resume();loop.resume();}requestDraw();}else {entrance.pause();loop.pause();}},{threshold:.05});intersection.observe(root);
   const visibility=()=>{if(document.hidden){entrance.pause();loop.pause();}else if(visible){entrance.resume();loop.resume();requestDraw();}};
   const scroll=()=>{if(!visible)return;const bounds=root.getBoundingClientRect();state.scroll=Math.max(-1,Math.min(1,(innerHeight/2-bounds.top-bounds.height/2)/innerHeight));requestDraw();};

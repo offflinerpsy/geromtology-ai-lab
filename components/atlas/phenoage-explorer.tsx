@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from 'react';
-import { gsap } from 'gsap';
+import { POWER3_OUT } from '@/lib/motion/tween';
 import { Download, RotateCcw } from 'lucide-react';
 import { biomarkerFields, sampleBiomarkers, convertUnits, calculatePhenoAge, validateBiomarkers, type BiomarkerKey, type BiomarkerValues, type UnitSystem } from '@/lib/phenoage';
 import { downloadJSON } from './export';
@@ -90,8 +90,11 @@ function AgeComparison({chronological,phenotypic}:{chronological:number;phenotyp
   const chronologicalX=30+(chronological-lo)/(hi-lo)*420,modelX=30+(phenotypic-lo)/(hi-lo)*420;
   useEffect(()=>{
     if(!marker.current||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    const tween=gsap.fromTo(marker.current,{attr:{cx:chronologicalX},opacity:.4},{attr:{cx:modelX},opacity:1,duration:1.1,ease:'power3.out'});
-    return()=>{tween.kill();};
+    const animation=marker.current.animate([
+      {cx:`${chronologicalX}px`,opacity:.4},
+      {cx:`${modelX}px`,opacity:1},
+    ],{duration:1100,easing:POWER3_OUT,fill:'both'});
+    return()=>{animation.cancel();};
   },[chronologicalX,modelX]);
   return <figure className="pheno-age-axis"><svg viewBox="0 0 480 110" role="img" aria-label={`Chronological age ${chronological.toFixed(1)} years; model age ${phenotypic.toFixed(1)} years`}><line x1="30" y1="50" x2="450" y2="50" stroke="currentColor" opacity=".25"/><line x1={chronologicalX} y1="25" x2={chronologicalX} y2="75" stroke="var(--workspace-ink)"/><circle ref={marker} cx={modelX} cy="50" r="6" fill="var(--workspace-accent)"/><text x="30" y="100">{lo} years</text><text x="450" y="100" textAnchor="end">{hi} years</text></svg><figcaption><span><i/>PhenoAge estimate</span><span><b/>Chronological age</span></figcaption></figure>;
 }
