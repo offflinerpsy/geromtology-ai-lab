@@ -4,17 +4,21 @@ set -euo pipefail
 usage() {
   cat <<'EOF'
 Usage:
-  scripts/validate-pr.sh <pull-request-number> [--report]
-  scripts/validate-pr.sh --branch <name> [--report]
+  scripts/validate-pr.sh <pull-request-number> [--report] [--base <branch>]
+  scripts/validate-pr.sh --branch <name> [--report] [--base <branch>]
 
-Run pnpm install --frozen-lockfile and pnpm run validate in a temporary
-worktree. With --report, publish the ci/validate-pr commit status. Branch
-reporting requires an open pull request for that branch.
+Validate a pull request (or branch) as the hosting pipelines build it: the
+head is merged into its base branch in a temporary worktree, then
+pnpm install --frozen-lockfile and the validation scripts run on the merge
+result. With --report, publish the ci/validate-pr commit status on the head.
+Branch reporting requires an open pull request for that branch. The default
+base is the pull request's base branch, or the repository default branch.
 EOF
 }
 
 pr_number=""
 branch=""
+base=""
 report=false
 
 while (($#)); do
@@ -30,6 +34,15 @@ while (($#)); do
         exit 2
       fi
       branch="$2"
+      shift 2
+      ;;
+    --base)
+      if (($# < 2)) || [[ -n "$base" ]]; then
+        echo "validate-pr: --base requires one branch name" >&2
+        usage >&2
+        exit 2
+      fi
+      base="$2"
       shift 2
       ;;
     --report)
@@ -78,13 +91,17 @@ fi
 
 pr_url=""
 if [[ -n "$pr_number" ]]; then
-  pr_data=$(gh pr view "$pr_number" --repo "$repo" --json headRefName,headRefOid,url --jq '[.headRefName, .headRefOid, .url] | @tsv')
-  IFS=$'\t' read -r branch sha pr_url <<< "$pr_data"
+  pr_data=$(gh pr view "$pr_number" --repo "$repo" --json headRefName,headRefOid,url,baseRefName --jq '[.headRefName, .headRefOid, .url, .baseRefName] | @tsv')
+  IFS=$'\t' read -r branch sha pr_url pr_base <<< "$pr_data"
+  [[ -n "$base" ]] || base="$pr_base"
 else
   sha=$(git ls-remote origin "refs/heads/$branch" | awk 'NR == 1 { print $1 }')
   if [[ -z "$sha" ]]; then
     echo "validate-pr: branch not found on origin: $branch" >&2
     exit 1
+  fi
+  if [[ -z "$base" ]]; then
+    base=$(gh repo view "$repo" --json defaultBranchRef --jq '.defaultBranchRef.name')
   fi
 fi
 
@@ -112,24 +129,56 @@ cleanup() {
 }
 trap cleanup EXIT
 
-git fetch origin "$sha"
-git worktree add --detach "$worktree_dir" "$sha"
+git fetch --quiet origin "$sha" "$base"
+git worktree add --quiet --detach "$worktree_dir" "origin/$base"
+base_sha=$(git -C "$worktree_dir" rev-parse HEAD)
 
 validation_status=0
-(
-  cd "$worktree_dir" && pnpm install --frozen-lockfile && pnpm run validate
-) || validation_status=$?
+description=""
+
+if ! git -C "$worktree_dir" merge --no-edit --no-ff "$sha" >"$temp_dir/merge.log" 2>&1; then
+  git -C "$worktree_dir" merge --abort >/dev/null 2>&1 || true
+  validation_status=1
+  description="Does not merge cleanly into $base"
+  echo "validate-pr: the head does not merge cleanly into $base:" >&2
+  sed -n '1,20p' "$temp_dir/merge.log" >&2
+else
+  script_names=$(cd "$worktree_dir" && node -e "process.stdout.write(JSON.stringify(Object.keys(require('./package.json').scripts || {})))")
+  has_script() { [[ ",$script_names," == *'"'"$1"'"'* ]]; }
+  run_cmd=""
+  if has_script validate; then
+    run_cmd="pnpm run validate"
+  else
+    for name in typecheck test lint; do
+      if has_script "$name"; then
+        run_cmd="${run_cmd:+$run_cmd && }pnpm run $name"
+      fi
+    done
+  fi
+  if [[ -z "$run_cmd" ]]; then
+    validation_status=1
+    description="No validation scripts found in package.json"
+    echo "validate-pr: no validate, typecheck, test or lint script found" >&2
+  else
+    (
+      cd "$worktree_dir" && pnpm install --frozen-lockfile && eval "$run_cmd"
+    ) || validation_status=$?
+    if ((validation_status == 0)); then
+      description="Merge into $base: validation passed ($run_cmd)"
+    else
+      description="Merge into $base: validation failed, exit $validation_status ($run_cmd)"
+    fi
+  fi
+fi
 
 if ((validation_status == 0)); then
   state="success"
-  description="Local pnpm run validate passed"
 else
   state="failure"
-  description="Local pnpm run validate failed (exit $validation_status)"
 fi
 
-printf 'validate-pr: exit_code=%d state=%s branch=%s sha=%s\n' \
-  "$validation_status" "$state" "$branch" "$sha"
+printf 'validate-pr: exit_code=%d state=%s head=%s base=%s@%s\n' \
+  "$validation_status" "$state" "$sha" "$base" "${base_sha:0:8}"
 
 if [[ "$report" == true ]]; then
   gh api "repos/$repo/statuses/$sha" --method POST \
