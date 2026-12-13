@@ -1,7 +1,16 @@
 # Rights and attribution
 
-Copyright © 2026 Alex Yarosh. All rights reserved in original ProAge Atlas product code, branding and content unless a file states otherwise.
+Copyright © 2026 Alex Yarosh.
 
-Public repository access is provided for project review and development transparency; it does not grant a general open-source license. Third-party packages remain under their own licenses. Font licenses are included in `public/fonts`; retained library styles remain subject to their upstream license.
+Original ProAge Atlas source code and documentation are licensed under the Apache License, Version 2.0 (Apache-2.0); see `LICENSE`. Contributions accepted into the repository are licensed under Apache-2.0 unless a file says otherwise.
+
+The following are excluded from this licence and remain under their own terms or all rights reserved:
+
+- The ProAge Atlas name, logo and branding.
+- The founder photograph.
+- Third-party portraits and institutional material.
+- The published reports under `public/reports/`: `rapport-rdc-aging-project.pdf` and `cote-divoire-gerontology-course-2026.pdf`.
+- Fonts under `public/fonts/`; their OFL files stay next to them.
+- npm dependencies.
 
 Scientific sources are linked and attributed in the evidence collection. Institute titles and portraits describe their institutional context; inclusion is not a claim of startup employment or endorsement. Conceptual illustrations are not experimental evidence or photographs of an Atlas facility.
