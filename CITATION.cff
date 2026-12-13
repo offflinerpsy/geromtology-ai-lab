@@ -11,7 +11,7 @@ abstract: >-
   study-power calculators, health check-ins and a source-linked AI evidence
   copilot.
 repository-code: https://github.com/offflinerpsy/geromtology-ai-lab
-url: https://github.com/offflinerpsy/geromtology-ai-lab
+url: https://gerontology.app
 license: Apache-2.0
 version: 0.1.0
 date-released: 2026-10-29
