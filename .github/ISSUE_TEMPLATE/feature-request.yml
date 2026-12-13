@@ -1,0 +1,24 @@
+name: Feature request
+description: Propose an improvement to the research workspace
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What research or product problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposed-change
+    attributes:
+      label: Proposed change
+      description: Describe the requested behavior and any relevant scientific sources, methods or limitations.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Describe any alternative approaches or workarounds.
+    validations:
+      required: false
