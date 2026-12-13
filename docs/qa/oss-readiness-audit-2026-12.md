@@ -86,7 +86,7 @@ Command: `pnpm test` (exit 0) and `pnpm typecheck` (exit 0).
 | Commits on `cloudflare/production` | 39 | pass |
 | Tracked `node_modules`, `dist`, `.next`, `.dev.vars`, `*.tsbuildinfo` | 0 (only `.dev.vars.example`, which is intended; `tsconfig.tsbuildinfo` is git-ignored and not tracked on any branch) | pass |
 
-Follow-ups: remove the tracked `tsconfig.tsbuildinfo`; consider deleting merged `backup/*` and `design/*` branches once the release is accepted; large `src/assets/images/*.jpg` blobs were removed from the tree but remain in history.
+Follow-ups: consider deleting merged `backup/*` and `design/*` branches once the release is accepted; large `src/assets/images/*.jpg` blobs were removed from the tree but remain in history.
 
 ## 7. Repository metadata (GitHub)
 
@@ -104,7 +104,7 @@ Command: `gh api repos/offflinerpsy/geromtology-ai-lab`, `gh issue list`, `gh pr
 
 ## Follow-ups
 
-0. Add `LICENSE` so GitHub detects the licence (in progress by the hygiene worker).
+1. Add `LICENSE` so GitHub detects the licence (in progress by the hygiene worker).
 2. Confirm redistribution permission and attribution for the two third-party PDFs in `public/reports/`.
 3. Review the GSAP Standard "no charge" licence (commercial restriction on redistribution in some contexts) or replace it.
 4. Delete merged `backup/*` and `design/*` remote branches after release acceptance.
