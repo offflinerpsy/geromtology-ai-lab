@@ -5,7 +5,7 @@
 
 [English](README.md) · [Français](README.fr.md)
 
-[![Apache-2.0](docs/media/badges/license.svg)](LICENSE) ![Built for geroscience](docs/media/badges/built-for.svg) [![React 19 · Next.js 16 · Cloudflare Workers](docs/media/badges/stack.svg)](package.json) [![CI](https://github.com/offflinerpsy/geromtology-ai-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/offflinerpsy/geromtology-ai-lab/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/offflinerpsy/geromtology-ai-lab)](https://github.com/offflinerpsy/geromtology-ai-lab/releases) [![Last commit](https://img.shields.io/github/last-commit/offflinerpsy/geromtology-ai-lab/cloudflare/production)](https://github.com/offflinerpsy/geromtology-ai-lab/commits/cloudflare/production/) [![Roadmap](docs/media/badges/roadmap.svg)](https://github.com/offflinerpsy/geromtology-ai-lab/issues)
+[![Apache-2.0](docs/media/badges/license.svg)](LICENSE) ![Built for geroscience](docs/media/badges/built-for.svg) [![React 19 · Next.js 16 · Cloudflare Workers](docs/media/badges/stack.svg)](package.json) [![Validation](docs/media/badges/validation.svg)](https://github.com/offflinerpsy/geromtology-ai-lab/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/offflinerpsy/geromtology-ai-lab)](https://github.com/offflinerpsy/geromtology-ai-lab/releases) [![Last commit](https://img.shields.io/github/last-commit/offflinerpsy/geromtology-ai-lab/cloudflare/production)](https://github.com/offflinerpsy/geromtology-ai-lab/commits/cloudflare/production/) [![Roadmap](docs/media/badges/roadmap.svg)](https://github.com/offflinerpsy/geromtology-ai-lab/issues)
 
 # ProAge Atlas
 
