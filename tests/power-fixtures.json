@@ -1,72 +1,322 @@
-[
-  {
-    "nA": 64,
-    "nB": 64,
-    "effect": 0.5,
-    "alpha": 0.05,
-    "expected": 0.8014595579222542
+{
+  "power": {
+    "source": {
+      "tool": "SciPy",
+      "version": "1.18.1",
+      "python": "3.12.12",
+      "command": "/tmp/proage4-scipy-venv/bin/python /tmp/proage4-generate-fixtures.py",
+      "formula": "nct.sf(t.isf(alpha/2, df), df, nc) + nct.sf(t.isf(alpha/2, df), df, -nc); the second term is the opposite rejection tail by reflection symmetry"
+    },
+    "fixtures": [
+      {
+        "id": "equal-minimum-n",
+        "nA": 2,
+        "nB": 2,
+        "effect": 0.5,
+        "alpha": 0.05,
+        "expected": 0.061507856556025045
+      },
+      {
+        "id": "equal-null-effect",
+        "nA": 10,
+        "nB": 10,
+        "effect": 0.0,
+        "alpha": 0.05,
+        "expected": 0.049999999999999954
+      },
+      {
+        "id": "equal-n20-d1",
+        "nA": 20,
+        "nB": 20,
+        "effect": 1.0,
+        "alpha": 0.05,
+        "expected": 0.8689530277239895
+      },
+      {
+        "id": "equal-n64-d05",
+        "nA": 64,
+        "nB": 64,
+        "effect": 0.5,
+        "alpha": 0.05,
+        "expected": 0.801459557922254
+      },
+      {
+        "id": "equal-n176-d03",
+        "nA": 176,
+        "nB": 176,
+        "effect": 0.3,
+        "alpha": 0.05,
+        "expected": 0.8013794435496228
+      },
+      {
+        "id": "equal-n500-d02-small-alpha",
+        "nA": 500,
+        "nB": 500,
+        "effect": 0.2,
+        "alpha": 0.001,
+        "expected": 0.4455850425637546
+      },
+      {
+        "id": "equal-high-power",
+        "nA": 300,
+        "nB": 300,
+        "effect": 0.5,
+        "alpha": 0.001,
+        "expected": 0.9974874197595099
+      },
+      {
+        "id": "equal-large-alpha",
+        "nA": 8,
+        "nB": 8,
+        "effect": 2.0,
+        "alpha": 0.1,
+        "expected": 0.9843006507156112
+      },
+      {
+        "id": "equal-large-n-low-power",
+        "nA": 10000,
+        "nB": 10000,
+        "effect": 0.02,
+        "alpha": 0.001,
+        "expected": 0.030294285155231044
+      },
+      {
+        "id": "unequal-1-to-2",
+        "nA": 32,
+        "nB": 64,
+        "effect": 0.6,
+        "alpha": 0.05,
+        "expected": 0.7831586896449217
+      },
+      {
+        "id": "unequal-1-to-3",
+        "nA": 24,
+        "nB": 72,
+        "effect": 0.6,
+        "alpha": 0.05,
+        "expected": 0.7121066647978573
+      },
+      {
+        "id": "unequal-1-to-3-small-alpha",
+        "nA": 40,
+        "nB": 120,
+        "effect": 0.3,
+        "alpha": 0.01,
+        "expected": 0.17110383536490187
+      },
+      {
+        "id": "unequal-3-to-1",
+        "nA": 120,
+        "nB": 40,
+        "effect": 0.4,
+        "alpha": 0.01,
+        "expected": 0.3416710350271829
+      },
+      {
+        "id": "unequal-negative-effect",
+        "nA": 25,
+        "nB": 75,
+        "effect": -0.8,
+        "alpha": 0.01,
+        "expected": 0.7965746590991344
+      },
+      {
+        "id": "unequal-high-power",
+        "nA": 25,
+        "nB": 75,
+        "effect": 1.5,
+        "alpha": 0.001,
+        "expected": 0.9987472591962674
+      },
+      {
+        "id": "unequal-low-power",
+        "nA": 2,
+        "nB": 3,
+        "effect": 0.02,
+        "alpha": 0.001,
+        "expected": 0.0010007098530857312
+      },
+      {
+        "id": "unequal-large-alpha",
+        "nA": 8,
+        "nB": 12,
+        "effect": 2.0,
+        "alpha": 0.1,
+        "expected": 0.9948357736738379
+      },
+      {
+        "id": "large-boundary-n",
+        "nA": 100000,
+        "nB": 100000,
+        "effect": 0.02,
+        "alpha": 0.05,
+        "expected": 0.9940001049325791
+      }
+    ]
   },
-  {
-    "nA": 20,
-    "nB": 20,
-    "effect": 1,
-    "alpha": 0.05,
-    "expected": 0.8689530277239897
+  "sampleSize": {
+    "source": {
+      "tool": "SciPy",
+      "version": "1.18.1",
+      "python": "3.12.12",
+      "command": "/tmp/proage4-scipy-venv/bin/python /tmp/proage4-generate-fixtures.py",
+      "method": "brentq on the continuous noncentral-t power equation, then an independent integer search with nB=max(2,ceil(nA*ratio)); recruitment=ceil(n/(1-dropout))"
+    },
+    "fixtures": [
+      {
+        "id": "equal-dropout-15",
+        "effect": 0.5,
+        "alpha": 0.05,
+        "targetPower": 0.8,
+        "ratio": 1,
+        "dropout": 0.15,
+        "nA": 64,
+        "nB": 64,
+        "recruitA": 76,
+        "recruitB": 76,
+        "achievedPower": 0.801459557922254
+      },
+      {
+        "id": "equal-d03-no-dropout",
+        "effect": 0.3,
+        "alpha": 0.05,
+        "targetPower": 0.8,
+        "ratio": 1,
+        "dropout": 0.0,
+        "nA": 176,
+        "nB": 176,
+        "recruitA": 176,
+        "recruitB": 176,
+        "achievedPower": 0.8013794435496228
+      },
+      {
+        "id": "unequal-1-to-2-dropout-20",
+        "effect": 0.5,
+        "alpha": 0.05,
+        "targetPower": 0.8,
+        "ratio": 2,
+        "dropout": 0.2,
+        "nA": 48,
+        "nB": 96,
+        "recruitA": 60,
+        "recruitB": 120,
+        "achievedPower": 0.8021395496677509
+      },
+      {
+        "id": "unequal-1-to-3-dropout-50",
+        "effect": 0.5,
+        "alpha": 0.05,
+        "targetPower": 0.8,
+        "ratio": 3,
+        "dropout": 0.5,
+        "nA": 43,
+        "nB": 129,
+        "recruitA": 86,
+        "recruitB": 258,
+        "achievedPower": 0.8060460913451892
+      },
+      {
+        "id": "equal-small-effect-power-99",
+        "effect": 0.025,
+        "alpha": 0.01,
+        "targetPower": 0.99,
+        "ratio": 1,
+        "dropout": 0.0,
+        "nA": 76902,
+        "nB": 76902,
+        "recruitA": 76902,
+        "recruitB": 76902,
+        "achievedPower": 0.9900000423009501
+      },
+      {
+        "id": "equal-power-99-alpha-001",
+        "effect": 0.5,
+        "alpha": 0.001,
+        "targetPower": 0.99,
+        "ratio": 1,
+        "dropout": 0.1,
+        "nA": 256,
+        "nB": 256,
+        "recruitA": 285,
+        "recruitB": 285,
+        "achievedPower": 0.9902606284626874
+      }
+    ]
   },
-  {
-    "nA": 176,
-    "nB": 176,
-    "effect": 0.3,
-    "alpha": 0.05,
-    "expected": 0.8013794435496229
-  },
-  {
-    "nA": 32,
-    "nB": 64,
-    "effect": 0.6,
-    "alpha": 0.05,
-    "expected": 0.7831586896449217
-  },
-  {
-    "nA": 2,
-    "nB": 2,
-    "effect": 0.5,
-    "alpha": 0.05,
-    "expected": 0.06150785655602508
-  },
-  {
-    "nA": 10,
-    "nB": 10,
-    "effect": 0,
-    "alpha": 0.05,
-    "expected": 0.05000000000000003
-  },
-  {
-    "nA": 240,
-    "nB": 120,
-    "effect": 0.4,
-    "alpha": 0.01,
-    "expected": 0.8377578538977613
-  },
-  {
-    "nA": 10000,
-    "nB": 10000,
-    "effect": 0.02,
-    "alpha": 0.001,
-    "expected": 0.030294285155228945
-  },
-  {
-    "nA": 8,
-    "nB": 12,
-    "effect": 2,
-    "alpha": 0.1,
-    "expected": 0.9948357736738379
-  },
-  {
-    "nA": 100,
-    "nB": 100,
-    "effect": 0.5,
-    "alpha": 0.05,
-    "expected": 0.9404272037724144
+  "phenoAge": {
+    "source": {
+      "tool": "Python standard library math",
+      "version": "3.12.12",
+      "command": "/tmp/proage4-scipy-venv/bin/python /tmp/proage4-generate-fixtures.py",
+      "method": "Original Gompertz probability-space equation evaluated independently with math.expm1 and math.log1p; no application code imported",
+      "coefficientTable": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5940111/#t1 — Table 1, Phenotypic aging measures and Gompertz coefficients",
+      "originalPrecision": "https://github.com/dayoonkwon/BioAge/blob/9bc4566193addc28e8b4e329a306ba6982b983d4/R/phenoage_calc.R#L109-L116 — orig=TRUE branch"
+    },
+    "fixtures": [
+      {
+        "id": "synthetic-example",
+        "values": {
+          "age": 50,
+          "albumin": 44,
+          "creatinine": 80,
+          "glucose": 5.1,
+          "crp": 1,
+          "lymphocytes": 32,
+          "mcv": 90,
+          "rdw": 13,
+          "alp": 65,
+          "wbc": 5.5
+        },
+        "expected": 41.75015731945774
+      },
+      {
+        "id": "older-panel",
+        "values": {
+          "age": 75,
+          "albumin": 38,
+          "creatinine": 115,
+          "glucose": 5.1,
+          "crp": 18,
+          "lymphocytes": 32,
+          "mcv": 90,
+          "rdw": 15.5,
+          "alp": 65,
+          "wbc": 5.5
+        },
+        "expected": 82.17952969749544
+      },
+      {
+        "id": "accepted-minimum-boundary",
+        "values": {
+          "age": 20,
+          "albumin": 1,
+          "creatinine": 1,
+          "glucose": 0.1,
+          "crp": 1e-05,
+          "lymphocytes": 0,
+          "mcv": 10,
+          "rdw": 1,
+          "alp": 1,
+          "wbc": 0.01
+        },
+        "expected": -68.49268903147231
+      },
+      {
+        "id": "fractional-inputs",
+        "values": {
+          "age": 62.5,
+          "albumin": 42.5,
+          "creatinine": 92.3,
+          "glucose": 5.7,
+          "crp": 2.4,
+          "lymphocytes": 27.5,
+          "mcv": 91.2,
+          "rdw": 13.7,
+          "alp": 72.5,
+          "wbc": 6.25
+        },
+        "expected": 61.10970310957414
+      }
+    ]
   }
-]
+}
