@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="22" viewBox="0 0 128 22" role="img" aria-label="English · Français" font-family='ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
+<title>English · Français</title>
+<rect x=".5" y=".5" width="127" height="21" rx="5" fill="#22343e" stroke="#73838a"/>
+<path d="M60 1H123q4 0 4 4v12q0 4-4 4H60Z" fill="#eceae4"/>
+<g font-size="12" text-anchor="middle"><text x="30.0" y="15" fill="#faf9f6">English</text><text x="94.0" y="15" fill="#15282e" font-weight="600">Français</text></g>
+</svg>
