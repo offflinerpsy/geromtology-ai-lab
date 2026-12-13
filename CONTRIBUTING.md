@@ -14,6 +14,8 @@ Create a feature branch from `cloudflare/production`. Keep each change reviewabl
 
 Run `pnpm typecheck`, `pnpm test` and `pnpm build`. Test changed behavior against meaningful expected outcomes rather than duplicating implementation details. Review the final diff and check that secrets, build output and personal enquiries are absent.
 
+GitHub Actions is not used in this repository. Vercel builds every pull-request head and reports a `Vercel` commit status. Cloudflare Workers Builds validates and deploys every push to `cloudflare/production`. `pnpm build` runs `pnpm typecheck`, `pnpm test` and `pnpm lint` before the application build, so all four checks gate the hosting pipelines. `scripts/validate-pr.sh` runs the same validation locally and can report a `ci/validate-pr` commit status.
+
 For UI changes, inspect real layouts at 390, 768, 1440 and 1920 pixels, keyboard navigation, reduced motion, pause controls, browser back/forward and deep links. Record the checks actually performed and any environment limitation. Do not label HTTP checks as browser clicks.
 
 ## Secrets and records
