@@ -44,4 +44,4 @@ This is a working research prototype. It does not provide diagnosis or treatment
 
 The earlier implementation remains on `main` to preserve its legacy Vercel integration and history. Start new product work from `cloudflare/production`. The backup branch `backup/before-cloudflare-migration-20261011` preserves the pre-migration revision.
 
-Maintained by Alex Yarosh. Public visibility does not grant an open-source license.
+Maintained by Alex Yarosh. Original source code and documentation are licensed under the [Apache License 2.0](LICENSE); branding, portraits and third-party material are excluded as described in `RIGHTS.md` on the `cloudflare/production` branch.
