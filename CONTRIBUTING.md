@@ -23,3 +23,4 @@ Use ignored `.dev.vars` locally and Worker secrets in production. Never commit A
 ## Review and release
 
 Use clear English titles and descriptions. Include validation and material limitations. A production rollback changes application code; it must not delete contact records or rewrite Git history. See `docs/DEPLOYMENT.md` for the production flow.
+Throwaway experiment for validate-pr.sh (old base).
