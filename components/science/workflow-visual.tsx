@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useId, useRef } from 'react';
-import { gsap } from 'gsap';
+import { bindMotionPreference } from '@/lib/motion/reveal';
+import { createPathDrawAnimations } from '@/lib/motion/draw';
 import { studyPower } from '@/lib/study-planner';
 
 const power = Array.from({length:29},(_,i)=>`${i?'L':'M'}${28+i*10},${128-studyPower(5+i*4,5+i*4,.5,.05)*103}`).join(' ');
@@ -11,25 +12,16 @@ export default function WorkflowVisual({ kind, completion = 10 }: { kind: 'evide
   useEffect(() => {
     const svg = root.current;
     if (!svg) return;
-    const media = gsap.matchMedia();
-    media.add('(prefers-reduced-motion: no-preference)',()=>{
-    const paths = [...svg.querySelectorAll<SVGPathElement>('[data-draw]')];
-    let observer: IntersectionObserver;
-    let removeVisibility = () => {};
-    const context = gsap.context(() => {
-      const motion = gsap.timeline({paused:true,repeat:-1,repeatDelay:1.5});
-      paths.forEach((path,index) => {const length=path.getTotalLength(); motion.fromTo(path,{strokeDasharray:length,strokeDashoffset:length},{strokeDashoffset:0,duration:2,ease:'power2.out'},index*.12);});
-      motion.to({}, {duration:1.5});
+    return bindMotionPreference(()=>{
+      const paths = [...svg.querySelectorAll<SVGPathElement>('[data-draw]')];
+      const motion = createPathDrawAnimations(paths);
       let visible = false;
       const sync = () => { if (visible && !document.hidden) motion.play(); else motion.pause(); };
-      observer = new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();},{threshold:.2});
+      const observer = new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();},{threshold:.2});
       observer.observe(svg);
       document.addEventListener('visibilitychange',sync);
-      removeVisibility=()=>document.removeEventListener('visibilitychange',sync);
-    },svg);
-    return () => { observer?.disconnect(); removeVisibility(); context.revert(); };
+      return () => { observer.disconnect(); document.removeEventListener('visibilitychange',sync); motion.cancel(); };
     });
-    return ()=>media.revert();
   },[kind]);
   return <svg ref={root} className={`workflow-art workflow-art-${kind}`} viewBox="0 0 340 160" aria-hidden="true">
     <defs><linearGradient id={`${id}-area`} x1="0" y1="0" x2="0" y2="1"><stop stopColor="currentColor" stopOpacity=".16"/><stop offset="1" stopColor="currentColor" stopOpacity="0"/></linearGradient></defs>
