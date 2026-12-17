@@ -446,7 +446,11 @@ export default function PhenoAgeBiologicalAgeArticlePage() {
                 <Link className="text-link" href="/laboratory/biomarkers">
                   measurement methods page
                 </Link>
-                .
+                . Related guide:{' '}
+                <Link className="text-link" href="/articles/creatine-after-60">
+                  Creatine after 60: does it help build muscle?
+                </Link>
+                {' '}(including how supplementation can shift serum creatinine on blood panels).
               </p>
             </section>
 
