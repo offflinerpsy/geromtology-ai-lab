@@ -24,6 +24,10 @@ const baseMetadata = pageMetadata(
 
 export const metadata: Metadata = {
   ...baseMetadata,
+  robots: {
+    index: true,
+    follow: true,
+  },
   keywords: [
     'PhenoAge',
     'biological age blood test',
@@ -36,6 +40,7 @@ export const metadata: Metadata = {
   openGraph: {
     ...baseMetadata.openGraph,
     type: 'article',
+    publishedTime: '2026-12-17T18:54:48Z',
     images: [
       {
         url: `${SITE_ORIGIN}/images/phenoage-biomarkers.webp`,
@@ -45,6 +50,10 @@ export const metadata: Metadata = {
       },
     ],
   },
+  twitter: {
+    ...baseMetadata.twitter,
+    images: [`${SITE_ORIGIN}/images/phenoage-biomarkers.webp`],
+  },
 };
 
 const articleStructuredData = {
@@ -53,6 +62,8 @@ const articleStructuredData = {
   headline,
   description,
   url: `${SITE_ORIGIN}${path}`,
+  datePublished: '2026-12-17',
+  dateModified: '2026-12-17',
   mainEntityOfPage: {
     '@type': 'WebPage',
     '@id': `${SITE_ORIGIN}${path}`,
@@ -62,6 +73,11 @@ const articleStructuredData = {
     `${SITE_ORIGIN}/images/phenoage-signals.webp`,
     `${SITE_ORIGIN}/images/phenoage-variation.webp`,
   ],
+  author: {
+    '@type': 'Organization',
+    name: 'ProAge Atlas',
+    url: `${SITE_ORIGIN}/`,
+  },
   publisher: {
     '@type': 'Organization',
     name: 'ProAge Atlas',
@@ -70,6 +86,42 @@ const articleStructuredData = {
   citation:
     'Levine ME, Lu AT, Quach A, et al. An epigenetic biomarker of aging for lifespan and healthspan. Aging (Albany NY). 2018;10(4):573-591. doi:10.18632/aging.101414. PMID: 29676998.',
   inLanguage: 'en',
+};
+
+const faqItems = [
+  {
+    question: 'What are the 9 blood markers used in PhenoAge?',
+    answer:
+      'Clinical PhenoAge (Levine et al., 2018) uses chronological age plus 9 blood markers from routine laboratory panels: albumin, creatinine, glucose, C-reactive protein (CRP), lymphocyte percentage, mean cell volume (MCV), red cell distribution width (RDW-CV), alkaline phosphatase (ALP), and white blood cell count (WBC).',
+  },
+  {
+    question: 'What is the difference between clinical PhenoAge and DNAm PhenoAge?',
+    answer:
+      'Clinical PhenoAge calculates an age estimate from chronological age and 9 routine blood markers. DNAm PhenoAge is a separate epigenetic predictor from the same Levine et al. (2018) study trained on DNA methylation at 513 CpG sites to approximate clinical phenotypic age from methylation arrays.',
+  },
+  {
+    question: 'Does a lower PhenoAge score prove you will live longer?',
+    answer:
+      'No. Clinical PhenoAge is a statistical model calibrated to mortality-risk patterns in U.S. NHANES survey cohorts. While lower scores correlate with lower group risk across populations, a single result cannot forecast an individual lifespan, diagnose disease, or prove an intervention slows aging.',
+  },
+  {
+    question: 'Can temporary illness or exercise change a PhenoAge result?',
+    answer:
+      'Yes. Because clinical PhenoAge relies on a single blood draw, acute infection, poor sleep, strenuous exercise before phlebotomy, dehydration, or recent medication changes can temporarily shift markers such as CRP, WBC, or glucose without reflecting a change in underlying aging rate.',
+  },
+];
+
+const faqStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
 };
 
 const bloodMarkers = [
@@ -144,6 +196,7 @@ const toc = [
   { id: 'nhanes-validation', label: 'How it was built & validated' },
   { id: 'same-birthday-variation', label: 'Same birthday, different scores' },
   { id: 'two-questions', label: 'Two questions to ask' },
+  { id: 'faq', label: 'Frequently asked questions' },
   { id: 'sources-and-limitations', label: 'Source & limitations' },
 ];
 
@@ -154,6 +207,12 @@ export default function PhenoAgeBiologicalAgeArticlePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(articleStructuredData).replace(/</g, '\u003c'),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqStructuredData).replace(/</g, '\u003c'),
         }}
       />
 
@@ -186,7 +245,7 @@ export default function PhenoAgeBiologicalAgeArticlePage() {
                 Biological age: what can <em>PhenoAge</em> really tell you?
               </h1>
               <p className="page-lead">
-                Clinical PhenoAge does not read an internal clock inside your DNA. It is a statistical model from Levine et al. (2018) that combines chronological age with nine routine blood markers to express population-calibrated health risk in years.
+                Clinical PhenoAge is a biological age blood test model from Levine et al. (2018) that combines chronological age with 9 blood markers from routine labs—it does not read an internal clock inside your DNA, but expresses population-calibrated health risk in years.
               </p>
               <div className="article-hero-actions">
                 <Link className="article-cta" href="/tools/phenoage">
@@ -389,6 +448,18 @@ export default function PhenoAgeBiologicalAgeArticlePage() {
                 </Link>
                 .
               </p>
+            </section>
+
+            <section id="faq" className="article-section">
+              <h2>Frequently asked questions</h2>
+              <div className="article-question-cards">
+                {faqItems.map((item) => (
+                  <article key={item.question}>
+                    <h3>{item.question}</h3>
+                    <p>{item.answer}</p>
+                  </article>
+                ))}
+              </div>
             </section>
 
             <section id="sources-and-limitations" className="article-section">
