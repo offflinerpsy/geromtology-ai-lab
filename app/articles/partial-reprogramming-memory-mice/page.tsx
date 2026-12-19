@@ -101,17 +101,17 @@ const faqItems = [
   {
     question: 'What did the 2026 mouse partial reprogramming memory study actually show?',
     answer:
-      'In Berdugo-Vega et al. (2026, Neuron, PMID 41672073), researchers delivered OSK-mediated gene therapy (Oct4, Sox2, and Klf4) specifically to engram neurons—memory trace cells—in aged mice and mouse models of Alzheimer’s disease. The intervention reversed cellular hallmarks of senescence and disease, restored epigenetic-transcriptional patterns linked to synaptic plasticity, reduced Alzheimer’s-typical neuronal hyperexcitability, and recovered learning and memory performance to levels seen in healthy young mice.',
+      'In Berdugo-Vega et al. (2026, Neuron, PMID 41672073), researchers delivered OSK-mediated gene therapy (Oct4, Sox2, and Klf4) specifically to engram neurons (memory trace cells) in aged mice and mouse models of Alzheimer’s disease. The intervention reversed cellular hallmarks of senescence and disease, restored epigenetic-transcriptional patterns linked to synaptic plasticity, reduced Alzheimer’s-typical neuronal hyperexcitability, and recovered learning and memory performance to levels seen in healthy young mice.',
   },
   {
     question: 'Why did the researchers use OSK instead of all four Yamanaka factors (OSKM)?',
     answer:
-      'Classic cellular reprogramming uses four Yamanaka factors—Oct4, Sox2, Klf4, and c-Myc (OSKM)—which can push cells toward pluripotency and tumor risk if left active continuously. Following earlier central nervous system work in mouse retinal ganglion cells (Lu et al., 2020, Nature, PMID 33268865), omitting the oncogene c-Myc and targeting partial OSK expression allows neurons to reset age-related epigenetic and transcriptional patterns while preserving their mature neuronal identity.',
+      'Classic cellular reprogramming uses four Yamanaka factors (Oct4, Sox2, Klf4, and c-Myc, or OSKM), which can push cells toward pluripotency and tumor risk if left active continuously. Following earlier central nervous system work in mouse retinal ganglion cells (Lu et al., 2020, Nature, PMID 33268865), omitting the oncogene c-Myc and targeting partial OSK expression allows neurons to reset age-related epigenetic and transcriptional patterns while preserving their mature neuronal identity.',
   },
   {
     question: 'Does partial reprogramming in mice prove anti-aging gene therapy works in humans?',
     answer:
-      'No. All four milestone studies—Berdugo-Vega et al. (2026), Ocampo et al. (2016), Lu et al. (2020), and Browder et al. (2022)—were preclinical mouse experiments. Targeted engram neuron reprogramming in mice does not establish safe human brain delivery, human cognitive efficacy, longer human lifespan, or whole-body rejuvenation.',
+      'No. All four milestone studies (Berdugo-Vega et al. 2026, Ocampo et al. 2016, Lu et al. 2020, and Browder et al. 2022) were preclinical mouse experiments. Targeted engram neuron reprogramming in mice does not establish safe human brain delivery, human cognitive efficacy, longer human lifespan, or whole-body rejuvenation.',
   },
   {
     question: 'How does epigenetic reprogramming relate to biological age clocks like PhenoAge?',
@@ -283,17 +283,17 @@ export default function PartialReprogrammingMemoryMicePage() {
           <div className="article-copy">
             <ArticleTakeawayBox>
               <p>
-                In a 2026 mouse study published in Neuron, targeted OSK gene therapy reset age-related cellular markers in memory-trace neurons and restored learning and memory in aged and Alzheimer&apos;s-model mice to young-animal levels. While notable as preclinical biology, all findings came from mice—human brain delivery, long-term tumor safety, and clinical dementia benefits remain completely unproven.
+                In a 2026 mouse study published in Neuron, targeted OSK gene therapy reset age-related cellular markers in memory-trace neurons and restored learning and memory in aged and Alzheimer&apos;s-model mice to young-animal levels. As promising as the preclinical biology is, all findings came from mice. Human brain delivery, long-term tumor safety, and clinical dementia benefits remain completely unproven.
               </p>
             </ArticleTakeawayBox>
 
             <section id="yamanaka-factors-aging" className="article-section">
               <h2>Yamanaka factors aging: why partial reprogramming avoids full reset</h2>
               <p>
-                In classic stem-cell biology, expressing four transcription factors—<strong>Oct4, Sox2, Klf4, and c-Myc (OSKM)</strong>, known as the Yamanaka factors—rewinds an adult cell all the way back to a pluripotent embryonic-like state. While full reprogramming erases cellular age in culture, running that program unchecked in a living organism strips cells of their specialized identity and can trigger teratomas or organ failure.
+                In classic stem-cell biology, expressing four transcription factors (<strong>Oct4, Sox2, Klf4, and c-Myc [OSKM]</strong>, known as the Yamanaka factors) rewinds an adult cell all the way back to a pluripotent embryonic-like state. While full reprogramming erases cellular age in culture, running that program unchecked in a living organism strips cells of their specialized identity and can trigger teratomas or organ failure.
               </p>
               <p>
-                <strong>Yamanaka factors aging</strong> research therefore shifted to <strong>partial reprogramming</strong>: pulsing those factors briefly, or dropping the oncogene <em>c-Myc</em> to deliver only three factors (<strong>OSK</strong>: <em>Oct4</em>, <em>Sox2</em>, and <em>Klf4</em>). The goal is to reset age-related epigenetic noise—chemical marks on DNA and chromatin that alter gene activity over time—without erasing what makes a muscle fiber, retinal neuron, or hippocampal cell itself.
+                <strong>Yamanaka factors aging</strong> research therefore shifted to <strong>partial reprogramming</strong>: pulsing those factors briefly, or dropping the oncogene <em>c-Myc</em> to deliver only three factors (<strong>OSK</strong>: <em>Oct4</em>, <em>Sox2</em>, and <em>Klf4</em>). The goal is to reset age-related epigenetic noise (chemical marks on DNA and chromatin that alter gene activity over time) without erasing what makes a muscle fiber, retinal neuron, or hippocampal cell itself.
               </p>
 
               <ArticleFigure
@@ -316,7 +316,7 @@ export default function PartialReprogrammingMemoryMicePage() {
                 >
                   Berdugo-Vega et al. (2026, Neuron, PMID 41672073)
                 </a>{' '}
-                asked whether <strong>epigenetic reprogramming neurons</strong> could work if restricted specifically to <strong>engram neurons</strong>—the sparse neuronal ensembles that physically encode and retrieve memory traces.
+                asked whether <strong>epigenetic reprogramming neurons</strong> could work if restricted specifically to <strong>engram neurons</strong>, the sparse neuronal ensembles that physically encode and retrieve memory traces.
               </p>
               <p>
                 Using <strong>OSK-mediated gene therapy</strong> targeted to engram cells in both aged mice and mouse models of Alzheimer’s disease (AD), the investigators reported three interlocking effects:
@@ -396,7 +396,7 @@ export default function PartialReprogrammingMemoryMicePage() {
                 >
                   Lu et al. (2020, Nature, PMID 33268865)
                 </a>{' '}
-                demonstrated that ectopic OSK expression in mouse retinal ganglion cells—a central nervous system tissue—restored youthful DNA methylation patterns, promoted axon regeneration, and reversed vision loss in aged and glaucoma-model mice via TET1 and TET2 DNA demethylases. Subsequently,{' '}
+                demonstrated that ectopic OSK expression in mouse retinal ganglion cells (a central nervous system tissue) restored youthful DNA methylation patterns, promoted axon regeneration, and reversed vision loss in aged and glaucoma-model mice via TET1 and TET2 DNA demethylases. Subsequently,{' '}
                 <a
                   className="text-link"
                   href="https://pubmed.ncbi.nlm.nih.gov/37118377/"
@@ -425,7 +425,7 @@ export default function PartialReprogrammingMemoryMicePage() {
                 <article>
                   <h3>Which cells?</h3>
                   <p>
-                    Berdugo-Vega et al. (2026) selectively targeted memory-trace engram neurons—not every organ system. Rejuvenating a defined circuit in the brain does not equal whole-body cellular rejuvenation or reversal of systemic aging.
+                    Berdugo-Vega et al. (2026) selectively targeted memory-trace engram neurons, not every organ system. Rejuvenating a defined circuit in the brain does not equal whole-body cellular rejuvenation or reversal of systemic aging.
                   </p>
                 </article>
                 <article>

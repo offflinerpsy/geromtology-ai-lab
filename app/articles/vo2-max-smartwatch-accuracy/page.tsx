@@ -114,12 +114,12 @@ const faqItems = [
   {
     question: 'How does cardiorespiratory fitness relate to longevity and aging?',
     answer:
-      'In a clinical cohort of 122,007 adults undergoing exercise treadmill testing (Mandsager et al., 2018, PMID 30646252), higher age- and sex-adjusted cardiorespiratory fitness was inversely associated with all-cause mortality with no observed upper limit of benefit—including among adults aged 70 and older (elite vs. high adjusted HR 0.71). Longitudinal testing in the Baltimore Longitudinal Study of Aging (Fleg et al., 2005, PMID 16043637) also showed that peak VO2 declines faster with age, accelerating from 3%–6% per decade in young adulthood to more than 20% per decade after age 70.',
+      'In a clinical cohort of 122,007 adults undergoing exercise treadmill testing (Mandsager et al., 2018, PMID 30646252), higher age- and sex-adjusted cardiorespiratory fitness was inversely associated with all-cause mortality with no observed upper limit of benefit, including among adults aged 70 and older (elite vs. high adjusted HR 0.71). Longitudinal testing in the Baltimore Longitudinal Study of Aging (Fleg et al., 2005, PMID 16043637) also showed that peak VO2 declines faster with age, accelerating from 3%–6% per decade in young adulthood to more than 20% per decade after age 70.',
   },
   {
     question: 'Should you rely on a single smartwatch VO2 max reading or the long-term trend?',
     answer:
-      'Validation studies (PMID 31443347, PMID 40770433, PMID 42094313) show that single watch estimates can diverge substantially from laboratory indirect calorimetry and cannot replace cardiopulmonary exercise testing for clinical diagnosis. Keeping body weight, age, and medication-altered heart rate context accurate and tracking multi-month trends under consistent outdoor conditions is more informative than reacting to one reading—and longitudinal watch reliability itself still requires formal validation.',
+      'Validation studies (PMID 31443347, PMID 40770433, PMID 42094313) show that single watch estimates can diverge substantially from laboratory indirect calorimetry and cannot replace cardiopulmonary exercise testing for clinical diagnosis. Keeping body weight, age, and medication-altered heart rate context accurate and tracking multi-month trends under consistent outdoor conditions is more informative than reacting to one reading, though longitudinal watch reliability itself still requires formal validation.',
   },
 ];
 
@@ -228,8 +228,8 @@ export default function Vo2MaxSmartwatchAccuracyPage() {
               <h1>{headline}</h1>
               <p className="page-lead">
                 <strong>VO2 max smartwatch accuracy</strong> depends on the gap between an algorithmic estimate and direct breath-by-breath gas exchange. Comparing{' '}
-                <strong>VO2 max lab test vs watch</strong> measurements—including new 2026 trials on{' '}
-                <strong>Apple Watch VO2 max accuracy</strong> (PMID 42094313) and Garmin wearables (PMID 40770433, PMID 31443347)—shows why watches underperform for exact individual numbers even though{' '}
+                <strong>VO2 max lab test vs watch</strong> measurements, including new 2026 trials on{' '}
+                <strong>Apple Watch VO2 max accuracy</strong> (PMID 42094313) and Garmin wearables (PMID 40770433, PMID 31443347), show why watches underperform for exact individual numbers even though{' '}
                 <strong>cardiorespiratory fitness longevity</strong> and <strong>VO2 max aging</strong> trajectories carry strong clinical meaning.
               </p>
               <div className="article-hero-actions">
@@ -480,7 +480,7 @@ export default function Vo2MaxSmartwatchAccuracyPage() {
               <ArticleFigure
                 src="/images/vo2max-trend-guide.webp"
                 alt="Visual guide illustrating how to interpret smartwatch VO2 max trends over months with consistent outdoor conditions and accurate profile inputs, while reserving laboratory cardiopulmonary exercise testing for clinical precision."
-                caption="A smartwatch VO2 max number is a submaximal estimate best viewed as a rough multi-month directional signal—never a clinical diagnostic test."
+                caption="A smartwatch VO2 max number is a submaximal estimate best viewed as a rough multi-month directional signal, never a clinical diagnostic test."
                 aspect="16:9"
               />
 

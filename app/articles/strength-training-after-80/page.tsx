@@ -101,7 +101,7 @@ const faqItems = [
   {
     question: 'Is it really possible to build strength and muscle after age 80?',
     answer:
-      'Yes. In the landmark Fiatarone et al. (1994; PMID 8190152) randomized controlled trial of 100 frail nursing-home residents (mean age 87.1 years, range 72 to 98), 10 weeks of progressive resistance training increased muscle strength by an average of 113 ± 8% compared with 3 ± 9% in non-exercising controls (P < 0.001). A 2020 meta-analysis of 22 randomized trials in adults 75 and older (Grgic et al., PMID 32740889) also confirmed significant gains in muscle strength—including in the 80+ subgroup (effect size 1.28, p = 0.020)—and whole-muscle hypertrophy (effect size 0.30, p = 0.013).',
+      'Yes. In the landmark Fiatarone et al. (1994; PMID 8190152) randomized controlled trial of 100 frail nursing-home residents (mean age 87.1 years, range 72 to 98), 10 weeks of progressive resistance training increased muscle strength by an average of 113 ± 8% compared with 3 ± 9% in non-exercising controls (P < 0.001). A 2020 meta-analysis of 22 randomized trials in adults 75 and older (Grgic et al., PMID 32740889) also confirmed significant gains in muscle strength, including in the 80+ subgroup (effect size 1.28, p = 0.020), and whole-muscle hypertrophy (effect size 0.30, p = 0.013).',
   },
   {
     question: 'What did the Fiatarone 1994 study actually show for frail older adults?',
@@ -111,12 +111,12 @@ const faqItems = [
   {
     question: 'Does resistance training help reverse sarcopenia and improve daily mobility?',
     answer:
-      'Yes. Sarcopenia involves the loss of both muscle mass and neuromuscular strength, and the International Exercise Recommendations in Older Adults (ICFSR; Izquierdo et al., 2021; PMID 34409961) designate structured exercise—especially progressive resistance training—as a primary preventive and therapeutic strategy where no effective drug therapy exists. Across trials in very old adults, strength gains translate into faster walking speed, higher stair-climbing power, and greater spontaneous daily activity.',
+      'Yes. Sarcopenia involves the loss of both muscle mass and neuromuscular strength, and the International Exercise Recommendations in Older Adults (ICFSR; Izquierdo et al., 2021; PMID 34409961) designate structured exercise (especially progressive resistance training) as a primary preventive and therapeutic strategy where no effective drug therapy exists. Across trials in very old adults, strength gains translate into faster walking speed, higher stair-climbing power, and greater spontaneous daily activity.',
   },
   {
     question: 'How should frail adults over 80 start strength training safely?',
     answer:
-      'The ICFSR consensus guidelines (Izquierdo et al., 2021; PMID 34409961) recommend treating exercise like an individualized medical prescription tailored to a person’s health status, medical conditions, and functional capacity. Across the 22 randomized trials pooled by Grgic et al. (2020; PMID 32740889), supervised progressive programs reported minimal adverse events—supporting starting with clinician clearance, controlled machines or supported sit-to-stand movements, and gradual load progression.',
+      'The ICFSR consensus guidelines (Izquierdo et al., 2021; PMID 34409961) recommend treating exercise like an individualized medical prescription tailored to a person’s health status, medical conditions, and functional capacity. Across the 22 randomized trials pooled by Grgic et al. (2020; PMID 32740889), supervised progressive programs reported minimal adverse events, supporting starting with clinician clearance, controlled machines or supported sit-to-stand movements, and gradual load progression.',
   },
 ];
 
@@ -232,7 +232,7 @@ export default function StrengthTrainingAfter80ArticlePage() {
                 Strength training after 80: is it <em>too late</em> to get stronger?
               </h1>
               <p className="page-lead">
-                Controlled clinical evidence—from the landmark Fiatarone 1994 study in nursing-home octogenarians to modern 22-trial meta-analyses—shows that resistance training for seniors remains a powerful tool for sarcopenia reversal, functional mobility, and preserving muscle mass over 80.
+                Controlled clinical evidence, from the landmark Fiatarone 1994 study in nursing-home octogenarians to modern 22-trial meta-analyses, shows that resistance training for seniors remains a powerful tool for sarcopenia reversal, functional mobility, and preserving muscle mass over 80.
               </p>
               <div className="article-hero-actions">
                 <BeButton href="/calculators/phenoage-biological-age-calculator" variant="primary" size="md" arrow>
@@ -288,7 +288,7 @@ export default function StrengthTrainingAfter80ArticlePage() {
                 A widespread assumption in geriatric care used to be that weakness in the ninth and tenth decades of life was simply an irreversible feature of chronological aging. In practice, two separate forces compress physical capacity in late life: primary biological aging of motor units and muscle fibers, and <strong>chronic skeletal muscle disuse</strong>, which accelerates deconditioning far faster than age alone.
               </p>
               <p>
-                When older adults perform structured <strong>strength training after 80</strong>, mechanical tension still recruits surviving motor units, improves neural drive and motor coordination within weeks, and stimulates muscle protein synthesis. Even when baseline muscle volume is low, progressive overload restores force production per unit of tissue—turning everyday tasks like rising from a low chair, carrying groceries, or climbing stairs from maximal efforts back into submaximal movements.
+                When older adults perform structured <strong>strength training after 80</strong>, mechanical tension still recruits surviving motor units, improves neural drive and motor coordination within weeks, and stimulates muscle protein synthesis. Even when baseline muscle volume is low, progressive overload restores force production per unit of tissue, turning everyday tasks like rising from a low chair, carrying groceries, or climbing stairs from maximal efforts back into submaximal movements.
               </p>
 
               <ArticleFigure
@@ -320,10 +320,10 @@ export default function StrengthTrainingAfter80ArticlePage() {
                 >
                   Fiatarone 1994 study (N Engl J Med, PMID 8190152)
                 </a>{' '}
-                tested whether high-intensity <strong>resistance training for seniors</strong>, multinutrient supplementation, or both could reverse physical frailty in very old nursing-home residents. The trial enrolled <strong>100 frail residents</strong> (63 women and 37 men) with a mean age of <strong>87.1 ± 0.6 years</strong> (range 72 to 98) over 10 weeks—and 94% of participants completed the protocol.
+                tested whether high-intensity <strong>resistance training for seniors</strong>, multinutrient supplementation, or both could reverse physical frailty in very old nursing-home residents. The trial enrolled <strong>100 frail residents</strong> (63 women and 37 men) with a mean age of <strong>87.1 ± 0.6 years</strong> (range 72 to 98) over 10 weeks, and 94% of participants completed the protocol.
               </p>
               <p>
-                The functional results transformed geriatric exercise medicine. Compared with non-exercising controls, participants randomized to progressive resistance training increased muscle strength by <strong>113 ± 8%</strong> (versus 3 ± 9% in non-exercisers, <em>P</em> &lt; 0.001). Habitual <strong>gait velocity rose 11.8 ± 3.8%</strong> (versus a 1.0 ± 3.8% decline in controls, <em>P</em> = 0.02), <strong>stair-climbing power improved 28.4 ± 6.6%</strong> (versus 3.6 ± 6.7%, <em>P</em> = 0.01), and spontaneous physical activity increased. Cross-sectional thigh muscle area shifted by +2.7 ± 1.8% in exercisers versus −1.8 ± 2.0% in controls (<em>P</em> = 0.11)—showing that early 10-week gains in frailty are driven heavily by neuromuscular strength and power alongside modest structural preservation, while multinutrient supplementation alone had no effect on any primary outcome.
+                The functional results transformed geriatric exercise medicine. Compared with non-exercising controls, participants randomized to progressive resistance training increased muscle strength by <strong>113 ± 8%</strong> (versus 3 ± 9% in non-exercisers, <em>P</em> &lt; 0.001). Habitual <strong>gait velocity rose 11.8 ± 3.8%</strong> (versus a 1.0 ± 3.8% decline in controls, <em>P</em> = 0.02), <strong>stair-climbing power improved 28.4 ± 6.6%</strong> (versus 3.6 ± 6.7%, <em>P</em> = 0.01), and spontaneous physical activity increased. Cross-sectional thigh muscle area shifted by +2.7 ± 1.8% in exercisers versus −1.8 ± 2.0% in controls (<em>P</em> = 0.11). That pattern shows early 10-week gains in frailty are driven heavily by neuromuscular strength and power alongside modest structural preservation, while multinutrient supplementation alone had no effect on any primary outcome.
               </p>
 
               <ArticleFigure
@@ -348,10 +348,10 @@ export default function StrengthTrainingAfter80ArticlePage() {
                 >
                   Grgic et al. (2020, Sports Med, PMID 32740889)
                 </a>{' '}
-                pooled <strong>22 randomized controlled trials</strong> conducted exclusively in very elderly adults aged 75 years and older. Across the pooled data, resistance training produced a large, statistically significant improvement in muscle strength (effect size [ES] = 0.97; 95% CI 0.50–1.44; <em>p</em> = 0.001)—and in a dedicated subgroup analysis restricted to adults <strong>80 years and older</strong>, the strength effect remained robust (ES = 1.28; 95% CI 0.28–2.29; <em>p</em> = 0.020).
+                pooled <strong>22 randomized controlled trials</strong> conducted exclusively in very elderly adults aged 75 years and older. Across the pooled data, resistance training produced a large, statistically significant improvement in muscle strength (effect size [ES] = 0.97; 95% CI 0.50–1.44; <em>p</em> = 0.001). In a dedicated subgroup analysis restricted to adults <strong>80 years and older</strong>, the strength effect remained consistent (ES = 1.28; 95% CI 0.28–2.29; <em>p</em> = 0.020).
               </p>
               <p>
-                Crucially for debates around <strong>sarcopenia reversal</strong> and <strong>muscle mass over 80</strong>, Grgic et al. also found a statistically significant pooled effect for <strong>whole-muscle hypertrophy</strong> (ES = 0.30; 95% CI 0.10–0.50; <em>p</em> = 0.013), even though individual-fiber biopsy hypertrophy and simple handgrip strength did not reach statistical significance. That distinction matters clinically: handgrip alone often misses real, life-changing gains in lower-body strength and whole-muscle cross-sectional size.
+                For debates around <strong>sarcopenia reversal</strong> and <strong>muscle mass over 80</strong>, Grgic et al. also found a statistically significant pooled effect for <strong>whole-muscle hypertrophy</strong> (ES = 0.30; 95% CI 0.10–0.50; <em>p</em> = 0.013), even though individual-fiber biopsy hypertrophy and simple handgrip strength did not reach statistical significance. That distinction matters clinically: handgrip alone often misses real, life-changing gains in lower-body strength and whole-muscle cross-sectional size.
               </p>
 
               <div className="article-table-wrap">
@@ -395,14 +395,14 @@ export default function StrengthTrainingAfter80ArticlePage() {
                 >
                   Izquierdo et al. (2021, J Nutr Health Aging, PMID 34409961)
                 </a>{' '}
-                (with Maria Fiatarone Singh as senior author) frame structured exercise as a therapeutic agent with a clear dose-response relationship. For conditions that lack effective drug therapies—specifically <strong>sarcopenia</strong> and frailty—progressive resistance training serves as primary prevention and treatment, improving strength, mobility, body mass, and energy simultaneously.
+                (with Maria Fiatarone Singh as senior author) frame structured exercise as a therapeutic agent with a clear dose-response relationship. For conditions that lack effective drug therapies (specifically <strong>sarcopenia</strong> and frailty), progressive resistance training serves as primary prevention and treatment, improving strength, mobility, body mass, and energy simultaneously.
               </p>
 
               <div className="article-question-cards">
                 <article>
                   <h3>Individualized dose, not one-size-fits-all</h3>
                   <p>
-                    ICFSR guidelines emphasize adjusting modality, volume, and intensity to each adult&rsquo;s baseline health status, chronic conditions, and mobility limits—just as clinicians titrate any other therapeutic intervention.
+                    ICFSR guidelines emphasize adjusting modality, volume, and intensity to each adult&rsquo;s baseline health status, chronic conditions, and mobility limits, just as clinicians titrate any other therapeutic intervention.
                   </p>
                 </article>
                 <article>
@@ -414,7 +414,7 @@ export default function StrengthTrainingAfter80ArticlePage() {
                 <article>
                   <h3>Functional transfer beats isolated grip tests</h3>
                   <p>
-                    Because lower-limb strength drives chair stands, walking speed, and fall avoidance, multi-joint leg and hip movements—and screening tools like the SARC-F—capture clinical progress better than grip dynamometry alone.
+                    Because lower-limb strength drives chair stands, walking speed, and fall avoidance, multi-joint leg and hip movements (and screening tools like the SARC-F) capture clinical progress better than grip dynamometry alone.
                   </p>
                 </article>
                 <article>

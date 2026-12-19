@@ -274,7 +274,7 @@ export default function PhenoAgeBiologicalAgeArticlePage() {
                 Biological age: what can <em>PhenoAge</em> really tell you?
               </h1>
               <p className="page-lead">
-                Clinical PhenoAge is a biological age blood test model from Levine et al. (2018) that combines chronological age with 9 blood markers from routine labs—it does not read an internal clock inside your DNA, but expresses population-calibrated health risk in years.
+                Clinical PhenoAge is a biological age blood test model from Levine et al. (2018) that combines chronological age with 9 blood markers from routine labs. It does not read an internal clock inside your DNA, but expresses population-calibrated health risk in years.
               </p>
               <div className="article-hero-actions">
                 <BeButton href="/calculators/phenoage-biological-age-calculator" variant="primary" size="md" arrow>
@@ -327,7 +327,7 @@ export default function PhenoAgeBiologicalAgeArticlePage() {
             <section id="what-phenoage-measures" className="article-section">
               <h2>What clinical PhenoAge actually measures</h2>
               <p>
-                Can a biological age blood test tell your true age? For <strong>clinical PhenoAge</strong>, the direct answer is that it measures how your routine laboratory profile compares against mortality-risk patterns observed in a large adult reference population—not a physical clock ticking inside your cells.
+                Can a biological age blood test tell your true age? For <strong>clinical PhenoAge</strong>, the direct answer is that it measures how your routine laboratory profile compares against mortality-risk patterns observed in a large adult reference population, not a physical clock ticking inside your cells.
               </p>
               <p>
                 Introduced by Morgan E. Levine and colleagues in 2018 (<em>Aging (Albany NY)</em>, PMID 29676998), clinical Phenotypic Age takes <strong>ten fixed inputs</strong>: your chronological age on the date of the blood draw plus <strong>9 blood markers</strong> commonly ordered in a standard metabolic panel and complete blood count (CBC). Those values enter a published Gompertz proportional-hazards formula that translates predicted 10-year mortality risk into an equivalent age in years.
@@ -347,7 +347,7 @@ export default function PhenoAgeBiologicalAgeArticlePage() {
             <section id="nine-blood-markers" className="article-section">
               <h2>The 9 blood markers in clinical PhenoAge</h2>
               <p>
-                Each of the 9 blood markers captures a distinct physiological domain—liver protein synthesis, kidney filtration, glucose metabolism, systemic inflammation, immune balance, and red blood cell stability. Units matter directly in the equation: albumin, creatinine, glucose, and C-reactive protein (CRP) must be converted accurately, CRP is log-transformed as <code>ln(mg/dL)</code>, and red cell distribution width must be <strong>RDW-CV (%)</strong> rather than RDW-SD.
+                Each of the 9 blood markers captures a distinct physiological domain: liver protein synthesis, kidney filtration, glucose metabolism, systemic inflammation, immune balance, and red blood cell stability. Units matter directly in the equation: albumin, creatinine, glucose, and C-reactive protein (CRP) must be converted accurately, CRP is log-transformed as <code>ln(mg/dL)</code>, and red cell distribution width must be <strong>RDW-CV (%)</strong> rather than RDW-SD.
               </p>
 
               <div className="article-table-wrap">
@@ -397,7 +397,7 @@ export default function PhenoAgeBiologicalAgeArticlePage() {
             <section id="nhanes-validation" className="article-section">
               <h2>How researchers built and validated it</h2>
               <p>
-                Levine et al. (2018) did not guess which weights to assign to each blood test. The investigators used data from the U.S. <strong>National Health and Nutrition Examination Survey (NHANES)</strong> linked to mortality follow-up—developing the clinical model in NHANES III and evaluating it in independent NHANES IV participants.
+                Levine et al. (2018) did not guess which weights to assign to each blood test. The investigators used data from the U.S. <strong>National Health and Nutrition Examination Survey (NHANES)</strong> linked to mortality follow-up, developing the clinical model in NHANES III and evaluating it in independent NHANES IV participants.
               </p>
               <p>
                 Using a penalized Gompertz proportional-hazards survival model, they selected chronological age and the nine biomarkers that jointly captured mortality risk, then mapped each participant’s modeled 10-year mortality hazard onto the age scale of the reference population. Across validation analyses, clinical PhenoAge and the subsequent 513-CpG DNAm PhenoAge predictor were associated with all-cause mortality, comorbidity burden, and measures of physical functioning.
@@ -410,10 +410,10 @@ export default function PhenoAgeBiologicalAgeArticlePage() {
             <section id="same-birthday-variation" className="article-section">
               <h2>Why two people with the same birthday get different scores</h2>
               <p>
-                Two people born on the exact same day—for instance, both 55 years old—can enter the same equation and see very different outputs, such as a clinical PhenoAge of 49 for one person and 61 for another. That gap reflects differences in their current blood chemistry and blood counts: lower inflammation, stable glucose, higher albumin, and lower RDW pull the estimate down, while elevated CRP, glucose, WBC, or RDW push it up.
+                Two people born on the exact same day (for instance, both 55 years old) can enter the same equation and see very different outputs, such as a clinical PhenoAge of 49 for one person and 61 for another. That gap reflects differences in their current blood chemistry and blood counts: lower inflammation, stable glucose, higher albumin, and lower RDW pull the estimate down, while higher CRP, glucose, WBC, or RDW push it up.
               </p>
               <p>
-                Crucially, <strong>a lower score does not prove a longer personal lifespan</strong>, and a higher score does not diagnose a disease or measure how fast someone is aging over time. Several practical limits apply to any single result:
+                Most importantly, <strong>a lower score does not prove a longer personal lifespan</strong>, and a higher score does not diagnose a disease or measure how fast someone is aging over time. Several practical limits apply to any single result:
               </p>
               <ul className="editorial-points">
                 <li>
@@ -445,13 +445,13 @@ export default function PhenoAgeBiologicalAgeArticlePage() {
                 <article>
                   <h3>Which model was used?</h3>
                   <p>
-                    Ask for the exact published model name, version, and peer-reviewed reference—such as Levine et al. (2018) clinical PhenoAge with original coefficients, 513-CpG DNAm PhenoAge, Horvath’s 353-CpG clock, or DunedinPACE. Proprietary black-box scores cannot be independently verified.
+                    Ask for the exact published model name, version, and peer-reviewed reference, such as Levine et al. (2018) clinical PhenoAge with original coefficients, 513-CpG DNAm PhenoAge, Horvath’s 353-CpG clock, or DunedinPACE. Proprietary black-box scores cannot be independently verified.
                   </p>
                 </article>
                 <article>
                   <h3>What did it actually measure?</h3>
                   <p>
-                    Verify the biological material (routine blood chemistry, DNA methylation, or physical function), the training target (chronological age, mortality risk, or longitudinal organ change), and the exact units—including CRP units, lymphocyte %, and RDW-CV.
+                    Verify the biological material (routine blood chemistry, DNA methylation, or physical function), the training target (chronological age, mortality risk, or longitudinal organ change), and the exact units, including CRP units, lymphocyte %, and RDW-CV.
                   </p>
                 </article>
               </div>

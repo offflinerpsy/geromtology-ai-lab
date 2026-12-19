@@ -104,12 +104,12 @@ const faqItems = [
   {
     question: 'Does NMN slow aging or extend human lifespan?',
     answer:
-      'No human trial has shown that NMN slows biological aging rate or extends lifespan. Short-term human studies lasting 8 to 12 weeks measure surrogate outcomes—such as blood NAD+ levels, muscle insulin signaling, or 6-minute walk distance—rather than multi-year mortality, disease incidence, or validated longevity endpoints.',
+      'No human trial has shown that NMN slows biological aging rate or extends lifespan. Short-term human studies lasting 8 to 12 weeks measure surrogate outcomes, such as blood NAD+ levels, muscle insulin signaling, or 6-minute walk distance, rather than multi-year mortality, disease incidence, or validated longevity endpoints.',
   },
   {
     question: 'What did the Okabe 2022 NMN human trial actually measure?',
     answer:
-      'Okabe et al. (2022; PMID 35479740) evaluated safety, routine physiological and laboratory panels, and whole-blood NAD+ and related metabolites in 30 healthy volunteers (15 taking 250 mg/day NMN, 15 taking placebo) over 12 weeks. NMN was well tolerated without laboratory abnormalities and significantly elevated whole-blood NAD+, while circulating NMN itself did not rise.',
+      'Okabe et al. (2022; PMID 35479740) evaluated safety, routine physiological and laboratory panels, and whole-blood NAD+ and related metabolites in 30 healthy volunteers (15 taking 250 mg/day NMN, 15 taking placebo) over 12 weeks. NMN was well tolerated without laboratory abnormalities and significantly raised whole-blood NAD+, while circulating NMN itself did not rise.',
   },
   {
     question: 'What clinical outcomes changed across human NMN trials?',
@@ -145,7 +145,7 @@ const studyComparisons = [
     study: 'Okabe et al., 2022 (PMID 35479740)',
     design: '12-week double-blind RCT · 30 healthy adults (n = 15 NMN 250 mg/day vs. n = 15 placebo)',
     findings:
-      'Significantly elevated whole-blood NAD+ and NAMN (without elevating blood NMN itself); no physiological or lab abnormalities observed; NAD+ rise correlated with baseline pulse rate.',
+      'Significantly raised whole-blood NAD+ and NAMN (without raising blood NMN itself); no physiological or lab abnormalities observed; NAD+ rise correlated with baseline pulse rate.',
   },
   {
     study: 'Yoshino et al., 2021 (PMID 33888596)',
@@ -224,7 +224,7 @@ export default function NmnNadHumanTrialArticlePage() {
                 NMN and NAD+: what did the <em>human trial</em> actually show?
               </h1>
               <p className="page-lead">
-                Every well-run NMN human trial confirms that oral nicotinamide mononucleotide reliably raises blood NAD levels in adults—yet the gap between a short-term biomarker vs lifespan outcome explains why current data cannot answer does NMN slow aging.
+                Every well-run NMN human trial confirms that oral nicotinamide mononucleotide reliably raises blood NAD levels in adults, yet the gap between a short-term biomarker vs lifespan outcome explains why current data cannot answer does NMN slow aging.
               </p>
               <div className="article-hero-actions">
                 <BeButton href="/calculators/phenoage-biological-age-calculator" variant="primary" size="md" arrow>
@@ -280,7 +280,7 @@ export default function NmnNadHumanTrialArticlePage() {
                 Nicotinamide adenine dinucleotide (<strong>NAD+</strong>) is an essential redox cofactor and enzyme substrate found in every living cell. Beyond shuttling electrons during mitochondrial energy metabolism, NAD+ is consumed by poly(ADP-ribose) polymerases (PARPs) during DNA repair and by sirtuin deacylases involved in metabolic regulation, gene expression, and cellular stress responses.
               </p>
               <p>
-                <strong>Nicotinamide mononucleotide</strong> (NMN) sits one enzymatic step upstream of NAD+ in the mammalian salvage pathway. In rodent models, declining tissue NAD+ levels accompany metabolic and age-related dysfunction, and exogenous NMN restores NAD+ across multiple organs. That preclinical biology created intense interest in <strong>NMN and NAD+</strong> supplementation—and made controlled human trials necessary to test whether oral NMN is absorbed, raises circulating NAD+, and changes clinically meaningful endpoints in people.
+                <strong>Nicotinamide mononucleotide</strong> (NMN) sits one enzymatic step upstream of NAD+ in the mammalian salvage pathway. In rodent models, declining tissue NAD+ levels accompany metabolic and age-related dysfunction, and exogenous NMN restores NAD+ across multiple organs. That preclinical biology created intense interest in <strong>NMN and NAD+</strong> supplementation, and made controlled human trials necessary to test whether oral NMN is absorbed, raises circulating NAD+, and changes clinically meaningful endpoints in people.
               </p>
 
               <ArticleFigure
@@ -306,13 +306,13 @@ export default function NmnNadHumanTrialArticlePage() {
                 conducted a 12-week, randomized, double-blind, placebo-controlled, parallel-group trial (registered as jRCTs041200034) enrolling <strong>30 healthy adults</strong>. Fifteen participants received <strong>250 mg/day of oral NMN</strong> and fifteen received a matched placebo, with physiological examinations, routine clinical laboratory testing, and whole-blood metabolomics tracked across the 12-week intervention.
               </p>
               <p>
-                The primary biochemical finding was clear: 250 mg/day of oral NMN significantly increased <strong>blood NAD levels</strong> (specifically whole-blood NAD+) compared with placebo, accompanied by a significant rise in nicotinic acid mononucleotide (NAMN), while unmodified NMN itself did not accumulate in blood. Routine clinical labs and physiological measurements showed no abnormalities and no obvious adverse effects over 12 weeks—and interestingly, the size of the NAD+ increase correlated strongly with participants&rsquo; pre-administration pulse rate.
+                The primary biochemical finding was clear: 250 mg/day of oral NMN significantly increased <strong>blood NAD levels</strong> (specifically whole-blood NAD+) compared with placebo, accompanied by a significant rise in nicotinic acid mononucleotide (NAMN), while unmodified NMN itself did not accumulate in blood. Routine clinical labs and physiological measurements showed no abnormalities and no obvious adverse effects over 12 weeks. Interestingly, the size of the NAD+ increase correlated strongly with participants&rsquo; pre-administration pulse rate.
               </p>
 
               <ArticleFigure
                 src="/images/nmn-human-trial-data.webp"
                 alt="Editorial visualization of the 12-week randomized placebo-controlled NMN human trial comparing 250 mg daily nicotinamide mononucleotide against placebo on whole-blood NAD+ levels."
-                caption="Across 12 weeks in Okabe et al. (2022), 250 mg/day oral NMN elevated whole-blood NAD+ and NAMN without clinical lab abnormalities, establishing biochemical target engagement in healthy adults."
+                caption="Across 12 weeks in Okabe et al. (2022), 250 mg/day oral NMN raised whole-blood NAD+ and NAMN without clinical lab abnormalities, establishing biochemical target engagement in healthy adults."
                 aspect="16:9"
               />
             </section>
@@ -334,7 +334,7 @@ export default function NmnNadHumanTrialArticlePage() {
                 >
                   Yoshino et al. (2021, PMID 33888596)
                 </a>{' '}
-                studied postmenopausal women with prediabetes who were overweight or obese (NCT03151239). Using the gold-standard hyperinsulinemic-euglycemic clamp, NMN supplementation increased insulin-stimulated muscle glucose disposal, enhanced skeletal muscle AKT and mTOR insulin signaling phosphorylation, and up-regulated platelet-derived growth factor receptor β (PDGFRβ) and muscle-remodeling gene expression—changes absent in the placebo group.
+                studied postmenopausal women with prediabetes who were overweight or obese (NCT03151239). Using the gold-standard hyperinsulinemic-euglycemic clamp, NMN supplementation increased insulin-stimulated muscle glucose disposal, enhanced skeletal muscle AKT and mTOR insulin signaling phosphorylation, and up-regulated platelet-derived growth factor receptor β (PDGFRβ) and muscle-remodeling gene expression, changes absent in the placebo group.
               </p>
               <p>
                 In a larger 60-day multicenter, double-blind, placebo-controlled, dose-dependent trial,{' '}
@@ -381,7 +381,7 @@ export default function NmnNadHumanTrialArticlePage() {
             <section id="biomarker-vs-lifespan" className="article-section">
               <h2>Biomarker vs lifespan: does NMN slow aging in people?</h2>
               <p>
-                Understanding the difference between <strong>biomarker vs lifespan</strong> evidence is essential whenever you read headlines asking <strong>does NMN slow aging</strong>. Raising whole-blood NAD+ in a 60-day or 12-week trial demonstrates <em>pharmacodynamic target engagement</em>—meaning the supplement reached circulation and shifted its intended biochemical pathway. It does not by itself prove slower organ aging, lower chronic disease incidence, or longer human survival.
+                Understanding the difference between <strong>biomarker vs lifespan</strong> evidence is essential whenever you read headlines asking <strong>does NMN slow aging</strong>. Raising whole-blood NAD+ in a 60-day or 12-week trial demonstrates <em>pharmacodynamic target engagement</em>, meaning the supplement reached circulation and shifted its intended biochemical pathway. It does not by itself prove slower organ aging, lower chronic disease incidence, or longer human survival.
               </p>
 
               <div className="article-question-cards">
@@ -394,7 +394,7 @@ export default function NmnNadHumanTrialArticlePage() {
                 <article>
                   <h3>What remains unproven</h3>
                   <p>
-                    No completed human trial has followed participants for years to test hard clinical endpoints—such as cardiovascular events, dementia, frailty progression, cancer incidence, or all-cause mortality—or proven that blood NAD+ elevation translates into human lifespan extension.
+                    No completed human trial has followed participants for years to test hard clinical endpoints (such as cardiovascular events, dementia, frailty progression, cancer incidence, or all-cause mortality) or proven that blood NAD+ elevation translates into human lifespan extension.
                   </p>
                 </article>
                 <article>
@@ -410,11 +410,11 @@ export default function NmnNadHumanTrialArticlePage() {
                 <article>
                   <h3>How interventions compare in older adults</h3>
                   <p>
-                    Unlike NMN&rsquo;s early metabolic findings, functional interventions backed by multi-trial pooling—such as progressive resistance training paired with{' '}
+                    Unlike NMN&rsquo;s early metabolic findings, functional interventions backed by multi-trial pooling (such as progressive resistance training paired with{' '}
                     <Link className="text-link" href="/articles/creatine-after-60">
                       creatine after 60
                     </Link>
-                    —directly measure strength, chair-stand function, and lean tissue mass in older adults.
+                    ) directly measure strength, chair-stand function, and lean tissue mass in older adults.
                   </p>
                 </article>
               </div>

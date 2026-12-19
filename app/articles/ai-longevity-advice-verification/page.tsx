@@ -105,12 +105,12 @@ const faqItems = [
   {
     question: 'What are the three manual checks to verify longevity claims from AI?',
     answer:
-      'First, check the Source by opening the cited PubMed paper directly and confirming its title, authors, journal, and year rather than trusting a chat link or PMID string. Second, check the Subjects to see whether the data came from humans, mice, or cells—along with sample size and study design. Third, check the Outcome to see what actually changed compared with a control group, because a blood biomarker or a 30-second chair-stand test is not proof of human lifespan extension.',
+      'First, check the Source by opening the cited PubMed paper directly and confirming its title, authors, journal, and year rather than trusting a chat link or PMID string. Second, check the Subjects to see whether the data came from humans, mice, or cells, along with sample size and study design. Third, check the Outcome to see what actually changed compared with a control group, because a blood biomarker or a 30-second chair-stand test is not proof of human lifespan extension.',
   },
   {
     question: 'Does a real PubMed citation mean a longevity claim about human lifespan is true?',
     answer:
-      'No. Even when a citation is real, an answer can overstate what the study actually measured. For example, in the RAPA-EX-01 randomized trial (Stanfield et al., 2026, PMID 41985884), 40 sedentary older adults took weekly rapamycin (sirolimus) 6 mg or placebo with exercise for 13 weeks. The primary outcome was 30-second chair-stand repetitions—not lifespan—and rapamycin did not show a statistically significant advantage on the primary intention-to-treat analysis.',
+      'No. Even when a citation is real, an answer can overstate what the study actually measured. For example, in the RAPA-EX-01 randomized trial (Stanfield et al., 2026, PMID 41985884), 40 sedentary older adults took weekly rapamycin (sirolimus) 6 mg or placebo with exercise for 13 weeks. The primary outcome was 30-second chair-stand repetitions (not lifespan), and rapamycin did not show a statistically significant advantage on the primary intention-to-treat analysis.',
   },
   {
     question: 'How does ProAge Atlas reduce citation errors in Evidence Copilot?',
@@ -160,17 +160,17 @@ const citationAuditStudies = [
 
 const verificationChecklist = [
   {
-    step: '1. Source — verify title, authors, and PMID on PubMed',
+    step: '1. Source: verify title, authors, and PMID on PubMed',
     detail:
-      'Copy the paper title or PMID into PubMed directly. Confirm that the authors, journal, volume, and publication year match the actual record—never assume a formatted DOI or PMID inside a chat reply points to the right study.',
+      'Copy the paper title or PMID into PubMed directly. Confirm that the authors, journal, volume, and publication year match the actual record. Never assume a formatted DOI or PMID inside a chat reply points to the right study.',
   },
   {
-    step: '2. Subjects — separate humans, mice, and cell models',
+    step: '2. Subjects: separate humans, mice, and cell models',
     detail:
       'Check who or what was studied: cell lines, mice, observational cohorts, or randomized human trials. Note the sample size, participant age range, and whether the comparison had a blinded placebo or control group.',
   },
   {
-    step: '3. Outcome — distinguish biomarkers and function from lifespan',
+    step: '3. Outcome: distinguish biomarkers and function from lifespan',
     detail:
       'Identify the prespecified primary endpoint and follow-up duration. A shift in a blood marker, an epigenetic clock, or a 30-second chair-stand test is not equivalent to extending human lifespan or preventing chronic disease.',
   },
@@ -239,7 +239,7 @@ export default function AiLongevityAdviceVerificationPage() {
               <p className="page-lead">
                 <strong>AI longevity advice</strong> often reads like a finished scientific summary even when underlying references are broken or missing. Peer-reviewed audits of{' '}
                 <strong>ChatGPT health advice accuracy</strong> and{' '}
-                <strong>AI medical citation hallucinations</strong> (PMID 37679503, PMID 37337480) show why fluent prose is not proof—and how three manual checks help you{' '}
+                <strong>AI medical citation hallucinations</strong> (PMID 37679503, PMID 37337480) show why fluent prose is not proof, and how three manual checks help you{' '}
                 <strong>verify longevity claims</strong> in{' '}
                 <strong>evidence-based aging research</strong> before acting on or sharing them.
               </p>
@@ -302,7 +302,7 @@ export default function AiLongevityAdviceVerificationPage() {
             <section id="ai-citation-hallucinations" className="article-section">
               <h2>AI medical citation hallucinations and ChatGPT health advice accuracy</h2>
               <p>
-                When someone asks a general-purpose chatbot about supplements, peptides, or anti-aging interventions, the response frequently arrives with confident prose, plausible author surnames, and realistic journal formatting. Yet two peer-reviewed bibliographic audits from 2023 demonstrated that realistic citation formatting does not guarantee an underlying paper exists—or that its metadata is right.
+                When someone asks a general-purpose chatbot about supplements, peptides, or anti-aging interventions, the response frequently arrives with confident prose, plausible author surnames, and realistic journal formatting. Yet two peer-reviewed bibliographic audits from 2023 demonstrated that realistic citation formatting does not guarantee an underlying paper exists, or that its metadata is right.
               </p>
 
               <div className="article-table-wrap">
@@ -417,7 +417,7 @@ export default function AiLongevityAdviceVerificationPage() {
                   <strong>Subjects check:</strong> Researchers enrolled 40 sedentary adults aged 65–85 years (mean 72.2 years; 47.5% female) and randomized them 1:1 to once-weekly oral sirolimus (rapamycin) 6 mg or matched placebo for 13 weeks while both groups performed standardized home resistance (chair-stands) and endurance (exercycle) training three times per week.
                 </li>
                 <li>
-                  <strong>Outcome check:</strong> The primary endpoint was change in 30-second chair-stand repetitions at 13 weeks—not human lifespan or chronic disease incidence. Both groups improved with exercise, and the primary intention-to-treat analysis found no significant benefit from sirolimus (−2.13 repetitions vs. placebo; 95% CI −4.61 to 0.34; <em>p</em> = 0.089), while complete-case (<em>p</em> = 0.045) and per-protocol (<em>p</em> = 0.007) sensitivity analyses favored placebo. Secondary measures included grip strength, 6-minute walk distance, SF-36 quality-of-life scores, C-reactive protein, and epigenetic age measures, alongside a higher total adverse-event count with sirolimus (99 vs. 63 events, including one possibly drug-related serious adverse event of pneumonia).
+                  <strong>Outcome check:</strong> The primary endpoint was change in 30-second chair-stand repetitions at 13 weeks, not human lifespan or chronic disease incidence. Both groups improved with exercise, and the primary intention-to-treat analysis found no significant benefit from sirolimus (−2.13 repetitions vs. placebo; 95% CI −4.61 to 0.34; <em>p</em> = 0.089), while complete-case (<em>p</em> = 0.045) and per-protocol (<em>p</em> = 0.007) sensitivity analyses favored placebo. Secondary measures included grip strength, 6-minute walk distance, SF-36 quality-of-life scores, C-reactive protein, and epigenetic age measures, alongside a higher total adverse-event count with sirolimus (99 vs. 63 events, including one possibly drug-related serious adverse event of pneumonia).
                 </li>
               </ul>
 
@@ -452,7 +452,7 @@ export default function AiLongevityAdviceVerificationPage() {
                 <article>
                   <h3>Demand live source retrieval</h3>
                   <p>
-                    Prefer tools that fetch real PubMed-indexed abstracts at query time—such as{' '}
+                    Prefer tools that fetch real PubMed-indexed abstracts at query time, such as{' '}
                     <Link className="text-link" href="/laboratory/ask">
                       ProAge Atlas Evidence Copilot
                     </Link>
@@ -472,7 +472,7 @@ export default function AiLongevityAdviceVerificationPage() {
                 <article>
                   <h3>Check safety &amp; null findings</h3>
                   <p>
-                    Ask what happened in the placebo arm and how many adverse events occurred—as shown in the{' '}
+                    Ask what happened in the placebo arm and how many adverse events occurred, as shown in the{' '}
                     <Link className="text-link" href="/articles/rapamycin-muscle-strength-human-trial">
                       RAPA-EX-01 rapamycin trial analysis
                     </Link>
@@ -482,7 +482,7 @@ export default function AiLongevityAdviceVerificationPage() {
                 <article>
                   <h3>Audit how AI is evaluated</h3>
                   <p>
-                    Review the four criteria ProAge Atlas uses to judge research assistants—source fidelity, unsupported claims, correction effort, and measurement distinctions—on our{' '}
+                    Review the four criteria ProAge Atlas uses to judge research assistants (source fidelity, unsupported claims, correction effort, and measurement distinctions) on our{' '}
                     <Link className="text-link" href="/laboratory/ai-evaluation">
                       AI &amp; scientific judgment page
                     </Link>
@@ -550,11 +550,11 @@ export default function AiLongevityAdviceVerificationPage() {
                     <strong>Model-era limitations:</strong> Both ChatGPT citation studies (PMID 37679503 and PMID 37337480) tested ungrounded 2023 versions (GPT-3.5 and GPT-4) without live bibliographic search. They do not measure the exact error rate of every newer model, browsing mode, or retrieval-augmented system.
                   </li>
                   <li>
-                    <strong>Retrieval limits:</strong> Even when an assistant grounds responses in PubMed abstracts—including{' '}
+                    <strong>Retrieval limits:</strong> Even when an assistant grounds responses in PubMed abstracts (including{' '}
                     <Link className="text-link" href="/laboratory/ask">
                       Evidence Copilot
                     </Link>
-                    —abstract-only summaries can miss protocol details, subgroup caveats, or full-text statistical tables. Always inspect the primary paper before making clinical or research decisions.
+                    ), abstract-only summaries can miss protocol details, subgroup caveats, or full-text statistical tables. Always inspect the primary paper before making clinical or research decisions.
                   </li>
                 </ul>
               </div>

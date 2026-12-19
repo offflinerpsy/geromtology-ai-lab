@@ -60,7 +60,7 @@ const guides: readonly HealthyAgingGuide[] = [
     meta: 'PMID 29676998',
     title: 'Biological age: what can PhenoAge really tell you?',
     summary:
-      'How the Levine et al. (2018) Clinical PhenoAge equation combines chronological age with 9 routine blood markers — and what it cannot prove.',
+      'How the Levine et al. (2018) Clinical PhenoAge equation combines chronological age with 9 routine blood markers, and what it cannot prove.',
     image: '/images/phenoage-biomarkers.webp',
     imageAlt: 'Illustration of the nine routine clinical blood biomarkers used in the PhenoAge model',
   },
@@ -90,7 +90,7 @@ const guides: readonly HealthyAgingGuide[] = [
     href: '/articles/strength-training-after-80',
     category: 'muscle-strength',
     categoryLabel: 'Muscle & Strength',
-    meta: 'PMID 8000516',
+    meta: 'PMID 8190152',
     title: 'Strength training after 80: is it too late to get stronger?',
     summary:
       'Evidence review of progressive resistance training in adults in their 80s and 90s, starting with the landmark Fiatarone 1994 trial.',
@@ -126,7 +126,7 @@ const guides: readonly HealthyAgingGuide[] = [
     meta: 'Mouse study · PMID 41672073',
     title: 'Partial reprogramming and memory: what happened in mice?',
     summary:
-      'Plain-English review of the 2026 Neuron study on cellular reprogramming in aged mouse models — and the gap before human trials.',
+      'Plain-English review of the 2026 Neuron study on cellular reprogramming in aged mouse models, and the gap before human trials.',
     image: '/images/reprogramming-neurons.webp',
     imageAlt: 'Illustration of aging and rejuvenated neural cells from mouse memory research',
   },

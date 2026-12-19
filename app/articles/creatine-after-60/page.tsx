@@ -114,7 +114,7 @@ const faqItems = [
   {
     question: 'Does creatine harm the kidneys or raise creatinine on blood tests?',
     answer:
-      'In adults with healthy kidney function, recommended doses of 3–5 g/day have not been shown to cause kidney injury in randomized trials and position reviews (Antonio et al., 2021; PMID 33557850). However, creatine naturally converts non-enzymatically into creatinine, which can modestly raise serum creatinine on a lab panel without reflecting reduced kidney filtration—and anyone with chronic kidney disease should consult a physician first.',
+      'In adults with healthy kidney function, recommended doses of 3–5 g/day have not been shown to cause kidney injury in randomized trials and position reviews (Antonio et al., 2021; PMID 33557850). However, creatine naturally converts non-enzymatically into creatinine, which can modestly raise serum creatinine on a lab panel without reflecting reduced kidney filtration. Anyone with chronic kidney disease should consult a physician first.',
   },
 ];
 
@@ -224,7 +224,7 @@ export default function CreatineAfter60ArticlePage() {
                 Creatine after 60: does it help <em>build muscle</em>?
               </h1>
               <p className="page-lead">
-                Evidence from randomized trials of creatine after 60 shows that creatine for older adults can modestly counter sarcopenia and add lean muscle mass—but only when paired with consistent resistance training, while creatine kidney safety hinges on separating harmless serum creatinine shifts from underlying renal disease.
+                Evidence from randomized trials of creatine after 60 shows that creatine for older adults can modestly counter sarcopenia and add lean muscle mass, but only when paired with consistent resistance training. Creatine kidney safety hinges on separating harmless serum creatinine shifts from underlying renal disease.
               </p>
               <div className="article-hero-actions">
                 <BeButton href="/calculators/phenoage-biological-age-calculator" variant="primary" size="md" arrow>
@@ -270,17 +270,17 @@ export default function CreatineAfter60ArticlePage() {
           <div className="article-copy">
             <ArticleTakeawayBox>
               <p>
-                Yes, creatine monohydrate modestly helps adults over 60 build lean muscle mass and strength—but only alongside regular resistance training. Across 22 randomized trials, daily creatine plus strength exercise added about 1.37 kg more lean tissue than exercise alone. Taking 3–5 g daily appears safe for healthy kidneys, though it can harmlessly raise blood creatinine readings.
+                Yes, creatine monohydrate modestly helps adults over 60 build lean muscle mass and strength, but only alongside regular resistance training. Across 22 randomized trials, daily creatine plus strength exercise added about 1.37 kg more lean tissue than exercise alone. Taking 3–5 g daily appears safe for healthy kidneys, though it can harmlessly raise blood creatinine readings.
               </p>
             </ArticleTakeawayBox>
 
             <section id="creatine-after-60-overview" className="article-section">
               <h2>How creatine works for older adults and sarcopenia</h2>
               <p>
-                After age 60, progressive declines in skeletal muscle mass, strength, and power—collectively described as <strong>sarcopenia</strong> and dynapenia—raise the risk of falls, slower chair transfers, and loss of independence. In healthy muscle fibers, intracellular phosphocreatine serves as a rapid buffer that regenerates adenosine triphosphate (ATP) during the first seconds of heavy or repeated muscular effort.
+                After age 60, progressive declines in skeletal muscle mass, strength, and power (collectively described as <strong>sarcopenia</strong> and dynapenia) raise the risk of falls, slower chair transfers, and loss of independence. In healthy muscle fibers, intracellular phosphocreatine serves as a rapid buffer that regenerates adenosine triphosphate (ATP) during the first seconds of heavy or repeated muscular effort.
               </p>
               <p>
-                When you evaluate <strong>creatine after 60</strong>, the biology is straightforward: raising intramuscular phosphocreatine stores does not build tissue by itself, because creatine is neither an anabolic steroid nor a substitute for mechanical tension. Instead, higher phosphocreatine availability lets older adults complete slightly more work, recover faster between sets, and sustain higher training volume during <strong>resistance training</strong>—the actual stimulus that drives <strong>lean muscle mass</strong> and functional adaptation.
+                When you evaluate <strong>creatine after 60</strong>, the biology is straightforward: raising intramuscular phosphocreatine stores does not build tissue by itself, because creatine is neither an anabolic steroid nor a substitute for mechanical tension. Instead, higher phosphocreatine availability lets older adults complete slightly more work, recover faster between sets, and sustain higher training volume during <strong>resistance training</strong>, which is the actual stimulus that drives <strong>lean muscle mass</strong> and functional adaptation.
               </p>
 
               <ArticleFigure
@@ -294,7 +294,7 @@ export default function CreatineAfter60ArticlePage() {
             <section id="sarcopenia-evidence" className="article-section">
               <h2>What randomized trials show for lean muscle mass and strength</h2>
               <p>
-                Two independent meta-analyses and a comprehensive International Society of Sports Nutrition (ISSN) evidence review clarify what <strong>creatine for older adults</strong> reliably adds beyond strength training alone—and where expectations should remain grounded.
+                Two independent meta-analyses and a broad International Society of Sports Nutrition (ISSN) evidence review clarify what <strong>creatine for older adults</strong> reliably adds beyond strength training alone, and where expectations should remain grounded.
               </p>
               <p>
                 In the largest pooled analysis to date,{' '}
@@ -387,7 +387,7 @@ export default function CreatineAfter60ArticlePage() {
                 conclude that recommended dosages (3–5 g/day) do not cause kidney damage or renal dysfunction in individuals with healthy baseline kidney function.
               </p>
               <p>
-                The confusion stems from how standard laboratory panels estimate kidney filtration. Inside skeletal muscle, creatine and phosphocreatine spontaneously and non-enzymatically break down into <strong>creatinine</strong>, which enters the bloodstream and is cleared by the kidneys. Raising dietary or supplemental creatine increases the pool of creatine converting into creatinine—so serum creatinine and urinary creatinine can rise slightly on a routine metabolic panel as a <strong>benign laboratory artifact</strong>, even when true glomerular filtration rate (GFR) has not changed.
+                The confusion stems from how standard laboratory panels estimate kidney filtration. Inside skeletal muscle, creatine and phosphocreatine spontaneously and non-enzymatically break down into <strong>creatinine</strong>, which enters the bloodstream and is cleared by the kidneys. Raising dietary or supplemental creatine increases the pool of creatine converting into creatinine, so serum creatinine and urinary creatinine can rise slightly on a routine metabolic panel as a <strong>benign laboratory artifact</strong>, even when true glomerular filtration rate (GFR) has not changed.
               </p>
               <p>
                 That distinction matters directly if you track longevity panels or biological age calculators. Because serum creatinine is one of the nine blood inputs in the{' '}
@@ -401,7 +401,7 @@ export default function CreatineAfter60ArticlePage() {
             <section id="dosing-safety-checklist" className="article-section">
               <h2>Practical dosing &amp; safety checklist for resistance training after 60</h2>
               <p>
-                Before starting any supplement, review your medical history and current medications with a healthcare professional—especially because kidney function and prescription regimens vary widely after 60. When cleared, clinical trials converge on a simple, low-friction protocol:
+                Before starting any supplement, review your medical history and current medications with a healthcare professional, especially because kidney function and prescription regimens vary widely after 60. When cleared, clinical trials converge on a simple, low-friction protocol:
               </p>
 
               <div className="article-question-cards">
@@ -434,7 +434,7 @@ export default function CreatineAfter60ArticlePage() {
               <ArticleFigure
                 src="/images/creatine-dosing-safety.webp"
                 alt="Editorial three-dimensional illustration representing a daily 3 to 5 gram creatine monohydrate protocol paired with hydration, resistance exercise, and renal biomarker awareness."
-                caption="A steady 3–5 g/day creatine monohydrate routine, regular hydration, and 2–3 weekly resistance sessions form the evidence-backed protocol—alongside medical clearance if kidney disease is present."
+                caption="A steady 3–5 g/day creatine monohydrate routine, regular hydration, and 2–3 weekly resistance sessions form the evidence-backed protocol, alongside medical clearance if kidney disease is present."
                 aspect="16:9"
               />
 

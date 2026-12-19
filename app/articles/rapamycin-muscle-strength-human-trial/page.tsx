@@ -106,7 +106,7 @@ const faqItems = [
   {
     question: 'Why does mTOR and exercise biology create tension for muscle adaptation?',
     answer:
-      'Mechanistic target of rapamycin complex 1 (mTORC1) helps regulate cell growth and skeletal muscle protein synthesis in response to mechanical loading, while rapamycin (sirolimus) inhibits mTORC1. Although preclinical models motivated a cycling hypothesis—alternating mTORC1 inhibition and exercise activation—RAPA-EX-01 tested that hypothesis directly in older adults and found no functional benefit over exercise plus placebo, with signals of modest short-term attenuation in sensitivity analyses.',
+      'Mechanistic target of rapamycin complex 1 (mTORC1) helps regulate cell growth and skeletal muscle protein synthesis in response to mechanical loading, while rapamycin (sirolimus) inhibits mTORC1. Although preclinical models motivated a cycling hypothesis (alternating mTORC1 inhibition and exercise activation), RAPA-EX-01 tested that hypothesis directly in older adults and found no functional benefit over exercise plus placebo, with signals of modest short-term attenuation in sensitivity analyses.',
   },
   {
     question: 'What adverse events were reported in rapamycin trials in older adults?',
@@ -116,7 +116,7 @@ const faqItems = [
   {
     question: 'Does current rapamycin longevity evidence prove longer life or healthspan in humans?',
     answer:
-      'No. Controlled human studies to date—including the 13-week RAPA-EX-01 trial (PMID 41985884), the 8-week Kraig et al. pilot (PMID 29408453), the 6-week Mannick et al. TORC1-inhibition immune trial (PMID 29997249), and the 48-week PEARL study (Moel et al., 2025; PMID 40188830)—have evaluated short-term safety, immune responses, DXA body composition, or functional surrogates rather than human lifespan or multi-year disease endpoints.',
+      'No. Controlled human studies to date (including the 13-week RAPA-EX-01 trial, PMID 41985884; the 8-week Kraig et al. pilot, PMID 29408453; the 6-week Mannick et al. TORC1-inhibition immune trial, PMID 29997249; and the 48-week PEARL study by Moel et al., 2025, PMID 40188830) have evaluated short-term safety, immune responses, DXA body composition, or functional surrogates rather than human lifespan or multi-year disease endpoints.',
   },
 ];
 
@@ -144,7 +144,7 @@ const faqStructuredData = {
 
 const studyComparisons = [
   {
-    study: 'Stanfield et al., 2026 — RAPA-EX-01 (PMID 41985884)',
+    study: 'Stanfield et al., 2026: RAPA-EX-01 (PMID 41985884)',
     design: '13-week double-blind RCT · 40 sedentary adults aged 65–85 (mean 72.2 years; 47.5% female); 6 mg weekly sirolimus vs. placebo + 3×/week home exercise',
     findings:
       'Both groups improved 30-s chair stands; primary ITT difference was −2.13 reps (95% CI −4.61 to 0.34; p = 0.089). Complete-case (−2.46 reps, p = 0.045) and per-protocol (−3.44 reps, p = 0.007) analyses favored placebo. Higher total AEs with sirolimus (99 vs. 63), including 1 pneumonia SAE.',
@@ -162,7 +162,7 @@ const studyComparisons = [
       'Up-regulated antiviral gene expression, improved influenza vaccination response, and significantly reduced self-reported infection rates over 1 year (P = 0.001). Did not evaluate resistance-training strength adaptation.',
   },
   {
-    study: 'Moel et al., 2025 — PEARL (PMID 40188830)',
+    study: 'Moel et al., 2025: PEARL (PMID 40188830)',
     design: '48-week decentralized double-blind RCT · Healthy normative-aging adults randomized to placebo, 5 mg, or 10 mg compounded rapamycin weekly',
     findings:
       'Primary endpoint (DXA visceral adiposity) did not differ significantly (p = 0.942). Adverse events were similar across arms; exploratory subgroup gains appeared in DXA lean tissue mass and pain in women on 10 mg weekly, without an exercise-strength pairing.',
@@ -232,7 +232,7 @@ export default function RapamycinMuscleStrengthArticlePage() {
                 Rapamycin and muscle strength: what did the <em>human trial</em> find?
               </h1>
               <p className="page-lead">
-                In the RAPA-EX-01 rapamycin human trial (PMID 41985884), 40 older adults completed the same 13-week exercise program with weekly sirolimus or placebo. Understanding how mTOR and exercise interact—and why rapamycin muscle strength outcomes showed no added benefit alongside higher adverse-event counts—is essential context for evaluating rapamycin longevity evidence.
+                In the RAPA-EX-01 rapamycin human trial (PMID 41985884), 40 older adults completed the same 13-week exercise program with weekly sirolimus or placebo. Understanding how mTOR and exercise interact, and why rapamycin muscle strength outcomes showed no added benefit alongside higher adverse-event counts, is essential context for evaluating rapamycin longevity evidence.
               </p>
               <div className="article-hero-actions">
                 <BeButton href="/calculators/phenoage-biological-age-calculator" variant="primary" size="md" arrow>
@@ -294,7 +294,7 @@ export default function RapamycinMuscleStrengthArticlePage() {
               <ArticleFigure
                 src="/images/rapamycin-mtor-pathway.webp"
                 alt="Three-dimensional cellular diagram contrasting skeletal muscle mechanical loading activating mTORC1 protein synthesis with once-weekly sirolimus (rapamycin) inhibition of the same pathway."
-                caption="Exercise activates mTORC1 to support skeletal muscle adaptation, whereas sirolimus (rapamycin) inhibits mTORC1—creating a direct mechanistic question tested in RAPA-EX-01."
+                caption="Exercise activates mTORC1 to support skeletal muscle adaptation, whereas sirolimus (rapamycin) inhibits mTORC1, creating a direct mechanistic question tested in RAPA-EX-01."
                 aspect="16:9"
               />
             </section>
@@ -314,10 +314,10 @@ export default function RapamycinMuscleStrengthArticlePage() {
                 conducted <strong>RAPA-EX-01</strong> (ACTRN12624000790549), a 13-week randomized, double-blind, placebo-controlled <strong>rapamycin human trial</strong>. Investigators randomized <strong>40 sedentary adults aged 65–85 years</strong> (mean age 72.2 years; 47.5% female) 1:1 to receive either <strong>6 mg of sirolimus once weekly</strong> or a matched placebo. Both groups followed the identical standardized home-based program three times per week combining resistance training (chair-stands) and endurance exercise (exercycle).
               </p>
               <p>
-                The primary endpoint was the change in <strong>30-second chair-stand repetitions</strong> at week 13. Both arms improved—confirming that home-based training itself worked—but rapamycin added no advantage. In the primary intention-to-treat ANCOVA (adjusted for baseline performance, age stratum, and sex), the adjusted mean difference (sirolimus minus placebo) was <strong>−2.13 repetitions</strong> (95% CI −4.61 to 0.34; <em>p</em> = 0.089).
+                The primary endpoint was the change in <strong>30-second chair-stand repetitions</strong> at week 13. Both arms improved (confirming that home-based training itself worked), but rapamycin added no advantage. In the primary intention-to-treat ANCOVA (adjusted for baseline performance, age stratum, and sex), the adjusted mean difference (sirolimus minus placebo) was <strong>−2.13 repetitions</strong> (95% CI −4.61 to 0.34; <em>p</em> = 0.089).
               </p>
               <p>
-                Prespecified sensitivity analyses went further, showing statistically significant differences favoring placebo: <strong>−2.46 repetitions</strong> in the complete-case analysis (16 sirolimus vs. 19 placebo; 95% CI −4.87 to −0.06; <em>p</em> = 0.045) and <strong>−3.44 repetitions</strong> in the per-protocol analysis (15 sirolimus vs. 16 placebo; 95% CI −5.86 to −0.99; <em>p</em> = 0.007). Secondary functional metrics—6-minute walk distance (−4.87 m; <em>p</em> = 0.706), grip strength (−1.13 kg; <em>p</em> = 0.344), and SF-36 quality-of-life scores—also showed small, non-significant differences leaning toward placebo.
+                Prespecified sensitivity analyses went further, showing statistically significant differences favoring placebo: <strong>−2.46 repetitions</strong> in the complete-case analysis (16 sirolimus vs. 19 placebo; 95% CI −4.87 to −0.06; <em>p</em> = 0.045) and <strong>−3.44 repetitions</strong> in the per-protocol analysis (15 sirolimus vs. 16 placebo; 95% CI −5.86 to −0.99; <em>p</em> = 0.007). Secondary functional metrics (6-minute walk distance, −4.87 m, <em>p</em> = 0.706; grip strength, −1.13 kg, <em>p</em> = 0.344; and SF-36 quality-of-life scores) also showed small, non-significant differences leaning toward placebo.
               </p>
 
               <ArticleFigure
@@ -342,7 +342,7 @@ export default function RapamycinMuscleStrengthArticlePage() {
                 >
                   PMID 41985884
                 </a>
-                ), 17 participants (85%) in each arm experienced at least one adverse event, yet the total event count was substantially higher with sirolimus than with placebo (<strong>99 vs. 63 total adverse events</strong>)—and included one serious adverse event of <strong>pneumonia</strong> deemed possibly drug-related. The authors concluded that weekly 6 mg sirolimus did not enhance short-term exercise gains, may have modestly attenuated functional adaptation, and increased minor adverse-event burden.
+                ), 17 participants (85%) in each arm experienced at least one adverse event, yet the total event count was substantially higher with sirolimus than with placebo (<strong>99 vs. 63 total adverse events</strong>), including one serious adverse event of <strong>pneumonia</strong> deemed possibly drug-related. The authors concluded that weekly 6 mg sirolimus did not enhance short-term exercise gains, may have modestly attenuated functional adaptation, and increased minor adverse-event burden.
               </p>
               <p>
                 Comparing RAPA-EX-01 alongside three other peer-reviewed human trials illustrates how heterogeneous the human evidence remains:
@@ -395,7 +395,7 @@ export default function RapamycinMuscleStrengthArticlePage() {
                 >
                   Mannick et al. (2018, Sci Transl Med, PMID 29997249)
                 </a>{' '}
-                tested 6 weeks of low-dose selective TORC1 inhibition (BEZ235 plus RAD001) in 264 elderly adults and found improved influenza vaccine responses and fewer infections over 1 year (<em>P</em> = 0.001)—an immune endpoint rather than muscular adaptation. Meanwhile, the 48-week decentralized PEARL study (
+                tested 6 weeks of low-dose selective TORC1 inhibition (BEZ235 plus RAD001) in 264 elderly adults and found improved influenza vaccine responses and fewer infections over 1 year (<em>P</em> = 0.001), which is an immune endpoint rather than muscular adaptation. Meanwhile, the 48-week decentralized PEARL study (
                 <a
                   className="text-link"
                   href="https://pubmed.ncbi.nlm.nih.gov/40188830/"
@@ -404,7 +404,7 @@ export default function RapamycinMuscleStrengthArticlePage() {
                 >
                   Moel et al., 2025, Aging, PMID 40188830
                 </a>
-                ) found no change in its primary DXA visceral adiposity endpoint (<em>p</em> = 0.942) and similar adverse-event rates at 5 mg or 10 mg weekly, with exploratory subgroup gains in lean tissue mass and pain reported in women on 10 mg weekly—again without pairing rapamycin with a structured exercise intervention.
+                ) found no change in its primary DXA visceral adiposity endpoint (<em>p</em> = 0.942) and similar adverse-event rates at 5 mg or 10 mg weekly, with exploratory subgroup gains in lean tissue mass and pain reported in women on 10 mg weekly, again without pairing rapamycin with a structured exercise intervention.
               </p>
             </section>
 
@@ -418,7 +418,7 @@ export default function RapamycinMuscleStrengthArticlePage() {
                 <article>
                   <h3>Exercise did the heavy lifting</h3>
                   <p>
-                    In RAPA-EX-01, both the placebo and sirolimus groups improved 30-second chair-stand repetitions over 13 weeks of home resistance and cycling training—echoing what{' '}
+                    In RAPA-EX-01, both the placebo and sirolimus groups improved 30-second chair-stand repetitions over 13 weeks of home resistance and cycling training, echoing what{' '}
                     <Link className="text-link" href="/articles/strength-training-after-80">
                       strength training after 80
                     </Link>{' '}

@@ -1,2 +1,27 @@
 import { SITE_ORIGIN } from '@/lib/seo';
-export function GET(){return new Response(`User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /manage/\nDisallow: /auth/\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`,{headers:{'Content-Type':'text/plain; charset=utf-8'}})}
+
+const DISALLOW_RULES = ['Disallow: /api/', 'Disallow: /manage/', 'Disallow: /auth/'].join('\n');
+
+const ALLOWED_CRAWLERS = [
+  'Googlebot',
+  'Bingbot',
+  'OAI-SearchBot',
+  'ChatGPT-User',
+  'PerplexityBot',
+  'ClaudeBot',
+  'Applebot',
+  '*',
+];
+
+const robotsTxt = [
+  ...ALLOWED_CRAWLERS.map((agent) => `User-agent: ${agent}\nAllow: /\n${DISALLOW_RULES}`),
+  `Sitemap: ${SITE_ORIGIN}/sitemap.xml`,
+].join('\n\n') + '\n';
+
+export function GET() {
+  return new Response(robotsTxt, {
+    headers: {
+      'Content-Type': 'text/plain; charset=utf-8',
+    },
+  });
+}

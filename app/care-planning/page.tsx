@@ -14,7 +14,7 @@ import { faqPageSchema, medicalWebPageSchema, pageMetadata } from '@/lib/seo';
 const path = '/care-planning';
 const title = 'Proactive Care Planning & Aging in Place Guide (US Families)';
 const description =
-  'Calm, practical US family guide comparing Aging in Place, Concierge Home Care, Independent Living, Life Plan Communities (CCRC), and Memory Care — including Medicare coverage boundaries.';
+  'Calm, practical US family guide comparing Aging in Place, Concierge Home Care, Independent Living, Life Plan Communities (CCRC), and Memory Care, including Medicare coverage boundaries.';
 
 export const metadata: Metadata = pageMetadata(title, description, path, {
   keywords: [
@@ -34,7 +34,7 @@ const careFormats: readonly CareFormatItem[] = [
     subtitle:
       'Stay in a familiar home with targeted accessibility updates and fall-prevention upgrades.',
     independence:
-      'High — remains in current home with targeted accessibility updates',
+      'High: remains in current home with targeted accessibility updates',
     costStructure:
       'One-time home upgrades (grab bars, lighting, ramp, bath retrofit) plus routine household upkeep',
     medicare:
@@ -49,7 +49,7 @@ const careFormats: readonly CareFormatItem[] = [
     subtitle:
       'Flexible scheduled help at home for meals, rides, errands, or personal care routines.',
     independence:
-      'High to moderate — scheduled help with meals, rides, errands, or personal care at home',
+      'High to moderate: scheduled help with meals, rides, errands, or personal care at home',
     costStructure:
       'Hourly private-pay rate (varies sharply by US metro area and weekly hour minimums)',
     medicare:
@@ -64,7 +64,7 @@ const careFormats: readonly CareFormatItem[] = [
     subtitle:
       'Maintenance-free private apartment or cottage with dining, housekeeping, and social life.',
     independence:
-      'High — private apartment or cottage with dining, housekeeping, and social calendar',
+      'High: private apartment or cottage with dining, housekeeping, and social calendar',
     costStructure:
       'Monthly rental or lease fee; personal care aides are usually hired separately if needs grow',
     medicare:
@@ -79,7 +79,7 @@ const careFormats: readonly CareFormatItem[] = [
     subtitle:
       'Multi-level campus offering continuity from independent living to higher support over time.',
     independence:
-      'Continuum — transitions from Independent Living to higher support on the same campus',
+      'Continuum: transitions from Independent Living to higher support on the same campus',
     costStructure:
       'Entrance fee (contract types A, B, or C) plus ongoing monthly fee; refundability terms vary',
     medicare:
@@ -94,7 +94,7 @@ const careFormats: readonly CareFormatItem[] = [
     subtitle:
       'Structured, secure residence staffed around the clock for cognitive safety and daily cues.',
     independence:
-      'Structured — secure residential setting with 24/7 staff trained in cognitive support',
+      'Structured: secure residential setting with 24/7 staff trained in cognitive support',
     costStructure:
       'All-inclusive or tiered monthly private-pay fee; long-term care insurance may help if active',
     medicare:
@@ -128,7 +128,7 @@ const readinessChecklist: readonly ReadinessChecklistItem[] = [
   {
     title: 'Schedule calm, unhurried family tours while health is stable',
     detail:
-      'Visiting two or three local options early preserves personal choice, wait-list access, and clear preferences — instead of deciding under hospital discharge pressure.',
+      'Visiting two or three local options early preserves personal choice, wait-list access, and clear preferences instead of deciding under hospital discharge pressure.',
   },
 ];
 

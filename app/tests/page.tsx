@@ -100,7 +100,7 @@ export default function TestsHubPage() {
 
       <TestsHubInteractive breadcrumb={breadcrumb} />
 
-      {/* Consolidated Next-Step Section — NO stacked redundant fallback boxes */}
+      {/* Consolidated Next-Step Section: NO stacked redundant fallback boxes */}
       <section className="th-section th-section-divider" aria-label="Next steps">
         <div className="hub-shell">
           <BeScrollReveal>

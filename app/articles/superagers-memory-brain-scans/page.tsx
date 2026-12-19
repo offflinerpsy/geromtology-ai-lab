@@ -106,12 +106,12 @@ const faqItems = [
   {
     question: 'What did the Vallecas Project MRI study find about gray matter aging?',
     answer:
-      'Comparing 64 SuperAgers (mean age 81.9 years) with 55 typical older adults (mean age 82.4 years) across up to six yearly follow-ups, Garo-Pascual et al. (2023, PMID 37454673) found higher baseline gray matter volume in the medial temporal lobe, cholinergic forebrain, and motor thalamus, plus slower longitudinal total gray matter atrophy—especially within the medial temporal lobe—despite similar dementia blood biomarker concentrations in both groups.',
+      'Comparing 64 SuperAgers (mean age 81.9 years) with 55 typical older adults (mean age 82.4 years) across up to six yearly follow-ups, Garo-Pascual et al. (2023, PMID 37454673) found higher baseline gray matter volume in the medial temporal lobe, cholinergic forebrain, and motor thalamus, plus slower longitudinal total gray matter atrophy (especially within the medial temporal lobe), despite similar dementia blood biomarker concentrations in both groups.',
   },
   {
     question: 'Why did movement speed stand out in the Vallecas Project SuperAgers?',
     answer:
-      'In a machine-learning model of 89 demographic, lifestyle, and clinical variables in Garo-Pascual et al. (2023, PMID 37454673), faster movement speed—measured on tests such as Timed Up-and-Go and dominant-hand finger tapping—and better mental health were the strongest factors distinguishing SuperAgers from typical older adults, even though self-reported exercise frequency did not differ between the two groups.',
+      'In a machine-learning model of 89 demographic, lifestyle, and clinical variables in Garo-Pascual et al. (2023, PMID 37454673), faster movement speed (measured on tests such as Timed Up-and-Go and dominant-hand finger tapping) and better mental health were the strongest factors distinguishing SuperAgers from typical older adults, even though self-reported exercise frequency did not differ between the two groups.',
   },
   {
     question: 'Do SuperAgers brain scans prove one specific habit causes exceptional memory over 80?',
@@ -231,7 +231,7 @@ export default function SuperAgersMemoryBrainScansPage() {
                 <strong>gray matter aging</strong> in memory-critical regions rather than total immunity to time. Comparing the{' '}
                 <strong>Vallecas Project</strong> (PMID 37454673) with foundational{' '}
                 <strong>cognitive aging MRI</strong> studies (PMID 23158231, PMID 23198888) clarifies what preserved{' '}
-                <strong>SuperAgers memory</strong> looks like structurally—and why observational MRI patterns still leave causality unresolved.
+                <strong>SuperAgers memory</strong> looks like structurally, and why observational MRI patterns still leave causality unresolved.
               </p>
               <div className="article-hero-actions">
                 <BeButton
@@ -282,14 +282,14 @@ export default function SuperAgersMemoryBrainScansPage() {
           <div className="article-copy">
             <ArticleTakeawayBox>
               <p>
-                Longitudinal MRI scans show SuperAgers—adults over 80 with episodic memory matching 50-year-olds—retain thicker cortex and lose medial temporal gray matter more slowly than typical peers. In the Vallecas Project, faster movement speed and better mental health stood out despite similar dementia blood markers. Because these studies are observational, they cannot prove any single habit causes SuperAging.
+                Longitudinal MRI scans show SuperAgers (adults over 80 with episodic memory matching 50-year-olds) retain thicker cortex and lose medial temporal gray matter more slowly than typical peers. In the Vallecas Project, faster movement speed and better mental health stood out despite similar dementia blood markers. Because these studies are observational, they cannot prove any single habit causes SuperAging.
               </p>
             </ArticleTakeawayBox>
 
             <section id="superagers-memory-definition" className="article-section">
               <h2>SuperAgers memory and exceptional memory over 80: how cohorts define the phenotype</h2>
               <p>
-                Episodic memory—the ability to learn and recall recent verbal or everyday events—typically declines gradually with advancing age. Yet longitudinal brain-aging studies identify a subset of older adults, termed <strong>SuperAgers</strong>, who maintain episodic recall comparable to people two to three decades younger.
+                Episodic memory, the ability to learn and recall recent verbal or everyday events, typically declines gradually with advancing age. Yet longitudinal brain-aging studies identify a subset of older adults, termed <strong>SuperAgers</strong>, who maintain episodic recall comparable to people two to three decades younger.
               </p>
               <p>
                 To study <strong>exceptional memory over 80</strong> without circular assumptions, researchers define SuperAgers using strict neuropsychological thresholds rather than brain scans alone:
@@ -351,14 +351,14 @@ export default function SuperAgersMemoryBrainScansPage() {
                   <strong>Higher baseline gray matter in memory and motor circuits:</strong> Cross-sectionally, SuperAgers showed greater gray matter volume in the medial temporal lobe, cholinergic forebrain, and motor thalamus compared with age-matched typical older adults.
                 </li>
                 <li>
-                  <strong>Slower longitudinal gray matter atrophy:</strong> Over repeated yearly scans, SuperAgers lost total gray matter more slowly—most prominently within the medial temporal lobe—showing slower structural brain aging rather than zero change.
+                  <strong>Slower longitudinal gray matter atrophy:</strong> Over repeated yearly scans, SuperAgers lost total gray matter more slowly (most prominently within the medial temporal lobe), showing slower structural brain aging rather than zero change.
                 </li>
                 <li>
-                  <strong>Movement speed and mental health topped 89 predictors:</strong> In a machine-learning classification across 89 predictors, faster movement speed (including Timed Up-and-Go and dominant-hand finger tapping; Timed Up-and-Go correlated with delayed free recall at <em>r</em> = −0.39, <em>p</em> &lt; 0.0001) and better mental health were the strongest differentiators—even though self-reported exercise frequency did not differ between groups.
+                  <strong>Movement speed and mental health topped 89 predictors:</strong> In a machine-learning classification across 89 predictors, faster movement speed (including Timed Up-and-Go and dominant-hand finger tapping; Timed Up-and-Go correlated with delayed free recall at <em>r</em> = −0.39, <em>p</em> &lt; 0.0001) and better mental health were the strongest differentiators, even though self-reported exercise frequency did not differ between groups.
                 </li>
               </ul>
               <p>
-                Crucially, blood biomarkers associated with neurodegeneration and Alzheimer’s pathology—including the amyloid-β42/amyloid-β40 ratio, total tau, phosphorylated tau 181, glial fibrillary acidic protein (GFAP), and neurofilament light polypeptide (NfL)—showed similar concentrations in SuperAgers and typical older adults. The authors concluded that these differences point toward inherent biological resistance to typical age-related memory decline rather than simply lower circulating dementia-marker levels.
+                Blood biomarkers associated with neurodegeneration and Alzheimer’s pathology (including the amyloid-β42/amyloid-β40 ratio, total tau, phosphorylated tau 181, glial fibrillary acidic protein [GFAP], and neurofilament light polypeptide [NfL]) showed similar concentrations in SuperAgers and typical older adults. The authors concluded that these differences point toward inherent biological resistance to typical age-related memory decline rather than simply lower circulating dementia-marker levels.
               </p>
 
               <ArticleFigure
@@ -441,7 +441,7 @@ export default function SuperAgersMemoryBrainScansPage() {
                 <article>
                   <h3>Association is not causation</h3>
                   <p>
-                    Garo-Pascual et al. (2023) explicitly note that causality cannot be inferred from an observational cohort. Faster Timed Up-and-Go or finger-tapping speed could reflect shared neurobiological integrity—such as preserved motor-thalamus and cholinergic circuits—rather than a single exercise habit causing youthful memory.
+                    Garo-Pascual et al. (2023) explicitly note that causality cannot be inferred from an observational cohort. Faster Timed Up-and-Go or finger-tapping speed could reflect shared neurobiological integrity (such as preserved motor-thalamus and cholinergic circuits) rather than a single exercise habit causing youthful memory.
                   </p>
                 </article>
                 <article>
@@ -463,18 +463,18 @@ export default function SuperAgersMemoryBrainScansPage() {
                 <article>
                   <h3>What human trials actually test</h3>
                   <p>
-                    Unlike observational brain-aging cohorts, randomized trials measure whether a deliberate change improves physical function late in life—explored in our{' '}
+                    Unlike observational brain-aging cohorts, randomized trials measure whether a deliberate change improves physical function late in life, as explored in our{' '}
                     <Link className="text-link" href="/articles/strength-training-after-80">
                       strength training after 80 guide
                     </Link>
-                    —while everyday tracking starts with structured self-observation.
+                    , while everyday tracking starts with structured self-observation.
                   </p>
                 </article>
               </div>
 
               <ArticleFigure
                 src="/images/superagers-observational-limits.webp"
-                alt="Scientific comparison diagram separating what observational SuperAger MRI studies establish—slower gray matter atrophy, motor-speed correlation, and cortical preservation—from unproven causal or lifestyle-prescription claims."
+                alt="Scientific comparison diagram separating what observational SuperAger MRI studies establish (slower gray matter atrophy, motor-speed correlation, and cortical preservation) from unproven causal or lifestyle-prescription claims."
                 caption="Observational MRI cohorts map structural correlates of exceptional memory after age 80, but cannot prove that any single lifestyle factor produces the SuperAger phenotype."
                 aspect="16:9"
               />
