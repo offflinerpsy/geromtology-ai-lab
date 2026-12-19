@@ -28,7 +28,7 @@ const description =
   'Evidence review of creatine after 60 and creatine for older adults: how pairing supplementation with resistance training affects sarcopenia, lean muscle mass, strength, dosing, and creatine kidney safety.';
 
 const baseMetadata = pageMetadata(
-  'Creatine After 60: Does It Help Build Muscle? — ProAge Atlas',
+  'Creatine for Seniors (After 60): Does It Help Build Muscle? — ProAge Atlas',
   description,
   path,
 );
@@ -40,6 +40,7 @@ export const metadata: Metadata = {
     follow: true,
   },
   keywords: [
+    'creatine for seniors',
     'creatine after 60',
     'creatine for older adults',
     'sarcopenia',

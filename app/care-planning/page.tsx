@@ -12,12 +12,16 @@ import { getReviewer } from '@/config/reviewers';
 import { faqPageSchema, medicalWebPageSchema, pageMetadata } from '@/lib/seo';
 
 const path = '/care-planning';
-const title = 'Proactive Care Planning & Aging in Place Guide (US Families)';
+const title = 'Aging in Place Checklist & US Senior Care Planning Guide (2026)';
 const description =
   'Calm, practical US family guide comparing Aging in Place, Concierge Home Care, Independent Living, Life Plan Communities (CCRC), and Memory Care, including Medicare coverage boundaries.';
 
 export const metadata: Metadata = pageMetadata(title, description, path, {
   keywords: [
+    'aging in place checklist',
+    'aging in place vs assisted living',
+    'life plan community cost',
+    'does medicare cover aging in place',
     'aging in place vs ccrc',
     'life plan community cost US',
     'independent living vs home care',
@@ -133,6 +137,16 @@ const readinessChecklist: readonly ReadinessChecklistItem[] = [
 ];
 
 const faqItems = [
+  {
+    question: 'What are the downsides of aging in place?',
+    answer:
+      'Common tradeoffs include social isolation if driving stops, ongoing home maintenance costs, higher out-of-pocket hourly home-care expenses if daily support grows beyond part-time help, and the risk of delayed response during a fall or sudden illness. Reviewing home safety and local backup support early helps families weigh these limits realistically.',
+  },
+  {
+    question: 'How much does aging in place cost in the US?',
+    answer:
+      'Costs vary widely by metro area and care hours. One-time home safety updates (grab bars, better lighting, non-slip shower flooring, stair railings) may total a few hundred to several thousand dollars, whereas ongoing non-medical in-home care is typically billed hourly out of pocket and can exceed Independent Living rent once full-time daily assistance is needed.',
+  },
   {
     question:
       'Does Medicare pay for Aging in Place renovations, Independent Living, or CCRCs?',

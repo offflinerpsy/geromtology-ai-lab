@@ -21,15 +21,17 @@ import { getActivePartnersBySlot } from '@/config/partners';
 import { faqPageSchema, medicalWebPageSchema, pageMetadata } from '@/lib/seo';
 
 const path = '/tests/phenoage-blood-test-panel';
-const title = 'PhenoAge Blood Test Panel: How to Order All 9 Markers at Quest or Labcorp';
+const title = 'PhenoAge Blood Test & hs-CRP Blood Test Guide (Quest & Labcorp)';
 const description =
   'The exact 3 standard US lab orders — CMP, CBC with differential, and hs-CRP — that cover all 9 Clinical PhenoAge markers at Quest Diagnostics or Labcorp, plus US unit conversion checks.';
 
 export const metadata: Metadata = pageMetadata(title, description, path, {
   keywords: [
-    'phenoage blood test panel',
+    'hs-crp blood test',
+    'phenoage blood test',
     'Quest phenoage markers',
     'Labcorp phenoage panel',
+    'phenoage blood test panel',
     'hs-CRP mg/L to mg/dL',
     'CMP CBC differential hs-CRP',
   ],

@@ -18,13 +18,18 @@ import { getActivePartnersBySlot } from '@/config/partners';
 import { faqPageSchema, medicalWebPageSchema, pageMetadata } from '@/lib/seo';
 
 const path = '/tests';
-const title = 'Compare Longevity Lab Tests & Biological Age Tests (US Guide)';
+const title = 'Best Longevity Blood Test & Biological Age Tests (2026 US Guide)';
 const description =
   'Side-by-side US comparison of routine PhenoAge blood panels at Quest and Labcorp versus Function Health, InsideTracker, Superpower, and TruDiagnostic DNA methylation tests.';
 
 export const metadata: Metadata = pageMetadata(title, description, path, {
   keywords: [
     'best longevity blood test',
+    'longevity blood test',
+    'biological age test',
+    'function health review',
+    'superpower blood test',
+    'trudiagnostic review',
     'biological age test comparison',
     'PhenoAge blood test',
     'Function Health vs InsideTracker',
@@ -34,6 +39,16 @@ export const metadata: Metadata = pageMetadata(title, description, path, {
 });
 
 const faqItems = [
+  {
+    question: 'What are the most important blood tests to check for longevity?',
+    answer:
+      'Start with three standard clinical orders available at Quest Diagnostics or Labcorp: a Comprehensive Metabolic Panel (CMP) for liver, kidney, albumin, and fasting glucose; a Complete Blood Count (CBC) with differential for white blood cells, lymphocytes, MCV, and RDW-CV; and high-sensitivity C-reactive protein (hs-CRP) for systemic inflammation. Together they cover all nine Clinical PhenoAge inputs.',
+  },
+  {
+    question: 'What at-home tests can check biological age?',
+    answer:
+      'At-home biological age kits generally fall into two groups: capillary finger-prick blood spot panels and DNA methylation kits (such as TruDiagnostic) that analyze epigenetic CpG patterns. While convenient, finger-prick kits cost more per marker than a standard venous blood draw at Quest or Labcorp and cannot forecast individual lifespan.',
+  },
   {
     question: 'Do you need an expensive longevity membership to calculate PhenoAge?',
     answer:

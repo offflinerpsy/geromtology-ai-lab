@@ -14,7 +14,7 @@ import {
 } from '@/lib/seo';
 
 const path = '/calculators/phenoage-biological-age-calculator';
-const title = 'Free PhenoAge Calculator (US Units) — Biological Age from Blood Test';
+const title = 'Biological Age Calculator: Free Levine PhenoAge Blood Test (US Units)';
 const description =
   'Calculate your clinical PhenoAge biological age using 9 routine blood biomarkers. Supports US conventional and SI units, with plain-English marker explanations.';
 
@@ -27,10 +27,12 @@ export const metadata: Metadata = {
     follow: true,
   },
   keywords: [
-    'PhenoAge calculator',
     'biological age calculator',
+    'phenoage calculator',
+    'levine phenoage calculator',
+    'biological age test',
+    'biological vs chronological age',
     'US units PhenoAge',
-    'Levine 2018 PhenoAge',
     'Quest Labcorp blood markers',
     'clinical phenotypic age',
   ],
@@ -134,6 +136,11 @@ const clockComparisonRows = [
 ];
 
 const faqItems = [
+  {
+    question: 'What is the difference between biological age and chronological age?',
+    answer:
+      'Chronological age counts the calendar years since your birth date. Biological age estimates how your body is functioning relative to population mortality and health-risk patterns using blood biomarkers (like Clinical PhenoAge) or DNA methylation. Two 60-year-olds with identical birthdays can have very different biological age estimates depending on inflammation, glucose, and organ markers.',
+  },
   {
     question: 'Does Quest or Labcorp include all 9 PhenoAge markers in an annual physical?',
     answer:
