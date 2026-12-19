@@ -14,6 +14,12 @@ import AffiliateDisclosure from '@/components/funnel/AffiliateDisclosure';
 import InlineToolCTA from '@/components/funnel/InlineToolCTA';
 import VideoEmbed from '@/components/funnel/VideoEmbed';
 import ArticleFunnelStack from '@/components/funnel/ArticleFunnelStack';
+import ArticleFigure from '@/components/editorial/ArticleFigure';
+import ArticleReadingProgress from '@/components/editorial/ArticleReadingProgress';
+import ArticleTakeawayBox from '@/components/editorial/ArticleTakeawayBox';
+import ArticleToc from '@/components/editorial/ArticleToc';
+import BeFaqAccordion from '@/components/hubs/BeFaqAccordion';
+import BeButton from '@/components/motion/BeButton';
 import { medicalWebPageSchema, pageMetadata, SITE_ORIGIN } from '@/lib/seo';
 
 const path = '/articles/vo2-max-smartwatch-accuracy';
@@ -172,7 +178,7 @@ const toc = [
 
 export default function Vo2MaxSmartwatchAccuracyPage() {
   return (
-    <main id="main" className="inner-page">
+    <main id="main" className="inner-page article-editorial">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -192,7 +198,9 @@ export default function Vo2MaxSmartwatchAccuracyPage() {
         }}
       />
 
-      <section className="page-hero">
+      <ArticleReadingProgress />
+
+      <section className="page-hero article-hero-compact">
         <div className="container">
           <Breadcrumb className="page-breadcrumbs">
             <BreadcrumbList>
@@ -204,7 +212,7 @@ export default function Vo2MaxSmartwatchAccuracyPage() {
               <BreadcrumbSeparator />
               <BreadcrumbItem>
                 <BreadcrumbLink asChild>
-                  <Link href="/laboratory">Research workspace</Link>
+                  <Link href="/healthy-aging">Healthy Aging</Link>
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
@@ -225,12 +233,17 @@ export default function Vo2MaxSmartwatchAccuracyPage() {
                 <strong>cardiorespiratory fitness longevity</strong> and <strong>VO2 max aging</strong> trajectories carry strong clinical meaning.
               </p>
               <div className="article-hero-actions">
-                <Link className="article-cta" href="/laboratory">
-                  Explore ProAge Atlas workspace
-                </Link>
-                <Link className="text-link" href="/articles/phenoage-biological-age">
-                  Compare clinical PhenoAge biomarkers
-                </Link>
+                <BeButton
+                  href="/calculators/phenoage-biological-age-calculator"
+                  variant="primary"
+                  size="md"
+                  arrow
+                >
+                  Check Your Bio Age (Free)
+                </BeButton>
+                <BeButton href="/tests" variant="secondary" size="md">
+                  Compare US Lab Tests
+                </BeButton>
               </div>
             </div>
             <div className="page-hero-art">
@@ -244,35 +257,33 @@ export default function Vo2MaxSmartwatchAccuracyPage() {
 
       <div className="container page-main-content">
         <div className="article-layout">
-          <aside className="article-nav">
-            <nav aria-label="Article contents">
-              {toc.map((item) => (
-                <a key={item.id} href={`#${item.id}`}>
-                  {item.label}
+          <ArticleToc
+            items={toc}
+            resources={
+              <>
+                <Link className="aside-resource" href="/articles/strength-training-after-80">
+                  Strength Training After 80
+                  <small>Late-life physical capacity trials</small>
+                </Link>
+                <a
+                  className="aside-resource"
+                  href="https://pubmed.ncbi.nlm.nih.gov/42094313/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Lambe et al. (PMID 42094313)
+                  <small>Apple Watch Series 10 · Mayo Clin Proc Digit Health 2026</small>
                 </a>
-              ))}
-            </nav>
-            <Link className="aside-resource" href="/articles/strength-training-after-80">
-              Strength Training After 80
-              <small>Late-life physical capacity trials</small>
-            </Link>
-            <a
-              className="aside-resource"
-              href="https://pubmed.ncbi.nlm.nih.gov/42094313/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Lambe et al. (PMID 42094313)
-              <small>Apple Watch Series 10 · Mayo Clin Proc Digit Health 2026</small>
-            </a>
-          </aside>
+              </>
+            }
+          />
 
           <div className="article-copy">
-            <div className="hub-answer-summary">
+            <ArticleTakeawayBox>
               <p>
                 Consumer smartwatches estimate VO2 max from heart rate and pace rather than measuring breathing directly, so single scores frequently miss lab results. In a 2026 trial, Apple Watch Series 10 underestimated treadmill VO2 max by 6.25 mL/kg/min on average (13.2% error) with wide scatter. Watch trends can track general direction, not replace lab testing.
               </p>
-            </div>
+            </ArticleTakeawayBox>
 
             <section id="vo2-max-lab-vs-watch" className="article-section">
               <h2>VO2 max lab test vs watch: what each method actually measures</h2>
@@ -294,18 +305,12 @@ export default function Vo2MaxSmartwatchAccuracyPage() {
                 Because optical heart rate, GPS terrain, stride mechanics, ambient heat, and resting or maximal heart rate assumptions all enter the prediction equation, any error in those inputs propagates directly into the displayed fitness score.
               </p>
 
-              <figure className="article-figure article-figure-portrait">
-                <img
-                  src="/images/vo2max-oxygen-cells.webp"
-                  alt="Editorial scientific illustration comparing systemic oxygen transport from lungs and bloodstream to skeletal muscle mitochondria during VO2 max testing versus wrist-sensor estimation."
-                  width={1080}
-                  height={1350}
-                  loading="lazy"
-                />
-                <figcaption>
-                  True VO2 max reflects integrated pulmonary, cardiac, vascular, and mitochondrial oxygen delivery measured via expired gases, whereas wrist wearables infer capacity from submaximal heart rate and movement speed.
-                </figcaption>
-              </figure>
+              <ArticleFigure
+                src="/images/vo2max-oxygen-cells.webp"
+                alt="Editorial scientific illustration comparing systemic oxygen transport from lungs and bloodstream to skeletal muscle mitochondria during VO2 max testing versus wrist-sensor estimation."
+                caption="True VO2 max reflects integrated pulmonary, cardiac, vascular, and mitochondrial oxygen delivery measured via expired gases, whereas wrist wearables infer capacity from submaximal heart rate and movement speed."
+                aspect="16:9"
+              />
             </section>
 
             <section id="smartwatch-validation-studies" className="article-section">
@@ -385,18 +390,12 @@ export default function Vo2MaxSmartwatchAccuracyPage() {
                 across 24 healthy adults and five wrist-worn trackers, where MAPE exceeded 10% for every tested evaluation except the Garmin Forerunner 920XT (MAPE 7.3%, which still significantly underestimated VO<sub>2</sub> max at <em>p</em> = 0.027).
               </p>
 
-              <figure className="article-figure article-figure-portrait">
-                <img
-                  src="/images/vo2max-watch-vs-lab.webp"
-                  alt="Scientific data chart comparing smartwatch VO2 max validation results against laboratory indirect calorimetry in Lambe et al. 2026 (PMID 42094313), Engel et al. 2026 (PMID 40770433), and Passler et al. 2019 (PMID 31443347)."
-                  width={1080}
-                  height={1350}
-                  loading="lazy"
-                />
-                <figcaption>
-                  Across peer-reviewed validation studies, wrist-worn devices systematically underestimate criterion VO2 max on average while showing wide individual-level dispersion.
-                </figcaption>
-              </figure>
+              <ArticleFigure
+                src="/images/vo2max-watch-vs-lab.webp"
+                alt="Scientific data chart comparing smartwatch VO2 max validation results against laboratory indirect calorimetry in Lambe et al. 2026 (PMID 42094313), Engel et al. 2026 (PMID 40770433), and Passler et al. 2019 (PMID 31443347)."
+                caption="Across peer-reviewed validation studies, wrist-worn devices systematically underestimate criterion VO2 max on average while showing wide individual-level dispersion."
+                aspect="16:9"
+              />
             </section>
 
             <InlineToolCTA silo="longevity" />
@@ -478,18 +477,12 @@ export default function Vo2MaxSmartwatchAccuracyPage() {
                 </article>
               </div>
 
-              <figure className="article-figure article-figure-portrait">
-                <img
-                  src="/images/vo2max-trend-guide.webp"
-                  alt="Visual guide illustrating how to interpret smartwatch VO2 max trends over months with consistent outdoor conditions and accurate profile inputs, while reserving laboratory cardiopulmonary exercise testing for clinical precision."
-                  width={1080}
-                  height={1350}
-                  loading="lazy"
-                />
-                <figcaption>
-                  A smartwatch VO2 max number is a submaximal estimate best viewed as a rough multi-month directional signal—never a clinical diagnostic test.
-                </figcaption>
-              </figure>
+              <ArticleFigure
+                src="/images/vo2max-trend-guide.webp"
+                alt="Visual guide illustrating how to interpret smartwatch VO2 max trends over months with consistent outdoor conditions and accurate profile inputs, while reserving laboratory cardiopulmonary exercise testing for clinical precision."
+                caption="A smartwatch VO2 max number is a submaximal estimate best viewed as a rough multi-month directional signal—never a clinical diagnostic test."
+                aspect="16:9"
+              />
 
               <p>
                 To compare wearable telemetry against primary geroscience records and validated clinical calculators, explore the{' '}
@@ -522,14 +515,7 @@ export default function Vo2MaxSmartwatchAccuracyPage() {
 
             <section id="faq" className="article-section">
               <h2>Frequently asked questions</h2>
-              <div className="article-question-cards">
-                {faqItems.map((item) => (
-                  <article key={item.question}>
-                    <h3>{item.question}</h3>
-                    <p>{item.answer}</p>
-                  </article>
-                ))}
-              </div>
+              <BeFaqAccordion items={faqItems} />
             </section>
 
             <section id="sources-and-limitations" className="article-section">

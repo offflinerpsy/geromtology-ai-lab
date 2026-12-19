@@ -14,6 +14,12 @@ import AffiliateDisclosure from '@/components/funnel/AffiliateDisclosure';
 import InlineToolCTA from '@/components/funnel/InlineToolCTA';
 import VideoEmbed from '@/components/funnel/VideoEmbed';
 import ArticleFunnelStack from '@/components/funnel/ArticleFunnelStack';
+import ArticleFigure from '@/components/editorial/ArticleFigure';
+import ArticleReadingProgress from '@/components/editorial/ArticleReadingProgress';
+import ArticleTakeawayBox from '@/components/editorial/ArticleTakeawayBox';
+import ArticleToc from '@/components/editorial/ArticleToc';
+import BeFaqAccordion from '@/components/hubs/BeFaqAccordion';
+import BeButton from '@/components/motion/BeButton';
 import { medicalWebPageSchema, pageMetadata, SITE_ORIGIN } from '@/lib/seo';
 
 const path = '/articles/phenoage-biological-age';
@@ -217,7 +223,7 @@ const toc = [
 
 export default function PhenoAgeBiologicalAgeArticlePage() {
   return (
-    <main id="main" className="inner-page">
+    <main id="main" className="inner-page article-editorial">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -237,7 +243,9 @@ export default function PhenoAgeBiologicalAgeArticlePage() {
         }}
       />
 
-      <section className="page-hero">
+      <ArticleReadingProgress />
+
+      <section className="page-hero article-hero-compact">
         <div className="container">
           <Breadcrumb className="page-breadcrumbs">
             <BreadcrumbList>
@@ -249,7 +257,7 @@ export default function PhenoAgeBiologicalAgeArticlePage() {
               <BreadcrumbSeparator />
               <BreadcrumbItem>
                 <BreadcrumbLink asChild>
-                  <Link href="/laboratory/biomarkers">Measurement methods</Link>
+                  <Link href="/healthy-aging">Healthy Aging</Link>
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
@@ -269,12 +277,12 @@ export default function PhenoAgeBiologicalAgeArticlePage() {
                 Clinical PhenoAge is a biological age blood test model from Levine et al. (2018) that combines chronological age with 9 blood markers from routine labs—it does not read an internal clock inside your DNA, but expresses population-calibrated health risk in years.
               </p>
               <div className="article-hero-actions">
-                <Link className="article-cta" href="/calculators/phenoage-biological-age-calculator">
-                  Open PhenoAge Calculator
-                </Link>
-                <Link className="text-link" href="/laboratory/biomarkers">
-                  Compare measurement methods
-                </Link>
+                <BeButton href="/calculators/phenoage-biological-age-calculator" variant="primary" size="md" arrow>
+                  Calculate Your Bio Age (Free)
+                </BeButton>
+                <BeButton href="/tests/phenoage-blood-test-panel" variant="secondary" size="md">
+                  Order the 9 Lab Markers
+                </BeButton>
               </div>
             </div>
             <div className="page-hero-art">
@@ -288,35 +296,33 @@ export default function PhenoAgeBiologicalAgeArticlePage() {
 
       <div className="container page-main-content">
         <div className="article-layout">
-          <aside className="article-nav">
-            <nav aria-label="Article contents">
-              {toc.map((item) => (
-                <a key={item.id} href={`#${item.id}`}>
-                  {item.label}
+          <ArticleToc
+            items={toc}
+            resources={
+              <>
+                <Link className="aside-resource" href="/calculators/phenoage-biological-age-calculator">
+                  Calculate with PhenoAge Calculator
+                  <small>Interactive model · US &amp; SI units</small>
+                </Link>
+                <a
+                  className="aside-resource"
+                  href="https://pubmed.ncbi.nlm.nih.gov/29676998/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Levine et al., 2018 (PMID 29676998)
+                  <small>Aging (Albany NY) · PubMed record</small>
                 </a>
-              ))}
-            </nav>
-            <Link className="aside-resource" href="/calculators/phenoage-biological-age-calculator">
-              Calculate with PhenoAge Calculator
-              <small>Interactive model · US &amp; SI units</small>
-            </Link>
-            <a
-              className="aside-resource"
-              href="https://pubmed.ncbi.nlm.nih.gov/29676998/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Levine et al., 2018 (PMID 29676998)
-              <small>Aging (Albany NY) · PubMed record</small>
-            </a>
-          </aside>
+              </>
+            }
+          />
 
           <div className="article-copy">
-            <div className="hub-answer-summary">
+            <ArticleTakeawayBox>
               <p>
                 Clinical PhenoAge estimates mortality-linked biological risk in years using your chronological age and nine routine US blood markers from a standard chemistry panel and CBC. Built from NHANES survey cohorts by Levine et al. (2018), it helps summarize baseline lab patterns, but a single score cannot diagnose disease, predict personal lifespan, or prove an intervention slows aging.
               </p>
-            </div>
+            </ArticleTakeawayBox>
 
             <section id="what-phenoage-measures" className="article-section">
               <h2>What clinical PhenoAge actually measures</h2>
@@ -330,18 +336,12 @@ export default function PhenoAgeBiologicalAgeArticlePage() {
                 It is also essential to separate two models from the same 2018 paper that share the PhenoAge name. <strong>Clinical PhenoAge</strong> uses routine blood chemistry and cell counts. <strong>DNAm PhenoAge</strong> is a separate epigenetic predictor trained on DNA methylation at 513 CpG sites to approximate clinical phenotypic age from methylation arrays. A routine blood panel cannot reconstruct DNA methylation, and the two scores are not interchangeable.
               </p>
 
-              <figure className="article-figure article-figure-portrait">
-                <img
-                  src="/images/phenoage-biomarkers.webp"
-                  alt="Three-dimensional cellular illustration showing chronological age alongside the nine clinical PhenoAge blood markers: albumin, creatinine, glucose, C-reactive protein, lymphocyte percentage, mean cell volume, red cell distribution width, alkaline phosphatase, and white blood cell count."
-                  width={1080}
-                  height={1350}
-                  loading="lazy"
-                />
-                <figcaption>
-                  Clinical PhenoAge combines chronological age with nine routine blood biomarkers from standard chemistry and blood count panels.
-                </figcaption>
-              </figure>
+              <ArticleFigure
+                src="/images/phenoage-biomarkers.webp"
+                alt="Three-dimensional cellular illustration showing chronological age alongside the nine clinical PhenoAge blood markers: albumin, creatinine, glucose, C-reactive protein, lymphocyte percentage, mean cell volume, red cell distribution width, alkaline phosphatase, and white blood cell count."
+                caption="Clinical PhenoAge combines chronological age with nine routine blood biomarkers from standard chemistry and blood count panels."
+                aspect="4:5"
+              />
             </section>
 
             <section id="nine-blood-markers" className="article-section">
@@ -384,18 +384,12 @@ export default function PhenoAgeBiologicalAgeArticlePage() {
                 In the ProAge Atlas <Link className="text-link" href="/calculators/phenoage-biological-age-calculator">PhenoAge Calculator</Link>, chronological age serves as the tenth required input alongside these nine markers. Missing values, zero or below-detection CRP entries, and substituted units cannot be silently imputed without changing the model.
               </p>
 
-              <figure className="article-figure article-figure-portrait">
-                <img
-                  src="/images/phenoage-signals.webp"
-                  alt="Three-dimensional cellular cross-section highlighting glucose as a metabolic balance signal and C-reactive protein as a systemic inflammation signal, built on NHANES population data."
-                  width={1080}
-                  height={1350}
-                  loading="lazy"
-                />
-                <figcaption>
-                  Metabolic and inflammatory signals such as glucose and C-reactive protein sit alongside liver, kidney, and blood-cell markers in the NHANES-trained equation.
-                </figcaption>
-              </figure>
+              <ArticleFigure
+                src="/images/phenoage-signals.webp"
+                alt="Three-dimensional cellular cross-section highlighting glucose as a metabolic balance signal and C-reactive protein as a systemic inflammation signal, built on NHANES population data."
+                caption="Metabolic and inflammatory signals such as glucose and C-reactive protein sit alongside liver, kidney, and blood-cell markers in the NHANES-trained equation."
+                aspect="4:5"
+              />
             </section>
 
             <InlineToolCTA silo="longevity" />
@@ -433,18 +427,12 @@ export default function PhenoAgeBiologicalAgeArticlePage() {
                 </li>
               </ul>
 
-              <figure className="article-figure article-figure-portrait">
-                <img
-                  src="/images/phenoage-variation.webp"
-                  alt="Illustration comparing two individuals aged 55 with clinical PhenoAge scores of 49 and 61 above a three-dimensional lipid bilayer cell membrane model, depicting individual biomarker variation."
-                  width={1080}
-                  height={1350}
-                  loading="lazy"
-                />
-                <figcaption>
-                  Two people with the same chronological age can receive different clinical PhenoAge estimates when metabolic, inflammatory, and hematologic markers diverge.
-                </figcaption>
-              </figure>
+              <ArticleFigure
+                src="/images/phenoage-variation.webp"
+                alt="Illustration comparing two individuals aged 55 with clinical PhenoAge scores of 49 and 61 above a three-dimensional lipid bilayer cell membrane model, depicting individual biomarker variation."
+                caption="Two people with the same chronological age can receive different clinical PhenoAge estimates when metabolic, inflammatory, and hematologic markers diverge."
+                aspect="4:5"
+              />
             </section>
 
             <section id="two-questions" className="article-section">
@@ -499,14 +487,7 @@ export default function PhenoAgeBiologicalAgeArticlePage() {
 
             <section id="faq" className="article-section">
               <h2>Frequently asked questions</h2>
-              <div className="article-question-cards">
-                {faqItems.map((item) => (
-                  <article key={item.question}>
-                    <h3>{item.question}</h3>
-                    <p>{item.answer}</p>
-                  </article>
-                ))}
-              </div>
+              <BeFaqAccordion items={faqItems} />
             </section>
 
             <section id="sources-and-limitations" className="article-section">

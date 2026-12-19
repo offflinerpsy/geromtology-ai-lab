@@ -14,6 +14,12 @@ import AffiliateDisclosure from '@/components/funnel/AffiliateDisclosure';
 import InlineToolCTA from '@/components/funnel/InlineToolCTA';
 import VideoEmbed from '@/components/funnel/VideoEmbed';
 import ArticleFunnelStack from '@/components/funnel/ArticleFunnelStack';
+import ArticleFigure from '@/components/editorial/ArticleFigure';
+import ArticleReadingProgress from '@/components/editorial/ArticleReadingProgress';
+import ArticleTakeawayBox from '@/components/editorial/ArticleTakeawayBox';
+import ArticleToc from '@/components/editorial/ArticleToc';
+import BeFaqAccordion from '@/components/hubs/BeFaqAccordion';
+import BeButton from '@/components/motion/BeButton';
 import { medicalWebPageSchema, pageMetadata, SITE_ORIGIN } from '@/lib/seo';
 
 const path = '/articles/superagers-memory-brain-scans';
@@ -169,7 +175,7 @@ const toc = [
 
 export default function SuperAgersMemoryBrainScansPage() {
   return (
-    <main id="main" className="inner-page">
+    <main id="main" className="inner-page article-editorial">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -189,7 +195,9 @@ export default function SuperAgersMemoryBrainScansPage() {
         }}
       />
 
-      <section className="page-hero">
+      <ArticleReadingProgress />
+
+      <section className="page-hero article-hero-compact">
         <div className="container">
           <Breadcrumb className="page-breadcrumbs">
             <BreadcrumbList>
@@ -201,7 +209,7 @@ export default function SuperAgersMemoryBrainScansPage() {
               <BreadcrumbSeparator />
               <BreadcrumbItem>
                 <BreadcrumbLink asChild>
-                  <Link href="/laboratory">Research workspace</Link>
+                  <Link href="/healthy-aging">Healthy Aging</Link>
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
@@ -226,12 +234,17 @@ export default function SuperAgersMemoryBrainScansPage() {
                 <strong>SuperAgers memory</strong> looks like structurally—and why observational MRI patterns still leave causality unresolved.
               </p>
               <div className="article-hero-actions">
-                <Link className="article-cta" href="/laboratory">
-                  Explore ProAge Atlas workspace
-                </Link>
-                <Link className="text-link" href="/tools/check-ins/memory">
-                  Try the memory &amp; attention check-in
-                </Link>
+                <BeButton
+                  href="/calculators/phenoage-biological-age-calculator"
+                  variant="primary"
+                  size="md"
+                  arrow
+                >
+                  Check Your Bio Age (Free)
+                </BeButton>
+                <BeButton href="/tests" variant="secondary" size="md">
+                  Compare US Lab Tests
+                </BeButton>
               </div>
             </div>
             <div className="page-hero-art">
@@ -245,35 +258,33 @@ export default function SuperAgersMemoryBrainScansPage() {
 
       <div className="container page-main-content">
         <div className="article-layout">
-          <aside className="article-nav">
-            <nav aria-label="Article contents">
-              {toc.map((item) => (
-                <a key={item.id} href={`#${item.id}`}>
-                  {item.label}
+          <ArticleToc
+            items={toc}
+            resources={
+              <>
+                <Link className="aside-resource" href="/tools/check-ins/memory">
+                  Memory &amp; Attention Check-In
+                  <small>Track everyday recall &amp; focus</small>
+                </Link>
+                <a
+                  className="aside-resource"
+                  href="https://pubmed.ncbi.nlm.nih.gov/37454673/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Garo-Pascual et al. (PMID 37454673)
+                  <small>Vallecas Project · Lancet Healthy Longev 2023</small>
                 </a>
-              ))}
-            </nav>
-            <Link className="aside-resource" href="/tools/check-ins/memory">
-              Memory &amp; Attention Check-In
-              <small>Track everyday recall &amp; focus</small>
-            </Link>
-            <a
-              className="aside-resource"
-              href="https://pubmed.ncbi.nlm.nih.gov/37454673/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Garo-Pascual et al. (PMID 37454673)
-              <small>Vallecas Project · Lancet Healthy Longev 2023</small>
-            </a>
-          </aside>
+              </>
+            }
+          />
 
           <div className="article-copy">
-            <div className="hub-answer-summary">
+            <ArticleTakeawayBox>
               <p>
                 Longitudinal MRI scans show SuperAgers—adults over 80 with episodic memory matching 50-year-olds—retain thicker cortex and lose medial temporal gray matter more slowly than typical peers. In the Vallecas Project, faster movement speed and better mental health stood out despite similar dementia blood markers. Because these studies are observational, they cannot prove any single habit causes SuperAging.
               </p>
-            </div>
+            </ArticleTakeawayBox>
 
             <section id="superagers-memory-definition" className="article-section">
               <h2>SuperAgers memory and exceptional memory over 80: how cohorts define the phenotype</h2>
@@ -310,18 +321,12 @@ export default function SuperAgersMemoryBrainScansPage() {
                 </li>
               </ul>
 
-              <figure className="article-figure article-figure-portrait">
-                <img
-                  src="/images/superagers-brain-cortex.webp"
-                  alt="Editorial anatomical illustration of a human brain MRI highlighting preserved gray matter in the medial temporal lobe, cholinergic forebrain, motor thalamus, and anterior cingulate cortex in SuperAgers."
-                  width={1080}
-                  height={1350}
-                  loading="lazy"
-                />
-                <figcaption>
-                  Structural neuroimaging across SuperAger cohorts highlights preserved gray matter volume and slower atrophy in memory-linked medial temporal circuits and the anterior cingulate cortex.
-                </figcaption>
-              </figure>
+              <ArticleFigure
+                src="/images/superagers-brain-cortex.webp"
+                alt="Editorial anatomical illustration of a human brain MRI highlighting preserved gray matter in the medial temporal lobe, cholinergic forebrain, motor thalamus, and anterior cingulate cortex in SuperAgers."
+                caption="Structural neuroimaging across SuperAger cohorts highlights preserved gray matter volume and slower atrophy in memory-linked medial temporal circuits and the anterior cingulate cortex."
+                aspect="16:9"
+              />
             </section>
 
             <section id="vallecas-project-mri" className="article-section">
@@ -356,18 +361,12 @@ export default function SuperAgersMemoryBrainScansPage() {
                 Crucially, blood biomarkers associated with neurodegeneration and Alzheimer’s pathology—including the amyloid-β42/amyloid-β40 ratio, total tau, phosphorylated tau 181, glial fibrillary acidic protein (GFAP), and neurofilament light polypeptide (NfL)—showed similar concentrations in SuperAgers and typical older adults. The authors concluded that these differences point toward inherent biological resistance to typical age-related memory decline rather than simply lower circulating dementia-marker levels.
               </p>
 
-              <figure className="article-figure article-figure-portrait">
-                <img
-                  src="/images/superagers-vallecas-data.webp"
-                  alt="Scientific data visualization summarizing the Vallecas Project longitudinal study (PMID 37454673): 64 SuperAgers versus 55 typical older adults over up to six annual follow-ups showing slower medial temporal gray matter atrophy, faster movement speed, and similar dementia blood biomarkers."
-                  width={1080}
-                  height={1350}
-                  loading="lazy"
-                />
-                <figcaption>
-                  In Garo-Pascual et al. (2023, PMID 37454673), 64 SuperAgers and 55 typical older adults showed divergent gray matter trajectories and motor speed despite comparable dementia blood biomarkers.
-                </figcaption>
-              </figure>
+              <ArticleFigure
+                src="/images/superagers-vallecas-data.webp"
+                alt="Scientific data visualization summarizing the Vallecas Project longitudinal study (PMID 37454673): 64 SuperAgers versus 55 typical older adults over up to six annual follow-ups showing slower medial temporal gray matter atrophy, faster movement speed, and similar dementia blood biomarkers."
+                caption="In Garo-Pascual et al. (2023, PMID 37454673), 64 SuperAgers and 55 typical older adults showed divergent gray matter trajectories and motor speed despite comparable dementia blood biomarkers."
+                aspect="16:9"
+              />
             </section>
 
             <InlineToolCTA silo="longevity" />
@@ -473,18 +472,12 @@ export default function SuperAgersMemoryBrainScansPage() {
                 </article>
               </div>
 
-              <figure className="article-figure article-figure-portrait">
-                <img
-                  src="/images/superagers-observational-limits.webp"
-                  alt="Scientific comparison diagram separating what observational SuperAger MRI studies establish—slower gray matter atrophy, motor-speed correlation, and cortical preservation—from unproven causal or lifestyle-prescription claims."
-                  width={1080}
-                  height={1350}
-                  loading="lazy"
-                />
-                <figcaption>
-                  Observational MRI cohorts map structural correlates of exceptional memory after age 80, but cannot prove that any single lifestyle factor produces the SuperAger phenotype.
-                </figcaption>
-              </figure>
+              <ArticleFigure
+                src="/images/superagers-observational-limits.webp"
+                alt="Scientific comparison diagram separating what observational SuperAger MRI studies establish—slower gray matter atrophy, motor-speed correlation, and cortical preservation—from unproven causal or lifestyle-prescription claims."
+                caption="Observational MRI cohorts map structural correlates of exceptional memory after age 80, but cannot prove that any single lifestyle factor produces the SuperAger phenotype."
+                aspect="16:9"
+              />
 
               <p>
                 To keep separating observational neuroimaging from experimental and clinical-trial evidence, explore primary records inside the{' '}
@@ -521,14 +514,7 @@ export default function SuperAgersMemoryBrainScansPage() {
 
             <section id="faq" className="article-section">
               <h2>Frequently asked questions</h2>
-              <div className="article-question-cards">
-                {faqItems.map((item) => (
-                  <article key={item.question}>
-                    <h3>{item.question}</h3>
-                    <p>{item.answer}</p>
-                  </article>
-                ))}
-              </div>
+              <BeFaqAccordion items={faqItems} />
             </section>
 
             <section id="sources-and-limitations" className="article-section">

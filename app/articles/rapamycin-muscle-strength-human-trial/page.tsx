@@ -14,6 +14,12 @@ import AffiliateDisclosure from '@/components/funnel/AffiliateDisclosure';
 import InlineToolCTA from '@/components/funnel/InlineToolCTA';
 import VideoEmbed from '@/components/funnel/VideoEmbed';
 import ArticleFunnelStack from '@/components/funnel/ArticleFunnelStack';
+import ArticleFigure from '@/components/editorial/ArticleFigure';
+import ArticleReadingProgress from '@/components/editorial/ArticleReadingProgress';
+import ArticleTakeawayBox from '@/components/editorial/ArticleTakeawayBox';
+import ArticleToc from '@/components/editorial/ArticleToc';
+import BeFaqAccordion from '@/components/hubs/BeFaqAccordion';
+import BeButton from '@/components/motion/BeButton';
 import { medicalWebPageSchema, pageMetadata, SITE_ORIGIN } from '@/lib/seo';
 
 const path = '/articles/rapamycin-muscle-strength-human-trial';
@@ -175,7 +181,7 @@ const toc = [
 
 export default function RapamycinMuscleStrengthArticlePage() {
   return (
-    <main id="main" className="inner-page">
+    <main id="main" className="inner-page article-editorial">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -195,7 +201,9 @@ export default function RapamycinMuscleStrengthArticlePage() {
         }}
       />
 
-      <section className="page-hero">
+      <ArticleReadingProgress />
+
+      <section className="page-hero article-hero-compact">
         <div className="container">
           <Breadcrumb className="page-breadcrumbs">
             <BreadcrumbList>
@@ -207,7 +215,7 @@ export default function RapamycinMuscleStrengthArticlePage() {
               <BreadcrumbSeparator />
               <BreadcrumbItem>
                 <BreadcrumbLink asChild>
-                  <Link href="/laboratory">Research workspace</Link>
+                  <Link href="/healthy-aging">Healthy Aging</Link>
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
@@ -227,12 +235,12 @@ export default function RapamycinMuscleStrengthArticlePage() {
                 In the RAPA-EX-01 rapamycin human trial (PMID 41985884), 40 older adults completed the same 13-week exercise program with weekly sirolimus or placebo. Understanding how mTOR and exercise interact—and why rapamycin muscle strength outcomes showed no added benefit alongside higher adverse-event counts—is essential context for evaluating rapamycin longevity evidence.
               </p>
               <div className="article-hero-actions">
-                <Link className="article-cta" href="/laboratory">
-                  Explore ProAge Atlas workspace
-                </Link>
-                <Link className="text-link" href="/articles/strength-training-after-80">
-                  Read the strength training after 80 guide
-                </Link>
+                <BeButton href="/calculators/phenoage-biological-age-calculator" variant="primary" size="md" arrow>
+                  Check Your Bio Age (Free)
+                </BeButton>
+                <BeButton href="/tests" variant="secondary" size="md">
+                  Compare US Lab Tests
+                </BeButton>
               </div>
             </div>
             <div className="page-hero-art">
@@ -246,35 +254,33 @@ export default function RapamycinMuscleStrengthArticlePage() {
 
       <div className="container page-main-content">
         <div className="article-layout">
-          <aside className="article-nav">
-            <nav aria-label="Article contents">
-              {toc.map((item) => (
-                <a key={item.id} href={`#${item.id}`}>
-                  {item.label}
+          <ArticleToc
+            items={toc}
+            resources={
+              <>
+                <Link className="aside-resource" href="/articles/strength-training-after-80">
+                  Strength Training After 80 Guide
+                  <small>Fiatarone RCT &amp; 22-trial evidence</small>
+                </Link>
+                <a
+                  className="aside-resource"
+                  href="https://pubmed.ncbi.nlm.nih.gov/41985884/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  RAPA-EX-01 Trial (PMID 41985884)
+                  <small>13-week sirolimus + exercise RCT · PubMed</small>
                 </a>
-              ))}
-            </nav>
-            <Link className="aside-resource" href="/articles/strength-training-after-80">
-              Strength Training After 80 Guide
-              <small>Fiatarone RCT &amp; 22-trial evidence</small>
-            </Link>
-            <a
-              className="aside-resource"
-              href="https://pubmed.ncbi.nlm.nih.gov/41985884/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              RAPA-EX-01 Trial (PMID 41985884)
-              <small>13-week sirolimus + exercise RCT · PubMed</small>
-            </a>
-          </aside>
+              </>
+            }
+          />
 
           <div className="article-copy">
-            <div className="hub-answer-summary">
+            <ArticleTakeawayBox>
               <p>
                 No, adding weekly rapamycin (sirolimus 6 mg) did not improve muscle strength in the 13-week RAPA-EX-01 trial of 40 adults aged 65–85. Both exercise groups improved 30-second chair stands, yet sensitivity analyses favored placebo while sirolimus added more total adverse events, including one pneumonia case. Current human data do not prove rapamycin extends lifespan.
               </p>
-            </div>
+            </ArticleTakeawayBox>
 
             <section id="mtor-and-exercise-biology" className="article-section">
               <h2>mTOR and exercise: why the cycling hypothesis needed a human test</h2>
@@ -285,18 +291,12 @@ export default function RapamycinMuscleStrengthArticlePage() {
                 At the same time, <strong>mTOR and exercise</strong> pull on the same molecular switch in opposite directions. Resistance and endurance training activate mTORC1 in skeletal muscle to drive protein synthesis and structural remodeling. Preclinical work raised a &ldquo;cycling hypothesis&rdquo;: that alternating weekly mTORC1 inhibition with regular physical training might sharpen exercise adaptation rather than blunt it. Until <strong>RAPA-EX-01</strong>, whether that trade-off helped or hindered <strong>rapamycin muscle strength</strong> in real older adults remained untested in a randomized controlled trial.
               </p>
 
-              <figure className="article-figure article-figure-portrait">
-                <img
-                  src="/images/rapamycin-mtor-pathway.webp"
-                  alt="Three-dimensional cellular diagram contrasting skeletal muscle mechanical loading activating mTORC1 protein synthesis with once-weekly sirolimus (rapamycin) inhibition of the same pathway."
-                  width={1080}
-                  height={1350}
-                  loading="lazy"
-                />
-                <figcaption>
-                  Exercise activates mTORC1 to support skeletal muscle adaptation, whereas sirolimus (rapamycin) inhibits mTORC1—creating a direct mechanistic question tested in RAPA-EX-01.
-                </figcaption>
-              </figure>
+              <ArticleFigure
+                src="/images/rapamycin-mtor-pathway.webp"
+                alt="Three-dimensional cellular diagram contrasting skeletal muscle mechanical loading activating mTORC1 protein synthesis with once-weekly sirolimus (rapamycin) inhibition of the same pathway."
+                caption="Exercise activates mTORC1 to support skeletal muscle adaptation, whereas sirolimus (rapamycin) inhibits mTORC1—creating a direct mechanistic question tested in RAPA-EX-01."
+                aspect="16:9"
+              />
             </section>
 
             <section id="rapa-ex-01-human-trial" className="article-section">
@@ -320,18 +320,12 @@ export default function RapamycinMuscleStrengthArticlePage() {
                 Prespecified sensitivity analyses went further, showing statistically significant differences favoring placebo: <strong>−2.46 repetitions</strong> in the complete-case analysis (16 sirolimus vs. 19 placebo; 95% CI −4.87 to −0.06; <em>p</em> = 0.045) and <strong>−3.44 repetitions</strong> in the per-protocol analysis (15 sirolimus vs. 16 placebo; 95% CI −5.86 to −0.99; <em>p</em> = 0.007). Secondary functional metrics—6-minute walk distance (−4.87 m; <em>p</em> = 0.706), grip strength (−1.13 kg; <em>p</em> = 0.344), and SF-36 quality-of-life scores—also showed small, non-significant differences leaning toward placebo.
               </p>
 
-              <figure className="article-figure article-figure-portrait">
-                <img
-                  src="/images/rapamycin-trial-results.webp"
-                  alt="Scientific chart summarizing the 13-week RAPA-EX-01 randomized trial: both exercise arms improved 30-second chair stands, with intention-to-treat (−2.13 reps, p = 0.089), complete-case (−2.46 reps, p = 0.045), and per-protocol (−3.44 reps, p = 0.007) comparisons showing no advantage for sirolimus."
-                  width={1080}
-                  height={1350}
-                  loading="lazy"
-                />
-                <figcaption>
-                  In RAPA-EX-01 (PMID 41985884), exercise drove chair-stand improvements in both groups, while weekly 6 mg sirolimus showed no primary advantage and modestly trailed placebo in sensitivity analyses.
-                </figcaption>
-              </figure>
+              <ArticleFigure
+                src="/images/rapamycin-trial-results.webp"
+                alt="Scientific chart summarizing the 13-week RAPA-EX-01 randomized trial: both exercise arms improved 30-second chair stands, with intention-to-treat (−2.13 reps, p = 0.089), complete-case (−2.46 reps, p = 0.045), and per-protocol (−3.44 reps, p = 0.007) comparisons showing no advantage for sirolimus."
+                caption="In RAPA-EX-01 (PMID 41985884), exercise drove chair-stand improvements in both groups, while weekly 6 mg sirolimus showed no primary advantage and modestly trailed placebo in sensitivity analyses."
+                aspect="16:9"
+              />
             </section>
 
             <InlineToolCTA silo="longevity" />
@@ -459,18 +453,12 @@ export default function RapamycinMuscleStrengthArticlePage() {
                 </article>
               </div>
 
-              <figure className="article-figure article-figure-portrait">
-                <img
-                  src="/images/rapamycin-risk-tradeoffs.webp"
-                  alt="Editorial scientific comparison of risk-benefit tradeoffs in older adults: structured exercise plus placebo delivered functional gains with fewer adverse events (63 vs. 99), while adding weekly sirolimus 6 mg introduced infection risk and no strength advantage."
-                  width={1080}
-                  height={1350}
-                  loading="lazy"
-                />
-                <figcaption>
-                  Balancing functional gains against adverse-event burden: in RAPA-EX-01, exercise alone captured the chair-stand improvement while weekly sirolimus added 36 more total adverse events and one serious infection.
-                </figcaption>
-              </figure>
+              <ArticleFigure
+                src="/images/rapamycin-risk-tradeoffs.webp"
+                alt="Editorial scientific comparison of risk-benefit tradeoffs in older adults: structured exercise plus placebo delivered functional gains with fewer adverse events (63 vs. 99), while adding weekly sirolimus 6 mg introduced infection risk and no strength advantage."
+                caption="Balancing functional gains against adverse-event burden: in RAPA-EX-01, exercise alone captured the chair-stand improvement while weekly sirolimus added 36 more total adverse events and one serious infection."
+                aspect="16:9"
+              />
 
               <p>
                 To explore primary aging literature and study design trade-offs across geroscience, open the{' '}
@@ -507,14 +495,7 @@ export default function RapamycinMuscleStrengthArticlePage() {
 
             <section id="faq" className="article-section">
               <h2>Frequently asked questions</h2>
-              <div className="article-question-cards">
-                {faqItems.map((item) => (
-                  <article key={item.question}>
-                    <h3>{item.question}</h3>
-                    <p>{item.answer}</p>
-                  </article>
-                ))}
-              </div>
+              <BeFaqAccordion items={faqItems} />
             </section>
 
             <section id="sources-and-limitations" className="article-section">

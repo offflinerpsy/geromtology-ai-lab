@@ -14,6 +14,12 @@ import AffiliateDisclosure from '@/components/funnel/AffiliateDisclosure';
 import InlineToolCTA from '@/components/funnel/InlineToolCTA';
 import VideoEmbed from '@/components/funnel/VideoEmbed';
 import ArticleFunnelStack from '@/components/funnel/ArticleFunnelStack';
+import ArticleFigure from '@/components/editorial/ArticleFigure';
+import ArticleReadingProgress from '@/components/editorial/ArticleReadingProgress';
+import ArticleTakeawayBox from '@/components/editorial/ArticleTakeawayBox';
+import ArticleToc from '@/components/editorial/ArticleToc';
+import BeFaqAccordion from '@/components/hubs/BeFaqAccordion';
+import BeButton from '@/components/motion/BeButton';
 import { medicalWebPageSchema, pageMetadata, SITE_ORIGIN } from '@/lib/seo';
 
 const path = '/articles/creatine-after-60';
@@ -167,7 +173,7 @@ const toc = [
 
 export default function CreatineAfter60ArticlePage() {
   return (
-    <main id="main" className="inner-page">
+    <main id="main" className="inner-page article-editorial">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -187,7 +193,9 @@ export default function CreatineAfter60ArticlePage() {
         }}
       />
 
-      <section className="page-hero">
+      <ArticleReadingProgress />
+
+      <section className="page-hero article-hero-compact">
         <div className="container">
           <Breadcrumb className="page-breadcrumbs">
             <BreadcrumbList>
@@ -199,7 +207,7 @@ export default function CreatineAfter60ArticlePage() {
               <BreadcrumbSeparator />
               <BreadcrumbItem>
                 <BreadcrumbLink asChild>
-                  <Link href="/laboratory">Research workspace</Link>
+                  <Link href="/healthy-aging">Healthy Aging</Link>
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
@@ -219,12 +227,12 @@ export default function CreatineAfter60ArticlePage() {
                 Evidence from randomized trials of creatine after 60 shows that creatine for older adults can modestly counter sarcopenia and add lean muscle mass—but only when paired with consistent resistance training, while creatine kidney safety hinges on separating harmless serum creatinine shifts from underlying renal disease.
               </p>
               <div className="article-hero-actions">
-                <Link className="article-cta" href="/laboratory">
-                  Explore ProAge Atlas workspace
-                </Link>
-                <Link className="text-link" href="/articles/phenoage-biological-age">
-                  Read the PhenoAge &amp; creatinine guide
-                </Link>
+                <BeButton href="/calculators/phenoage-biological-age-calculator" variant="primary" size="md" arrow>
+                  Check Your Bio Age (Free)
+                </BeButton>
+                <BeButton href="/tests" variant="secondary" size="md">
+                  Compare US Lab Tests
+                </BeButton>
               </div>
             </div>
             <div className="page-hero-art">
@@ -238,35 +246,33 @@ export default function CreatineAfter60ArticlePage() {
 
       <div className="container page-main-content">
         <div className="article-layout">
-          <aside className="article-nav">
-            <nav aria-label="Article contents">
-              {toc.map((item) => (
-                <a key={item.id} href={`#${item.id}`}>
-                  {item.label}
+          <ArticleToc
+            items={toc}
+            resources={
+              <>
+                <Link className="aside-resource" href="/tools/check-ins/muscle-function">
+                  SARC-F Muscle Function Screen
+                  <small>In-browser check-in · Mobility &amp; strength</small>
+                </Link>
+                <a
+                  className="aside-resource"
+                  href="https://pubmed.ncbi.nlm.nih.gov/29138605/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Chilibeck et al., 2017 (PMID 29138605)
+                  <small>22-RCT meta-analysis · PubMed record</small>
                 </a>
-              ))}
-            </nav>
-            <Link className="aside-resource" href="/tools/check-ins/muscle-function">
-              SARC-F Muscle Function Screen
-              <small>In-browser check-in · Mobility &amp; strength</small>
-            </Link>
-            <a
-              className="aside-resource"
-              href="https://pubmed.ncbi.nlm.nih.gov/29138605/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Chilibeck et al., 2017 (PMID 29138605)
-              <small>22-RCT meta-analysis · PubMed record</small>
-            </a>
-          </aside>
+              </>
+            }
+          />
 
           <div className="article-copy">
-            <div className="hub-answer-summary">
+            <ArticleTakeawayBox>
               <p>
                 Yes, creatine monohydrate modestly helps adults over 60 build lean muscle mass and strength—but only alongside regular resistance training. Across 22 randomized trials, daily creatine plus strength exercise added about 1.37 kg more lean tissue than exercise alone. Taking 3–5 g daily appears safe for healthy kidneys, though it can harmlessly raise blood creatinine readings.
               </p>
-            </div>
+            </ArticleTakeawayBox>
 
             <section id="creatine-after-60-overview" className="article-section">
               <h2>How creatine works for older adults and sarcopenia</h2>
@@ -277,18 +283,12 @@ export default function CreatineAfter60ArticlePage() {
                 When you evaluate <strong>creatine after 60</strong>, the biology is straightforward: raising intramuscular phosphocreatine stores does not build tissue by itself, because creatine is neither an anabolic steroid nor a substitute for mechanical tension. Instead, higher phosphocreatine availability lets older adults complete slightly more work, recover faster between sets, and sustain higher training volume during <strong>resistance training</strong>—the actual stimulus that drives <strong>lean muscle mass</strong> and functional adaptation.
               </p>
 
-              <figure className="article-figure article-figure-portrait">
-                <img
-                  src="/images/creatine-muscle-atp.webp"
-                  alt="Three-dimensional cellular illustration of skeletal muscle fibers and phosphocreatine energy transfer regenerating ATP during resistance training contractions."
-                  width={1080}
-                  height={1350}
-                  loading="lazy"
-                />
-                <figcaption>
-                  Intracellular phosphocreatine buffers rapid ATP regeneration inside contracting muscle fibers, supporting training volume rather than replacing mechanical loading.
-                </figcaption>
-              </figure>
+              <ArticleFigure
+                src="/images/creatine-muscle-atp.webp"
+                alt="Three-dimensional cellular illustration of skeletal muscle fibers and phosphocreatine energy transfer regenerating ATP during resistance training contractions."
+                caption="Intracellular phosphocreatine buffers rapid ATP regeneration inside contracting muscle fibers, supporting training volume rather than replacing mechanical loading."
+                aspect="16:9"
+              />
             </section>
 
             <section id="sarcopenia-evidence" className="article-section">
@@ -362,18 +362,12 @@ export default function CreatineAfter60ArticlePage() {
                 , chronic creatine supplementation in sedentary older adults without structured resistance training generally fails to produce meaningful gains in lean muscle mass or strength. Part of early body-weight gain also reflects intracellular water drawn into muscle cells alongside creatine, rather than fat accumulation.
               </p>
 
-              <figure className="article-figure article-figure-portrait">
-                <img
-                  src="/images/creatine-lean-mass.webp"
-                  alt="Three-dimensional anatomical visualization comparing resistance training paired with creatine supplementation versus training alone on lean muscle mass in older adults."
-                  width={1080}
-                  height={1350}
-                  loading="lazy"
-                />
-                <figcaption>
-                  Across pooled randomized trials, combining creatine monohydrate with 2–3 weekly resistance training sessions adds roughly 1.37 kg more lean tissue mass than training with placebo.
-                </figcaption>
-              </figure>
+              <ArticleFigure
+                src="/images/creatine-lean-mass.webp"
+                alt="Three-dimensional anatomical visualization comparing resistance training paired with creatine supplementation versus training alone on lean muscle mass in older adults."
+                caption="Across pooled randomized trials, combining creatine monohydrate with 2–3 weekly resistance training sessions adds roughly 1.37 kg more lean tissue mass than training with placebo."
+                aspect="16:9"
+              />
             </section>
 
             <InlineToolCTA silo="longevity" />
@@ -437,18 +431,12 @@ export default function CreatineAfter60ArticlePage() {
                 </article>
               </div>
 
-              <figure className="article-figure article-figure-portrait">
-                <img
-                  src="/images/creatine-dosing-safety.webp"
-                  alt="Editorial three-dimensional illustration representing a daily 3 to 5 gram creatine monohydrate protocol paired with hydration, resistance exercise, and renal biomarker awareness."
-                  width={1080}
-                  height={1350}
-                  loading="lazy"
-                />
-                <figcaption>
-                  A steady 3–5 g/day creatine monohydrate routine, regular hydration, and 2–3 weekly resistance sessions form the evidence-backed protocol—alongside medical clearance if kidney disease is present.
-                </figcaption>
-              </figure>
+              <ArticleFigure
+                src="/images/creatine-dosing-safety.webp"
+                alt="Editorial three-dimensional illustration representing a daily 3 to 5 gram creatine monohydrate protocol paired with hydration, resistance exercise, and renal biomarker awareness."
+                caption="A steady 3–5 g/day creatine monohydrate routine, regular hydration, and 2–3 weekly resistance sessions form the evidence-backed protocol—alongside medical clearance if kidney disease is present."
+                aspect="16:9"
+              />
 
               <p>
                 You can also explore primary geroscience abstracts in our{' '}
@@ -481,14 +469,7 @@ export default function CreatineAfter60ArticlePage() {
 
             <section id="faq" className="article-section">
               <h2>Frequently asked questions</h2>
-              <div className="article-question-cards">
-                {faqItems.map((item) => (
-                  <article key={item.question}>
-                    <h3>{item.question}</h3>
-                    <p>{item.answer}</p>
-                  </article>
-                ))}
-              </div>
+              <BeFaqAccordion items={faqItems} />
             </section>
 
             <section id="sources-and-limitations" className="article-section">

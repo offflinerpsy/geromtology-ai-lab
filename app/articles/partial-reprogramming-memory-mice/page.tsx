@@ -14,6 +14,12 @@ import AffiliateDisclosure from '@/components/funnel/AffiliateDisclosure';
 import InlineToolCTA from '@/components/funnel/InlineToolCTA';
 import VideoEmbed from '@/components/funnel/VideoEmbed';
 import ArticleFunnelStack from '@/components/funnel/ArticleFunnelStack';
+import ArticleFigure from '@/components/editorial/ArticleFigure';
+import ArticleReadingProgress from '@/components/editorial/ArticleReadingProgress';
+import ArticleTakeawayBox from '@/components/editorial/ArticleTakeawayBox';
+import ArticleToc from '@/components/editorial/ArticleToc';
+import BeFaqAccordion from '@/components/hubs/BeFaqAccordion';
+import BeButton from '@/components/motion/BeButton';
 import { medicalWebPageSchema, pageMetadata, SITE_ORIGIN } from '@/lib/seo';
 
 const path = '/articles/partial-reprogramming-memory-mice';
@@ -175,7 +181,7 @@ const toc = [
 
 export default function PartialReprogrammingMemoryMicePage() {
   return (
-    <main id="main" className="inner-page">
+    <main id="main" className="inner-page article-editorial">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -195,7 +201,9 @@ export default function PartialReprogrammingMemoryMicePage() {
         }}
       />
 
-      <section className="page-hero">
+      <ArticleReadingProgress />
+
+      <section className="page-hero article-hero-compact">
         <div className="container">
           <Breadcrumb className="page-breadcrumbs">
             <BreadcrumbList>
@@ -207,7 +215,7 @@ export default function PartialReprogrammingMemoryMicePage() {
               <BreadcrumbSeparator />
               <BreadcrumbItem>
                 <BreadcrumbLink asChild>
-                  <Link href="/laboratory">Research workspace</Link>
+                  <Link href="/healthy-aging">Healthy Aging</Link>
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
@@ -227,12 +235,17 @@ export default function PartialReprogrammingMemoryMicePage() {
                 A 2026 <em>Neuron</em> study (PMID 41672073) used targeted OSK gene therapy to partially reprogram memory-trace engram neurons in aged mice and Alzheimer’s mouse models, recovering learning and memory to young-animal levels. Separating what happened in <strong>partial reprogramming memory</strong> experiments from premature claims about human <strong>anti-aging gene therapy</strong> requires checking the species, the targeted cells, and the measured endpoints.
               </p>
               <div className="article-hero-actions">
-                <Link className="article-cta" href="/laboratory">
-                  Explore ProAge Atlas workspace
-                </Link>
-                <Link className="text-link" href="/tools/check-ins/memory">
-                  Try the memory &amp; attention check-in
-                </Link>
+                <BeButton
+                  href="/calculators/phenoage-biological-age-calculator"
+                  variant="primary"
+                  size="md"
+                  arrow
+                >
+                  Check Your Bio Age (Free)
+                </BeButton>
+                <BeButton href="/tests" variant="secondary" size="md">
+                  Compare US Lab Tests
+                </BeButton>
               </div>
             </div>
             <div className="page-hero-art">
@@ -246,35 +259,33 @@ export default function PartialReprogrammingMemoryMicePage() {
 
       <div className="container page-main-content">
         <div className="article-layout">
-          <aside className="article-nav">
-            <nav aria-label="Article contents">
-              {toc.map((item) => (
-                <a key={item.id} href={`#${item.id}`}>
-                  {item.label}
+          <ArticleToc
+            items={toc}
+            resources={
+              <>
+                <Link className="aside-resource" href="/tools/check-ins/memory">
+                  Memory &amp; Attention Check-In
+                  <small>Track everyday recall &amp; focus</small>
+                </Link>
+                <a
+                  className="aside-resource"
+                  href="https://pubmed.ncbi.nlm.nih.gov/41672073/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Berdugo-Vega et al. (PMID 41672073)
+                  <small>Engram OSK reprogramming · Neuron 2026</small>
                 </a>
-              ))}
-            </nav>
-            <Link className="aside-resource" href="/tools/check-ins/memory">
-              Memory &amp; Attention Check-In
-              <small>Track everyday recall &amp; focus</small>
-            </Link>
-            <a
-              className="aside-resource"
-              href="https://pubmed.ncbi.nlm.nih.gov/41672073/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Berdugo-Vega et al. (PMID 41672073)
-              <small>Engram OSK reprogramming · Neuron 2026</small>
-            </a>
-          </aside>
+              </>
+            }
+          />
 
           <div className="article-copy">
-            <div className="hub-answer-summary">
+            <ArticleTakeawayBox>
               <p>
                 In a 2026 mouse study published in Neuron, targeted OSK gene therapy reset age-related cellular markers in memory-trace neurons and restored learning and memory in aged and Alzheimer&apos;s-model mice to young-animal levels. While notable as preclinical biology, all findings came from mice—human brain delivery, long-term tumor safety, and clinical dementia benefits remain completely unproven.
               </p>
-            </div>
+            </ArticleTakeawayBox>
 
             <section id="yamanaka-factors-aging" className="article-section">
               <h2>Yamanaka factors aging: why partial reprogramming avoids full reset</h2>
@@ -285,18 +296,12 @@ export default function PartialReprogrammingMemoryMicePage() {
                 <strong>Yamanaka factors aging</strong> research therefore shifted to <strong>partial reprogramming</strong>: pulsing those factors briefly, or dropping the oncogene <em>c-Myc</em> to deliver only three factors (<strong>OSK</strong>: <em>Oct4</em>, <em>Sox2</em>, and <em>Klf4</em>). The goal is to reset age-related epigenetic noise—chemical marks on DNA and chromatin that alter gene activity over time—without erasing what makes a muscle fiber, retinal neuron, or hippocampal cell itself.
               </p>
 
-              <figure className="article-figure article-figure-portrait">
-                <img
-                  src="/images/reprogramming-neurons.webp"
-                  alt="Three-dimensional cellular illustration showing OSK partial reprogramming factors acting inside a specialized memory-trace engram neuron to restore synaptic plasticity gene expression without erasing neuronal identity."
-                  width={1080}
-                  height={1350}
-                  loading="lazy"
-                />
-                <figcaption>
-                  Partial reprogramming with OSK (Oct4, Sox2, and Klf4) aims to restore youthful epigenetic and transcriptional regulation inside specialized neurons while preserving cell identity.
-                </figcaption>
-              </figure>
+              <ArticleFigure
+                src="/images/reprogramming-neurons.webp"
+                alt="Three-dimensional cellular illustration showing OSK partial reprogramming factors acting inside a specialized memory-trace engram neuron to restore synaptic plasticity gene expression without erasing neuronal identity."
+                caption="Partial reprogramming with OSK (Oct4, Sox2, and Klf4) aims to restore youthful epigenetic and transcriptional regulation inside specialized neurons while preserving cell identity."
+                aspect="16:9"
+              />
             </section>
 
             <section id="epigenetic-reprogramming-neurons" className="article-section">
@@ -328,18 +333,12 @@ export default function PartialReprogrammingMemoryMicePage() {
                 </li>
               </ul>
 
-              <figure className="article-figure article-figure-portrait">
-                <img
-                  src="/images/reprogramming-mouse-results.webp"
-                  alt="Scientific visual summarizing Berdugo-Vega et al. (2026, PMID 41672073): OSK gene therapy in aged and Alzheimer’s mouse engram neurons reversed senescence hallmarks, normalized synaptic gene patterns and excitability, and recovered learning and memory to young-mouse levels."
-                  width={1080}
-                  height={1350}
-                  loading="lazy"
-                />
-                <figcaption>
-                  In Berdugo-Vega et al. (2026, PMID 41672073), targeting OSK gene therapy to memory-trace engram cells in mice linked cellular epigenetic restoration to behavioral memory recovery.
-                </figcaption>
-              </figure>
+              <ArticleFigure
+                src="/images/reprogramming-mouse-results.webp"
+                alt="Scientific visual summarizing Berdugo-Vega et al. (2026, PMID 41672073): OSK gene therapy in aged and Alzheimer’s mouse engram neurons reversed senescence hallmarks, normalized synaptic gene patterns and excitability, and recovered learning and memory to young-mouse levels."
+                caption="In Berdugo-Vega et al. (2026, PMID 41672073), targeting OSK gene therapy to memory-trace engram cells in mice linked cellular epigenetic restoration to behavioral memory recovery."
+                aspect="16:9"
+              />
             </section>
 
             <InlineToolCTA silo="longevity" />
@@ -451,18 +450,12 @@ export default function PartialReprogrammingMemoryMicePage() {
                 </article>
               </div>
 
-              <figure className="article-figure article-figure-portrait">
-                <img
-                  src="/images/reprogramming-human-gap.webp"
-                  alt="Scientific comparison diagram contrasting targeted mouse engram-neuron OSK gene therapy and behavioral memory recovery against the unresolved translational requirements for safe human anti-aging gene therapy."
-                  width={1080}
-                  height={1350}
-                  loading="lazy"
-                />
-                <figcaption>
-                  Bridging cellular rejuvenation from mice to humans requires solving targeted brain delivery, long-term safety against de-differentiation, and controlled human clinical trials.
-                </figcaption>
-              </figure>
+              <ArticleFigure
+                src="/images/reprogramming-human-gap.webp"
+                alt="Scientific comparison diagram contrasting targeted mouse engram-neuron OSK gene therapy and behavioral memory recovery against the unresolved translational requirements for safe human anti-aging gene therapy."
+                caption="Bridging cellular rejuvenation from mice to humans requires solving targeted brain delivery, long-term safety against de-differentiation, and controlled human clinical trials."
+                aspect="16:9"
+              />
 
               <p>
                 To keep exploring how preclinical biology compares against human measurements and clinical trials, browse primary evidence inside the{' '}
@@ -499,14 +492,7 @@ export default function PartialReprogrammingMemoryMicePage() {
 
             <section id="faq" className="article-section">
               <h2>Frequently asked questions</h2>
-              <div className="article-question-cards">
-                {faqItems.map((item) => (
-                  <article key={item.question}>
-                    <h3>{item.question}</h3>
-                    <p>{item.answer}</p>
-                  </article>
-                ))}
-              </div>
+              <BeFaqAccordion items={faqItems} />
             </section>
 
             <section id="sources-and-limitations" className="article-section">

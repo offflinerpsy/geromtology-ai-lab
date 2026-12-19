@@ -14,6 +14,12 @@ import AffiliateDisclosure from '@/components/funnel/AffiliateDisclosure';
 import InlineToolCTA from '@/components/funnel/InlineToolCTA';
 import VideoEmbed from '@/components/funnel/VideoEmbed';
 import ArticleFunnelStack from '@/components/funnel/ArticleFunnelStack';
+import ArticleFigure from '@/components/editorial/ArticleFigure';
+import ArticleReadingProgress from '@/components/editorial/ArticleReadingProgress';
+import ArticleTakeawayBox from '@/components/editorial/ArticleTakeawayBox';
+import ArticleToc from '@/components/editorial/ArticleToc';
+import BeFaqAccordion from '@/components/hubs/BeFaqAccordion';
+import BeButton from '@/components/motion/BeButton';
 import { medicalWebPageSchema, pageMetadata, SITE_ORIGIN } from '@/lib/seo';
 
 const path = '/articles/ai-longevity-advice-verification';
@@ -182,7 +188,7 @@ const toc = [
 
 export default function AiLongevityAdviceVerificationPage() {
   return (
-    <main id="main" className="inner-page">
+    <main id="main" className="inner-page article-editorial">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -202,7 +208,9 @@ export default function AiLongevityAdviceVerificationPage() {
         }}
       />
 
-      <section className="page-hero">
+      <ArticleReadingProgress />
+
+      <section className="page-hero article-hero-compact">
         <div className="container">
           <Breadcrumb className="page-breadcrumbs">
             <BreadcrumbList>
@@ -214,7 +222,7 @@ export default function AiLongevityAdviceVerificationPage() {
               <BreadcrumbSeparator />
               <BreadcrumbItem>
                 <BreadcrumbLink asChild>
-                  <Link href="/laboratory">Research workspace</Link>
+                  <Link href="/healthy-aging">Healthy Aging</Link>
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
@@ -236,12 +244,16 @@ export default function AiLongevityAdviceVerificationPage() {
                 <strong>evidence-based aging research</strong> before acting on or sharing them.
               </p>
               <div className="article-hero-actions">
-                <Link className="article-cta" href="/laboratory/ask">
-                  Try source-grounded Evidence Copilot
-                </Link>
-                <Link className="text-link" href="/laboratory/ai-evaluation">
-                  Read AI evaluation methods
-                </Link>
+                <BeButton href="/laboratory/ask" variant="primary" size="md" arrow>
+                  Try Evidence Copilot
+                </BeButton>
+                <BeButton
+                  href="/calculators/phenoage-biological-age-calculator"
+                  variant="secondary"
+                  size="md"
+                >
+                  Free PhenoAge Calculator
+                </BeButton>
               </div>
             </div>
             <div className="page-hero-art">
@@ -255,39 +267,37 @@ export default function AiLongevityAdviceVerificationPage() {
 
       <div className="container page-main-content">
         <div className="article-layout">
-          <aside className="article-nav">
-            <nav aria-label="Article contents">
-              {toc.map((item) => (
-                <a key={item.id} href={`#${item.id}`}>
-                  {item.label}
+          <ArticleToc
+            items={toc}
+            resources={
+              <>
+                <Link className="aside-resource" href="/laboratory/ask">
+                  Evidence Copilot
+                  <small>PubMed abstract retrieval &amp; source links</small>
+                </Link>
+                <Link className="aside-resource" href="/articles/rapamycin-muscle-strength-human-trial">
+                  RAPA-EX-01 Trial Breakdown
+                  <small>Why chair-stands are not lifespan</small>
+                </Link>
+                <a
+                  className="aside-resource"
+                  href="https://pubmed.ncbi.nlm.nih.gov/37679503/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Walters &amp; Wilder (PMID 37679503)
+                  <small>ChatGPT citation audit · Sci Rep 2023</small>
                 </a>
-              ))}
-            </nav>
-            <Link className="aside-resource" href="/laboratory/ask">
-              Evidence Copilot
-              <small>PubMed abstract retrieval &amp; source links</small>
-            </Link>
-            <Link className="aside-resource" href="/articles/rapamycin-muscle-strength-human-trial">
-              RAPA-EX-01 Trial Breakdown
-              <small>Why chair-stands are not lifespan</small>
-            </Link>
-            <a
-              className="aside-resource"
-              href="https://pubmed.ncbi.nlm.nih.gov/37679503/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Walters &amp; Wilder (PMID 37679503)
-              <small>ChatGPT citation audit · Sci Rep 2023</small>
-            </a>
-          </aside>
+              </>
+            }
+          />
 
           <div className="article-copy">
-            <div className="hub-answer-summary">
+            <ArticleTakeawayBox>
               <p>
                 You should not trust AI longevity advice without verifying its references. Peer-reviewed audits of ungrounded chatbots found high rates of invented citations and wrong PubMed IDs, and even real papers get overstated. Check three things manually every time: confirm the PubMed source exists, check whether subjects were humans or mice, and separate biomarkers from lifespan.
               </p>
-            </div>
+            </ArticleTakeawayBox>
 
             <section id="ai-citation-hallucinations" className="article-section">
               <h2>AI medical citation hallucinations and ChatGPT health advice accuracy</h2>
@@ -348,18 +358,12 @@ export default function AiLongevityAdviceVerificationPage() {
                 reported that <strong>47%</strong> of citations were fabricated, <strong>46%</strong> were authentic papers with inaccurate details, and only <strong>7%</strong> were both authentic and accurate. Across seven audited reference fields, an incorrect PMID was the most frequent failure (appearing in <strong>93%</strong> of papers), followed by wrong volume (64%), page numbers (64%), and publication year (60%).
               </p>
 
-              <figure className="article-figure article-figure-portrait">
-                <img
-                  src="/images/ai-citation-audit.webp"
-                  alt="Editorial data illustration summarizing peer-reviewed ChatGPT citation audit findings from Walters & Wilder 2023 (PMID 37679503) and Bhattacharyya et al. 2023 (PMID 37337480), showing fabricated and inaccurate reference rates."
-                  width={1080}
-                  height={1350}
-                  loading="lazy"
-                />
-                <figcaption>
-                  Peer-reviewed audits of ungrounded 2023 ChatGPT outputs documented substantial rates of fabricated references and inaccurate PMID, volume, and year metadata.
-                </figcaption>
-              </figure>
+              <ArticleFigure
+                src="/images/ai-citation-audit.webp"
+                alt="Editorial data illustration summarizing peer-reviewed ChatGPT citation audit findings from Walters & Wilder 2023 (PMID 37679503) and Bhattacharyya et al. 2023 (PMID 37337480), showing fabricated and inaccurate reference rates."
+                caption="Peer-reviewed audits of ungrounded 2023 ChatGPT outputs documented substantial rates of fabricated references and inaccurate PMID, volume, and year metadata."
+                aspect="16:9"
+              />
             </section>
 
             <section id="three-step-verification-checklist" className="article-section">
@@ -380,18 +384,12 @@ export default function AiLongevityAdviceVerificationPage() {
                 Each step filters out a different failure mode. Checking the <strong>Source</strong> catches invented papers and scrambled PMIDs. Checking the <strong>Subjects</strong> stops mouse or cell-culture findings from being presented as proven human regimens. Checking the <strong>Outcome</strong> separates short-term lab or functional changes from long-term clinical survival or disease prevention.
               </p>
 
-              <figure className="article-figure article-figure-portrait">
-                <img
-                  src="/images/ai-longevity-checks.webp"
-                  alt="Visual three-step checklist for verifying AI longevity advice: Step 1 Source verification on PubMed, Step 2 Subjects (humans vs. mice vs. cells), and Step 3 Outcome (biomarker or chair-stand vs. lifespan endpoint)."
-                  width={1080}
-                  height={1350}
-                  loading="lazy"
-                />
-                <figcaption>
-                  Save these three manual checks before relying on any AI-generated longevity recommendation: verify the PubMed source, identify the study subjects, and read the exact measured outcome.
-                </figcaption>
-              </figure>
+              <ArticleFigure
+                src="/images/ai-longevity-checks.webp"
+                alt="Visual three-step checklist for verifying AI longevity advice: Step 1 Source verification on PubMed, Step 2 Subjects (humans vs. mice vs. cells), and Step 3 Outcome (biomarker or chair-stand vs. lifespan endpoint)."
+                caption="Save these three manual checks before relying on any AI-generated longevity recommendation: verify the PubMed source, identify the study subjects, and read the exact measured outcome."
+                aspect="16:9"
+              />
             </section>
 
             <InlineToolCTA silo="longevity" />
@@ -435,18 +433,12 @@ export default function AiLongevityAdviceVerificationPage() {
                 .
               </p>
 
-              <figure className="article-figure article-figure-portrait">
-                <img
-                  src="/images/ai-evidence-pyramid.webp"
-                  alt="Evidence hierarchy diagram distinguishing cell and mouse models, observational cohorts, surrogate blood biomarkers, short-term functional randomized trials like RAPA-EX-01 (PMID 41985884), and long-term human morbidity or survival endpoints."
-                  width={1080}
-                  height={1350}
-                  loading="lazy"
-                />
-                <figcaption>
-                  Evidence-based aging research keeps preclinical assays, surrogate biomarkers, short-term functional endpoints, and human lifespan outcomes strictly separated.
-                </figcaption>
-              </figure>
+              <ArticleFigure
+                src="/images/ai-evidence-pyramid.webp"
+                alt="Evidence hierarchy diagram distinguishing cell and mouse models, observational cohorts, surrogate blood biomarkers, short-term functional randomized trials like RAPA-EX-01 (PMID 41985884), and long-term human morbidity or survival endpoints."
+                caption="Evidence-based aging research keeps preclinical assays, surrogate biomarkers, short-term functional endpoints, and human lifespan outcomes strictly separated."
+                aspect="16:9"
+              />
             </section>
 
             <section id="evidence-based-aging-workflow" className="article-section">
@@ -514,14 +506,7 @@ export default function AiLongevityAdviceVerificationPage() {
 
             <section id="faq" className="article-section">
               <h2>Frequently asked questions</h2>
-              <div className="article-question-cards">
-                {faqItems.map((item) => (
-                  <article key={item.question}>
-                    <h3>{item.question}</h3>
-                    <p>{item.answer}</p>
-                  </article>
-                ))}
-              </div>
+              <BeFaqAccordion items={faqItems} />
             </section>
 
             <section id="sources-and-limitations" className="article-section">

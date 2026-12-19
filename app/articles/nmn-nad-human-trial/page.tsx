@@ -14,6 +14,12 @@ import AffiliateDisclosure from '@/components/funnel/AffiliateDisclosure';
 import InlineToolCTA from '@/components/funnel/InlineToolCTA';
 import VideoEmbed from '@/components/funnel/VideoEmbed';
 import ArticleFunnelStack from '@/components/funnel/ArticleFunnelStack';
+import ArticleFigure from '@/components/editorial/ArticleFigure';
+import ArticleReadingProgress from '@/components/editorial/ArticleReadingProgress';
+import ArticleTakeawayBox from '@/components/editorial/ArticleTakeawayBox';
+import ArticleToc from '@/components/editorial/ArticleToc';
+import BeFaqAccordion from '@/components/hubs/BeFaqAccordion';
+import BeButton from '@/components/motion/BeButton';
 import { medicalWebPageSchema, pageMetadata, SITE_ORIGIN } from '@/lib/seo';
 
 const path = '/articles/nmn-nad-human-trial';
@@ -167,7 +173,7 @@ const toc = [
 
 export default function NmnNadHumanTrialArticlePage() {
   return (
-    <main id="main" className="inner-page">
+    <main id="main" className="inner-page article-editorial">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -187,7 +193,9 @@ export default function NmnNadHumanTrialArticlePage() {
         }}
       />
 
-      <section className="page-hero">
+      <ArticleReadingProgress />
+
+      <section className="page-hero article-hero-compact">
         <div className="container">
           <Breadcrumb className="page-breadcrumbs">
             <BreadcrumbList>
@@ -199,7 +207,7 @@ export default function NmnNadHumanTrialArticlePage() {
               <BreadcrumbSeparator />
               <BreadcrumbItem>
                 <BreadcrumbLink asChild>
-                  <Link href="/laboratory">Research workspace</Link>
+                  <Link href="/healthy-aging">Healthy Aging</Link>
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
@@ -219,12 +227,12 @@ export default function NmnNadHumanTrialArticlePage() {
                 Every well-run NMN human trial confirms that oral nicotinamide mononucleotide reliably raises blood NAD levels in adults—yet the gap between a short-term biomarker vs lifespan outcome explains why current data cannot answer does NMN slow aging.
               </p>
               <div className="article-hero-actions">
-                <Link className="article-cta" href="/laboratory">
-                  Explore ProAge Atlas workspace
-                </Link>
-                <Link className="text-link" href="/articles/phenoage-biological-age">
-                  Read the PhenoAge biological age guide
-                </Link>
+                <BeButton href="/calculators/phenoage-biological-age-calculator" variant="primary" size="md" arrow>
+                  Check Your Bio Age (Free)
+                </BeButton>
+                <BeButton href="/tests" variant="secondary" size="md">
+                  Compare US Lab Tests
+                </BeButton>
               </div>
             </div>
             <div className="page-hero-art">
@@ -238,35 +246,33 @@ export default function NmnNadHumanTrialArticlePage() {
 
       <div className="container page-main-content">
         <div className="article-layout">
-          <aside className="article-nav">
-            <nav aria-label="Article contents">
-              {toc.map((item) => (
-                <a key={item.id} href={`#${item.id}`}>
-                  {item.label}
+          <ArticleToc
+            items={toc}
+            resources={
+              <>
+                <Link className="aside-resource" href="/articles/phenoage-biological-age">
+                  PhenoAge Biological Age Guide
+                  <small>9 clinical blood markers · Surrogate limits</small>
+                </Link>
+                <a
+                  className="aside-resource"
+                  href="https://pubmed.ncbi.nlm.nih.gov/35479740/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Okabe et al., 2022 (PMID 35479740)
+                  <small>12-week NMN RCT · PubMed record</small>
                 </a>
-              ))}
-            </nav>
-            <Link className="aside-resource" href="/articles/phenoage-biological-age">
-              PhenoAge Biological Age Guide
-              <small>9 clinical blood markers · Surrogate limits</small>
-            </Link>
-            <a
-              className="aside-resource"
-              href="https://pubmed.ncbi.nlm.nih.gov/35479740/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Okabe et al., 2022 (PMID 35479740)
-              <small>12-week NMN RCT · PubMed record</small>
-            </a>
-          </aside>
+              </>
+            }
+          />
 
           <div className="article-copy">
-            <div className="hub-answer-summary">
+            <ArticleTakeawayBox>
               <p>
                 Short-term human trials confirm that oral NMN (250–900 mg daily) safely raises whole-blood NAD+ levels, with modest improvements in muscle insulin sensitivity or walking distance in select groups. However, these 8- to 12-week trials measure surrogate markers rather than disease or survival, so current human evidence cannot show that NMN slows aging or extends lifespan.
               </p>
-            </div>
+            </ArticleTakeawayBox>
 
             <section id="nmn-and-nad-pathway" className="article-section">
               <h2>NMN and NAD+: how nicotinamide mononucleotide feeds cellular cofactors</h2>
@@ -277,18 +283,12 @@ export default function NmnNadHumanTrialArticlePage() {
                 <strong>Nicotinamide mononucleotide</strong> (NMN) sits one enzymatic step upstream of NAD+ in the mammalian salvage pathway. In rodent models, declining tissue NAD+ levels accompany metabolic and age-related dysfunction, and exogenous NMN restores NAD+ across multiple organs. That preclinical biology created intense interest in <strong>NMN and NAD+</strong> supplementation—and made controlled human trials necessary to test whether oral NMN is absorbed, raises circulating NAD+, and changes clinically meaningful endpoints in people.
               </p>
 
-              <figure className="article-figure article-figure-portrait">
-                <img
-                  src="/images/nmn-nad-pathway.webp"
-                  alt="Three-dimensional cellular illustration of nicotinamide mononucleotide converting into intracellular NAD+ to support redox metabolism, PARP DNA repair, and sirtuin activity."
-                  width={1080}
-                  height={1350}
-                  loading="lazy"
-                />
-                <figcaption>
-                  Oral nicotinamide mononucleotide (NMN) enters NAD+ salvage metabolism, supplying the redox and signaling cofactor required by metabolic enzymes, PARPs, and sirtuins.
-                </figcaption>
-              </figure>
+              <ArticleFigure
+                src="/images/nmn-nad-pathway.webp"
+                alt="Three-dimensional cellular illustration of nicotinamide mononucleotide converting into intracellular NAD+ to support redox metabolism, PARP DNA repair, and sirtuin activity."
+                caption="Oral nicotinamide mononucleotide (NMN) enters NAD+ salvage metabolism, supplying the redox and signaling cofactor required by metabolic enzymes, PARPs, and sirtuins."
+                aspect="16:9"
+              />
             </section>
 
             <section id="nmn-human-trial-okabe" className="article-section">
@@ -309,18 +309,12 @@ export default function NmnNadHumanTrialArticlePage() {
                 The primary biochemical finding was clear: 250 mg/day of oral NMN significantly increased <strong>blood NAD levels</strong> (specifically whole-blood NAD+) compared with placebo, accompanied by a significant rise in nicotinic acid mononucleotide (NAMN), while unmodified NMN itself did not accumulate in blood. Routine clinical labs and physiological measurements showed no abnormalities and no obvious adverse effects over 12 weeks—and interestingly, the size of the NAD+ increase correlated strongly with participants&rsquo; pre-administration pulse rate.
               </p>
 
-              <figure className="article-figure article-figure-portrait">
-                <img
-                  src="/images/nmn-human-trial-data.webp"
-                  alt="Editorial visualization of the 12-week randomized placebo-controlled NMN human trial comparing 250 mg daily nicotinamide mononucleotide against placebo on whole-blood NAD+ levels."
-                  width={1080}
-                  height={1350}
-                  loading="lazy"
-                />
-                <figcaption>
-                  Across 12 weeks in Okabe et al. (2022), 250 mg/day oral NMN elevated whole-blood NAD+ and NAMN without clinical lab abnormalities, establishing biochemical target engagement in healthy adults.
-                </figcaption>
-              </figure>
+              <ArticleFigure
+                src="/images/nmn-human-trial-data.webp"
+                alt="Editorial visualization of the 12-week randomized placebo-controlled NMN human trial comparing 250 mg daily nicotinamide mononucleotide against placebo on whole-blood NAD+ levels."
+                caption="Across 12 weeks in Okabe et al. (2022), 250 mg/day oral NMN elevated whole-blood NAD+ and NAMN without clinical lab abnormalities, establishing biochemical target engagement in healthy adults."
+                aspect="16:9"
+              />
             </section>
 
             <InlineToolCTA silo="longevity" />
@@ -425,18 +419,12 @@ export default function NmnNadHumanTrialArticlePage() {
                 </article>
               </div>
 
-              <figure className="article-figure article-figure-portrait">
-                <img
-                  src="/images/nmn-marker-vs-outcome.webp"
-                  alt="Conceptual three-dimensional diagram contrasting short-term blood NAD+ biomarker elevation against multi-year clinical healthspan and lifespan outcomes."
-                  width={1080}
-                  height={1350}
-                  loading="lazy"
-                />
-                <figcaption>
-                  Short-term increases in blood NAD+ confirm biochemical target engagement, whereas healthspan and lifespan claims require multi-year randomized trials tracking disease and survival endpoints.
-                </figcaption>
-              </figure>
+              <ArticleFigure
+                src="/images/nmn-marker-vs-outcome.webp"
+                alt="Conceptual three-dimensional diagram contrasting short-term blood NAD+ biomarker elevation against multi-year clinical healthspan and lifespan outcomes."
+                caption="Short-term increases in blood NAD+ confirm biochemical target engagement, whereas healthspan and lifespan claims require multi-year randomized trials tracking disease and survival endpoints."
+                aspect="16:9"
+              />
 
               <p>
                 To compare how blood biomarkers, functional tests, and clinical trials fit together across geroscience, open the{' '}
@@ -469,14 +457,7 @@ export default function NmnNadHumanTrialArticlePage() {
 
             <section id="faq" className="article-section">
               <h2>Frequently asked questions</h2>
-              <div className="article-question-cards">
-                {faqItems.map((item) => (
-                  <article key={item.question}>
-                    <h3>{item.question}</h3>
-                    <p>{item.answer}</p>
-                  </article>
-                ))}
-              </div>
+              <BeFaqAccordion items={faqItems} />
             </section>
 
             <section id="sources-and-limitations" className="article-section">

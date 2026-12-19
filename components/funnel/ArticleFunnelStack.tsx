@@ -1,4 +1,4 @@
-import type { PartnerSlot } from '@/config/partners';
+import { getActivePartnersBySlot, type PartnerSlot } from '@/config/partners';
 import type { LeadSilo } from '@/lib/leads';
 import EmailLeadMagnet from './EmailLeadMagnet';
 import PartnerSpotlight from './PartnerSpotlight';
@@ -20,6 +20,8 @@ export default function ArticleFunnelStack({
   leadHeading,
   partnerHeading,
 }: ArticleFunnelStackProps) {
+  const hasActivePartners = getActivePartnersBySlot(slot).length > 0;
+
   return (
     <div className="funnel-article-stack">
       <EmailLeadMagnet
@@ -28,13 +30,15 @@ export default function ArticleFunnelStack({
         magnetId={magnetId}
         heading={leadHeading}
       />
-      <PartnerSpotlight
-        slot={slot}
-        silo={silo}
-        sourcePath={sourcePath}
-        heading={partnerHeading}
-        fallbackToLeadMagnet={false}
-      />
+      {hasActivePartners && (
+        <PartnerSpotlight
+          slot={slot}
+          silo={silo}
+          sourcePath={sourcePath}
+          heading={partnerHeading}
+          fallbackToLeadMagnet={false}
+        />
+      )}
     </div>
   );
 }

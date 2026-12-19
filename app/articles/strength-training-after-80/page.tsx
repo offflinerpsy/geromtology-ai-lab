@@ -14,6 +14,12 @@ import AffiliateDisclosure from '@/components/funnel/AffiliateDisclosure';
 import InlineToolCTA from '@/components/funnel/InlineToolCTA';
 import VideoEmbed from '@/components/funnel/VideoEmbed';
 import ArticleFunnelStack from '@/components/funnel/ArticleFunnelStack';
+import ArticleFigure from '@/components/editorial/ArticleFigure';
+import ArticleReadingProgress from '@/components/editorial/ArticleReadingProgress';
+import ArticleTakeawayBox from '@/components/editorial/ArticleTakeawayBox';
+import ArticleToc from '@/components/editorial/ArticleToc';
+import BeFaqAccordion from '@/components/hubs/BeFaqAccordion';
+import BeButton from '@/components/motion/BeButton';
 import { medicalWebPageSchema, pageMetadata, SITE_ORIGIN } from '@/lib/seo';
 
 const path = '/articles/strength-training-after-80';
@@ -175,7 +181,7 @@ const toc = [
 
 export default function StrengthTrainingAfter80ArticlePage() {
   return (
-    <main id="main" className="inner-page">
+    <main id="main" className="inner-page article-editorial">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -195,7 +201,9 @@ export default function StrengthTrainingAfter80ArticlePage() {
         }}
       />
 
-      <section className="page-hero">
+      <ArticleReadingProgress />
+
+      <section className="page-hero article-hero-compact">
         <div className="container">
           <Breadcrumb className="page-breadcrumbs">
             <BreadcrumbList>
@@ -207,7 +215,7 @@ export default function StrengthTrainingAfter80ArticlePage() {
               <BreadcrumbSeparator />
               <BreadcrumbItem>
                 <BreadcrumbLink asChild>
-                  <Link href="/laboratory">Research workspace</Link>
+                  <Link href="/healthy-aging">Healthy Aging</Link>
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
@@ -227,12 +235,12 @@ export default function StrengthTrainingAfter80ArticlePage() {
                 Controlled clinical evidence—from the landmark Fiatarone 1994 study in nursing-home octogenarians to modern 22-trial meta-analyses—shows that resistance training for seniors remains a powerful tool for sarcopenia reversal, functional mobility, and preserving muscle mass over 80.
               </p>
               <div className="article-hero-actions">
-                <Link className="article-cta" href="/tools/check-ins/muscle-function">
-                  Take the SARC-F muscle check-in
-                </Link>
-                <Link className="text-link" href="/articles/creatine-after-60">
-                  Read the creatine after 60 guide
-                </Link>
+                <BeButton href="/calculators/phenoage-biological-age-calculator" variant="primary" size="md" arrow>
+                  Check Your Bio Age (Free)
+                </BeButton>
+                <BeButton href="/check-ins/aging-in-place" variant="secondary" size="md">
+                  2-Min Readiness Check-In
+                </BeButton>
               </div>
             </div>
             <div className="page-hero-art">
@@ -246,35 +254,33 @@ export default function StrengthTrainingAfter80ArticlePage() {
 
       <div className="container page-main-content">
         <div className="article-layout">
-          <aside className="article-nav">
-            <nav aria-label="Article contents">
-              {toc.map((item) => (
-                <a key={item.id} href={`#${item.id}`}>
-                  {item.label}
+          <ArticleToc
+            items={toc}
+            resources={
+              <>
+                <Link className="aside-resource" href="/tools/check-ins/muscle-function">
+                  SARC-F Muscle Function Check-in
+                  <small>5 validated questions · Local browser memory</small>
+                </Link>
+                <a
+                  className="aside-resource"
+                  href="https://pubmed.ncbi.nlm.nih.gov/8190152/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Fiatarone et al., 1994 (PMID 8190152)
+                  <small>100-resident NEJM RCT · PubMed record</small>
                 </a>
-              ))}
-            </nav>
-            <Link className="aside-resource" href="/tools/check-ins/muscle-function">
-              SARC-F Muscle Function Check-in
-              <small>5 validated questions · Local browser memory</small>
-            </Link>
-            <a
-              className="aside-resource"
-              href="https://pubmed.ncbi.nlm.nih.gov/8190152/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Fiatarone et al., 1994 (PMID 8190152)
-              <small>100-resident NEJM RCT · PubMed record</small>
-            </a>
-          </aside>
+              </>
+            }
+          />
 
           <div className="article-copy">
-            <div className="hub-answer-summary">
+            <ArticleTakeawayBox>
               <p>
                 No, it is rarely too late to get stronger after 80. In a landmark 10-week trial of frail nursing-home residents averaging 87 years old, supervised resistance training more than doubled muscle strength and improved walking speed and stair power. Always start with clinician clearance and gradual progression, as nutrition alone did not match exercise gains.
               </p>
-            </div>
+            </ArticleTakeawayBox>
 
             <section id="strength-training-after-80-biology" className="article-section">
               <h2>Strength training after 80: why aged muscle still adapts to load</h2>
@@ -285,18 +291,12 @@ export default function StrengthTrainingAfter80ArticlePage() {
                 When older adults perform structured <strong>strength training after 80</strong>, mechanical tension still recruits surviving motor units, improves neural drive and motor coordination within weeks, and stimulates muscle protein synthesis. Even when baseline muscle volume is low, progressive overload restores force production per unit of tissue—turning everyday tasks like rising from a low chair, carrying groceries, or climbing stairs from maximal efforts back into submaximal movements.
               </p>
 
-              <figure className="article-figure article-figure-portrait">
-                <img
-                  src="/images/strength-80-muscle.webp"
-                  alt="Three-dimensional anatomical illustration of skeletal muscle fibers and neuromuscular junctions adapting to progressive resistance load in adults over age 80."
-                  width={1080}
-                  height={1350}
-                  loading="lazy"
-                />
-                <figcaption>
-                  Even in the ninth decade of life, skeletal muscle retains neuromuscular plasticity: mechanical loading improves motor unit recruitment and contractile force capacity.
-                </figcaption>
-              </figure>
+              <ArticleFigure
+                src="/images/strength-80-muscle.webp"
+                alt="Three-dimensional anatomical illustration of skeletal muscle fibers and neuromuscular junctions adapting to progressive resistance load in adults over age 80."
+                caption="Even in the ninth decade of life, skeletal muscle retains neuromuscular plasticity: mechanical loading improves motor unit recruitment and contractile force capacity."
+                aspect="16:9"
+              />
             </section>
 
             <section id="fiatarone-1994-study" className="article-section">
@@ -326,18 +326,12 @@ export default function StrengthTrainingAfter80ArticlePage() {
                 The functional results transformed geriatric exercise medicine. Compared with non-exercising controls, participants randomized to progressive resistance training increased muscle strength by <strong>113 ± 8%</strong> (versus 3 ± 9% in non-exercisers, <em>P</em> &lt; 0.001). Habitual <strong>gait velocity rose 11.8 ± 3.8%</strong> (versus a 1.0 ± 3.8% decline in controls, <em>P</em> = 0.02), <strong>stair-climbing power improved 28.4 ± 6.6%</strong> (versus 3.6 ± 6.7%, <em>P</em> = 0.01), and spontaneous physical activity increased. Cross-sectional thigh muscle area shifted by +2.7 ± 1.8% in exercisers versus −1.8 ± 2.0% in controls (<em>P</em> = 0.11)—showing that early 10-week gains in frailty are driven heavily by neuromuscular strength and power alongside modest structural preservation, while multinutrient supplementation alone had no effect on any primary outcome.
               </p>
 
-              <figure className="article-figure article-figure-portrait">
-                <img
-                  src="/images/strength-80-trial-gains.webp"
-                  alt="Editorial scientific chart illustrating the Fiatarone 1994 randomized trial results in frail adults averaging 87 years old: +113% muscle strength, +28.4% stair-climbing power, and +11.8% gait velocity versus controls."
-                  width={1080}
-                  height={1350}
-                  loading="lazy"
-                />
-                <figcaption>
-                  In Fiatarone et al. (1994; PMID 8190152), 10 weeks of progressive resistance training doubled muscle strength (+113%) and significantly improved stair-climbing power and gait velocity in frail nursing-home residents averaging 87.1 years.
-                </figcaption>
-              </figure>
+              <ArticleFigure
+                src="/images/strength-80-trial-gains.webp"
+                alt="Editorial scientific chart illustrating the Fiatarone 1994 randomized trial results in frail adults averaging 87 years old: +113% muscle strength, +28.4% stair-climbing power, and +11.8% gait velocity versus controls."
+                caption="In Fiatarone et al. (1994; PMID 8190152), 10 weeks of progressive resistance training doubled muscle strength (+113%) and significantly improved stair-climbing power and gait velocity in frail nursing-home residents averaging 87.1 years."
+                aspect="16:9"
+              />
             </section>
 
             <InlineToolCTA silo="longevity" />
@@ -435,18 +429,12 @@ export default function StrengthTrainingAfter80ArticlePage() {
                 </article>
               </div>
 
-              <figure className="article-figure article-figure-portrait">
-                <img
-                  src="/images/strength-80-safety-plan.webp"
-                  alt="Editorial diagram of a safe, medically guided resistance training progression for frail adults over 80: clinical screening, stable movement support, gradual load titration, and mobility tracking."
-                  width={1080}
-                  height={1350}
-                  loading="lazy"
-                />
-                <figcaption>
-                  Evidence-aligned frail older adults exercise pairs clinician screening and stable mechanical support with gradual load progression, treating strength training as a titrated functional prescription.
-                </figcaption>
-              </figure>
+              <ArticleFigure
+                src="/images/strength-80-safety-plan.webp"
+                alt="Editorial diagram of a safe, medically guided resistance training progression for frail adults over 80: clinical screening, stable movement support, gradual load titration, and mobility tracking."
+                caption="Evidence-aligned frail older adults exercise pairs clinician screening and stable mechanical support with gradual load progression, treating strength training as a titrated functional prescription."
+                aspect="16:9"
+              />
 
               <p>
                 To reflect on everyday strength, stair climbing, and fall history before speaking with a clinician, try our private in-browser{' '}
@@ -487,14 +475,7 @@ export default function StrengthTrainingAfter80ArticlePage() {
 
             <section id="faq" className="article-section">
               <h2>Frequently asked questions</h2>
-              <div className="article-question-cards">
-                {faqItems.map((item) => (
-                  <article key={item.question}>
-                    <h3>{item.question}</h3>
-                    <p>{item.answer}</p>
-                  </article>
-                ))}
-              </div>
+              <BeFaqAccordion items={faqItems} />
             </section>
 
             <section id="sources-and-limitations" className="article-section">
