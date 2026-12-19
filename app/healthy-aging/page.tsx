@@ -13,7 +13,7 @@ import { medicalWebPageSchema, pageMetadata } from '@/lib/seo';
 const path = '/healthy-aging';
 const title = 'Healthy Aging & Longevity Guides — Evidence-Backed US Hub';
 const description =
-  'Browse all ProAge Atlas evidence reviews on biological age, VO2 max, creatine, strength training after 80, NMN, rapamycin, brain aging, and verifying AI longevity advice.';
+  'Browse all ProAge Atlas evidence reviews on biological vs. chronological age, hs-CRP, VO2 max, creatine, strength training after 80, NMN, rapamycin, brain aging, and verifying AI longevity advice.';
 
 export const metadata: Metadata = pageMetadata(title, description, path, {
   keywords: [
@@ -63,6 +63,28 @@ const guides: readonly HealthyAgingGuide[] = [
       'How the Levine et al. (2018) Clinical PhenoAge equation combines chronological age with 9 routine blood markers, and what it cannot prove.',
     image: '/images/phenoage-biomarkers.webp',
     imageAlt: 'Illustration of the nine routine clinical blood biomarkers used in the PhenoAge model',
+  },
+  {
+    href: '/articles/hs-crp-blood-test-normal-range',
+    category: 'biomarkers-fitness',
+    categoryLabel: 'Biomarkers',
+    meta: 'PMID 12551878',
+    title: 'hs-CRP blood test normal range: Quest/Labcorp units & PhenoAge',
+    summary:
+      'AHA/CDC risk bands for high-sensitivity CRP, converting Quest or Labcorp mg/L values to mg/dL for PhenoAge, and common causes of temporary spikes.',
+    image: '/images/phenoage-signals.webp',
+    imageAlt: 'Illustration of systemic inflammation and blood biomarker signals used in PhenoAge',
+  },
+  {
+    href: '/articles/biological-vs-chronological-age',
+    category: 'biomarkers-fitness',
+    categoryLabel: 'Biological Age',
+    meta: 'PMID 29676998 · 35029144',
+    title: 'Biological vs. chronological age: how each is measured',
+    summary:
+      'Compare clinical blood models like PhenoAge against DNA methylation clocks (GrimAge, DunedinPACE) and physical function tests, plus key limitations.',
+    image: '/images/phenoage-variation.webp',
+    imageAlt: 'Illustration comparing biological age variation against chronological age',
   },
   {
     href: '/articles/vo2-max-smartwatch-accuracy',
@@ -161,7 +183,7 @@ const structuredData = medicalWebPageSchema({
   description,
   path,
   datePublished: '2026-12-19',
-  dateModified: '2026-12-19',
+  dateModified: '2026-12-20',
   reviewerId: 'andrei-ilnitski',
 });
 
@@ -183,7 +205,7 @@ export default function HealthyAgingHubPage() {
         categories={categories}
         reviewerId={reviewer.id}
         reviewerName={reviewer.fullName}
-        lastUpdated="December 19, 2026"
+        lastUpdated="December 20, 2026"
       />
 
       <section className="ha-bottom-section" aria-label="Checklist and partners">

@@ -22,6 +22,9 @@ const llmsTxt = `# ProAge Atlas (gerontology.app)
 - [ProAge Atlas Home](${SITE_ORIGIN}/): Overview of the two tracks for healthy aging (routine US bloodwork and longevity guides vs. independent living and family care planning) plus Evidence Copilot.
 - [Compare Longevity Lab Tests & DNA Tests](${SITE_ORIGIN}/tests): Side-by-side US comparison of routine PhenoAge blood panels at Quest and Labcorp versus Function Health, InsideTracker, Superpower, and TruDiagnostic DNA methylation tests.
 - [PhenoAge Blood Test Panel Guide](${SITE_ORIGIN}/tests/phenoage-blood-test-panel): Practical US ordering guide for the 9 routine lab markers (CMP, CBC with differential, and hs-CRP) required for clinical PhenoAge.
+- [Function Health Review (2026)](${SITE_ORIGIN}/tests/function-health-review): Independent US review of Function Health's Quest Diagnostics membership cost, 100+ biomarkers, NY/NJ/RI rules, and comparison to InsideTracker, Superpower, and a 9-marker PhenoAge panel.
+- [Superpower Blood Test Review (2026)](${SITE_ORIGIN}/tests/superpower-blood-test-review): Objective US review of the Superpower annual blood test membership (~$199/year base tier) vs. Function Health and routine Quest/Labcorp PhenoAge testing.
+- [TruDiagnostic Review (2026)](${SITE_ORIGIN}/tests/trudiagnostic-review): Evidence-based US review of TruDiagnostic (TruAge and DunedinPACE epigenetic clocks, ~$399–$849 per kit), scientific limits, and comparison to Clinical PhenoAge blood panels.
 - [Healthy Aging & Longevity Guides Hub](${SITE_ORIGIN}/healthy-aging): Filterable index of all PubMed-cited ProAge Atlas evidence reviews across biomarkers, fitness, muscle, supplements, brain health, and AI literacy.
 - [Proactive Care Planning & Aging in Place Guide](${SITE_ORIGIN}/care-planning): Practical US family guide comparing Aging in Place, Concierge/In-Home Care, Independent Living, Life Plan Communities (CCRC Type A/B/C), and Memory Care, including Medicare coverage boundaries.
 
@@ -36,6 +39,8 @@ const llmsTxt = `# ProAge Atlas (gerontology.app)
 - [SuperAgers and Memory: What Do Brain Scans Reveal?](${SITE_ORIGIN}/articles/superagers-memory-brain-scans): Compares the longitudinal Vallecas Project MRI cohort and Northwestern SuperAging cortical thickness studies while explaining observational limits (PMID 37454673, PMID 23158231, PMID 23198888).
 - [VO2 Max: How Accurate Is Your Watch's Fitness Score?](${SITE_ORIGIN}/articles/vo2-max-smartwatch-accuracy): Evaluates Apple Watch Series 10 and Garmin VO2 max accuracy against lab indirect calorimetry alongside long-term fitness mortality and aging cohorts (PMID 42094313, PMID 40770433, PMID 31443347, PMID 30646252, PMID 16043637).
 - [AI Longevity Advice: Can You Trust the Answer?](${SITE_ORIGIN}/articles/ai-longevity-advice-verification): 3-step manual verification checklist (Source, Subjects, Outcome) grounded in ChatGPT citation audits and RAPA-EX-01 (PMID 37679503, PMID 37337480, PMID 41985884).
+- [hs-CRP Blood Test Normal Range: Quest/Labcorp Units & PhenoAge Guide](${SITE_ORIGIN}/articles/hs-crp-blood-test-normal-range): Explains AHA/CDC hs-CRP cardiovascular risk tiers, converting Quest/Labcorp mg/L values to mg/dL for PhenoAge, and temporary spike factors (PMID 12551878, PMID 12551853, PMID 29676998).
+- [Biological vs. Chronological Age: How Each Is Measured & What Matters](${SITE_ORIGIN}/articles/biological-vs-chronological-age): Compares clinical blood biomarker models (PhenoAge), DNA methylation clocks (GrimAge, DunedinPACE), and physical function measures with key limits (PMID 29676998, PMID 30669119, PMID 35029144).
 
 ## Medical Oversight & Editorial Standards
 

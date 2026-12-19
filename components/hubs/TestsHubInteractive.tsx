@@ -82,6 +82,8 @@ export const US_TEST_OPTIONS: readonly TestComparisonRow[] = [
       "Includes PhenoAge inputs plus extended metabolic, lipid, and thyroid markers",
     bestFor:
       "Adults wanting broad preventive bloodwork and digital trend tracking",
+    primaryHref: "/tests/function-health-review",
+    primaryLabel: "Read Function Health review",
   },
   {
     id: "insidetracker",
@@ -112,6 +114,8 @@ export const US_TEST_OPTIONS: readonly TestComparisonRow[] = [
     biologicalAge:
       "Broad blood panel with summary portal; confirm hs-CRP & differential included",
     bestFor: "Readers comparing lower-cost annual lab memberships",
+    primaryHref: "/tests/superpower-blood-test-review",
+    primaryLabel: "Read Superpower review",
   },
   {
     id: "trudiagnostic",
@@ -127,6 +131,8 @@ export const US_TEST_OPTIONS: readonly TestComparisonRow[] = [
     biologicalAge:
       "Reports epigenetic clocks (including pace-of-aging metrics such as DunedinPACE)",
     bestFor: "Comparing methylation pace metrics alongside routine bloodwork",
+    primaryHref: "/tests/trudiagnostic-review",
+    primaryLabel: "Read TruDiagnostic review",
   },
 ];
 
@@ -230,6 +236,25 @@ function OptionCard({
   row: TestComparisonRow;
   wide?: boolean;
 }) {
+  const actions =
+    row.primaryHref && row.primaryLabel ? (
+      <div className="th-card-actions">
+        <BeButton
+          href={row.primaryHref}
+          variant={row.featured ? "primary" : "secondary"}
+          size="md"
+          arrow
+        >
+          {row.primaryLabel}
+        </BeButton>
+        {row.secondaryHref && row.secondaryLabel ? (
+          <Link className="th-inline-link" href={row.secondaryHref}>
+            {row.secondaryLabel}
+          </Link>
+        ) : null}
+      </div>
+    ) : null;
+
   const details = (
     <>
       <div className="th-option-card-top">
@@ -246,18 +271,7 @@ function OptionCard({
         <span className="th-price-main">{row.priceHeadline}</span>
         <span className="th-price-sub">{row.priceSublabel}</span>
       </div>
-      {row.primaryHref && row.primaryLabel ? (
-        <div className="th-card-actions">
-          <BeButton href={row.primaryHref} variant="primary" size="md" arrow>
-            {row.primaryLabel}
-          </BeButton>
-          {row.secondaryHref && row.secondaryLabel ? (
-            <Link className="th-inline-link" href={row.secondaryHref}>
-              {row.secondaryLabel}
-            </Link>
-          ) : null}
-        </div>
-      ) : null}
+      {wide ? actions : null}
     </>
   );
 
@@ -309,6 +323,7 @@ function OptionCard({
         <>
           {details}
           {specs}
+          {actions}
         </>
       )}
     </article>
@@ -608,7 +623,18 @@ export default function TestsHubInteractive({
                     <tbody>
                       {US_TEST_OPTIONS.map((row) => (
                         <tr key={row.id}>
-                          <th scope="row">{row.option}</th>
+                          <th scope="row">
+                            {row.primaryHref ? (
+                              <Link
+                                className="th-inline-link"
+                                href={row.primaryHref}
+                              >
+                                {row.option}
+                              </Link>
+                            ) : (
+                              row.option
+                            )}
+                          </th>
                           <td>{row.type}</td>
                           <td>{row.priceUs}</td>
                           <td>{row.frequency}</td>

@@ -2,7 +2,7 @@ import { SITE_ORIGIN } from '@/lib/seo';
 import { pages } from '@/lib/site-content';
 import { healthCheckIns } from '@/lib/health-checkins';
 
-const LAST_MODIFIED = '2026-12-19';
+const LAST_MODIFIED = '2026-12-20';
 
 export const publicPaths = [...new Set([
   '/',
@@ -14,6 +14,9 @@ export const publicPaths = [...new Set([
   '/check-ins/aging-in-place',
   '/tests',
   '/tests/phenoage-blood-test-panel',
+  '/tests/function-health-review',
+  '/tests/superpower-blood-test-review',
+  '/tests/trudiagnostic-review',
   '/healthy-aging',
   '/care-planning',
   '/medical-review-board',
@@ -30,6 +33,8 @@ export const publicPaths = [...new Set([
   '/articles/superagers-memory-brain-scans',
   '/articles/vo2-max-smartwatch-accuracy',
   '/articles/ai-longevity-advice-verification',
+  '/articles/hs-crp-blood-test-normal-range',
+  '/articles/biological-vs-chronological-age',
   '/tools',
   '/tools/phenoage',
   '/tools/study-planner',

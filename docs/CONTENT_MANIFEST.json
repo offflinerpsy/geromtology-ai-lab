@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-19",
+  "last_updated": "2026-12-20",
   "market": "US",
   "pages": [
     {
@@ -67,6 +67,36 @@
       "primary_keyword_us": "phenoage blood test panel",
       "funnel_goal": "email_pdf_capture + blood_panel_partner",
       "partner_slot": "blood_panel",
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/tests/function-health-review",
+      "type": "comparison",
+      "silo": "tests",
+      "primary_keyword_us": "function health review",
+      "funnel_goal": "email_pdf_capture + blood_panel_partner",
+      "partner_slot": "blood_panel",
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/tests/superpower-blood-test-review",
+      "type": "comparison",
+      "silo": "tests",
+      "primary_keyword_us": "superpower blood test review",
+      "funnel_goal": "email_pdf_capture + blood_panel_partner",
+      "partner_slot": "blood_panel",
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/tests/trudiagnostic-review",
+      "type": "comparison",
+      "silo": "tests",
+      "primary_keyword_us": "trudiagnostic review",
+      "funnel_goal": "email_pdf_capture + epigenetic_test_partner",
+      "partner_slot": "epigenetic_test",
       "linked_social_videos": [],
       "status": "published"
     },
@@ -309,6 +339,26 @@
           "url": "https://www.instagram.com/gerontology.app/reel/DhEMqDRx9pB/"
         }
       ],
+      "status": "published"
+    },
+    {
+      "url": "/articles/hs-crp-blood-test-normal-range",
+      "type": "article",
+      "silo": "longevity",
+      "primary_keyword_us": "hs-crp blood test normal range",
+      "funnel_goal": "phenoage_calculator + email_pdf_capture + blood_panel_partner",
+      "partner_slot": "blood_panel",
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/articles/biological-vs-chronological-age",
+      "type": "article",
+      "silo": "longevity",
+      "primary_keyword_us": "biological vs chronological age",
+      "funnel_goal": "phenoage_calculator + email_pdf_capture + blood_panel_partner",
+      "partner_slot": "blood_panel",
+      "linked_social_videos": [],
       "status": "published"
     },
     {
