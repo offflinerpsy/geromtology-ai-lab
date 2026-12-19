@@ -283,7 +283,11 @@ export default function FunctionHealthReviewPage() {
                 <Link className="text-link" href="/tests/superpower-blood-test-review">
                   Superpower blood test review
                 </Link>{' '}
-                to compare add-on fees and marker checklists side by side.
+                or our side-by-side{' '}
+                <Link className="text-link" href="/tests/function-health-vs-superpower">
+                  Function Health vs. Superpower comparison
+                </Link>{' '}
+                to compare add-on fees and marker checklists directly.
               </p>
             </section>
 
@@ -383,6 +387,10 @@ export default function FunctionHealthReviewPage() {
             <Link href="/tests/phenoage-blood-test-panel">
               <span>Lowest-cost baseline</span>
               <strong>PhenoAge blood test panel (Quest &amp; Labcorp)</strong>
+            </Link>
+            <Link href="/tests/function-health-vs-superpower">
+              <span>Head-to-head</span>
+              <strong>Function Health vs. Superpower (2026)</strong>
             </Link>
             <Link href="/tests/superpower-blood-test-review">
               <span>Membership review</span>

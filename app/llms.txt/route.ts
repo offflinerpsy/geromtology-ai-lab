@@ -23,6 +23,7 @@ const llmsTxt = `# ProAge Atlas (gerontology.app)
 - [Compare Longevity Lab Tests & DNA Tests](${SITE_ORIGIN}/tests): Side-by-side US comparison of routine PhenoAge blood panels at Quest and Labcorp versus Function Health, InsideTracker, Superpower, and TruDiagnostic DNA methylation tests.
 - [PhenoAge Blood Test Panel Guide](${SITE_ORIGIN}/tests/phenoage-blood-test-panel): Practical US ordering guide for the 9 routine lab markers (CMP, CBC with differential, and hs-CRP) required for clinical PhenoAge.
 - [Function Health Review (2026)](${SITE_ORIGIN}/tests/function-health-review): Independent US review of Function Health's Quest Diagnostics membership cost, 100+ biomarkers, NY/NJ/RI rules, and comparison to InsideTracker, Superpower, and a 9-marker PhenoAge panel.
+- [Function Health vs. Superpower (2026)](${SITE_ORIGIN}/tests/function-health-vs-superpower): Side-by-side US cost, draw cadence, add-on fees, and Clinical PhenoAge readiness comparison of Function Health, Superpower, and a routine Quest/Labcorp panel.
 - [Superpower Blood Test Review (2026)](${SITE_ORIGIN}/tests/superpower-blood-test-review): Objective US review of the Superpower annual blood test membership (~$199/year base tier) vs. Function Health and routine Quest/Labcorp PhenoAge testing.
 - [TruDiagnostic Review (2026)](${SITE_ORIGIN}/tests/trudiagnostic-review): Evidence-based US review of TruDiagnostic (TruAge and DunedinPACE epigenetic clocks, ~$399–$849 per kit), scientific limits, and comparison to Clinical PhenoAge blood panels.
 - [Healthy Aging & Longevity Guides Hub](${SITE_ORIGIN}/healthy-aging): Filterable index of all PubMed-cited ProAge Atlas evidence reviews across biomarkers, fitness, muscle, supplements, brain health, and AI literacy.
@@ -41,6 +42,8 @@ const llmsTxt = `# ProAge Atlas (gerontology.app)
 - [AI Longevity Advice: Can You Trust the Answer?](${SITE_ORIGIN}/articles/ai-longevity-advice-verification): 3-step manual verification checklist (Source, Subjects, Outcome) grounded in ChatGPT citation audits and RAPA-EX-01 (PMID 37679503, PMID 37337480, PMID 41985884).
 - [hs-CRP Blood Test Normal Range: Quest/Labcorp Units & PhenoAge Guide](${SITE_ORIGIN}/articles/hs-crp-blood-test-normal-range): Explains AHA/CDC hs-CRP cardiovascular risk tiers, converting Quest/Labcorp mg/L values to mg/dL for PhenoAge, and temporary spike factors (PMID 12551878, PMID 12551853, PMID 29676998).
 - [Biological vs. Chronological Age: How Each Is Measured & What Matters](${SITE_ORIGIN}/articles/biological-vs-chronological-age): Compares clinical blood biomarker models (PhenoAge), DNA methylation clocks (GrimAge, DunedinPACE), and physical function measures with key limits (PMID 29676998, PMID 30669119, PMID 35029144).
+- [High Alkaline Phosphatase (ALP) on a Blood Test: Normal Range & Causes](${SITE_ORIGIN}/articles/high-alkaline-phosphatase-blood-test): US adult ALP reference ranges (~44 to 147 U/L), liver vs. bone causes with GGT context, warning symptoms, and ALP's role in Clinical PhenoAge (PMID 29676998).
+- [High RDW on a Blood Test: Normal Range, Causes & Biological Age](${SITE_ORIGIN}/articles/high-rdw-blood-test-meaning): Compares RDW-CV (%) vs. RDW-SD (fL), explains MCV + RDW pattern clues, and details why RDW-CV carries a strong weight in Clinical PhenoAge (PMID 29676998).
 
 ## Medical Oversight & Editorial Standards
 

@@ -76,6 +76,28 @@ const guides: readonly HealthyAgingGuide[] = [
     imageAlt: 'Illustration of systemic inflammation and blood biomarker signals used in PhenoAge',
   },
   {
+    href: '/articles/high-alkaline-phosphatase-blood-test',
+    category: 'biomarkers-fitness',
+    categoryLabel: 'Biomarkers',
+    meta: 'PMID 29676998',
+    title: 'High alkaline phosphatase (ALP): normal range & causes',
+    summary:
+      'US adult ALP reference ranges (~44 to 147 U/L), how clinicians use GGT to separate liver vs. bone sources, and ALP weight in Clinical PhenoAge.',
+    image: '/images/phenoage-biomarkers.webp',
+    imageAlt: 'Illustration of routine clinical blood biomarkers including alkaline phosphatase in PhenoAge',
+  },
+  {
+    href: '/articles/high-rdw-blood-test-meaning',
+    category: 'biomarkers-fitness',
+    categoryLabel: 'Biomarkers',
+    meta: 'PMID 29676998',
+    title: 'High RDW on a blood test: normal range, causes & biological age',
+    summary:
+      'Compare RDW-CV (%) vs. RDW-SD (fL), read the MCV + RDW pattern grid for anemia clues, and see why RDW-CV strongly shifts Clinical PhenoAge.',
+    image: '/images/phenoage-signals.webp',
+    imageAlt: 'Illustration of red blood cell size variation and PhenoAge biomarker signals',
+  },
+  {
     href: '/articles/biological-vs-chronological-age',
     category: 'biomarkers-fitness',
     categoryLabel: 'Biological Age',

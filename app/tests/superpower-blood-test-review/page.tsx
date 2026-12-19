@@ -274,8 +274,12 @@ export default function SuperpowerBloodTestReviewPage() {
                 Want a deeper breakdown of the higher-tier membership? See our{' '}
                 <Link className="text-link" href="/tests/function-health-review">
                   Function Health review
-                </Link>{' '}
-                or jump to the{' '}
+                </Link>
+                , compare both plans in{' '}
+                <Link className="text-link" href="/tests/function-health-vs-superpower">
+                  Function Health vs. Superpower
+                </Link>
+                , or jump to the{' '}
                 <Link className="text-link" href="/tests/phenoage-blood-test-panel">
                   9-marker Quest and Labcorp ordering guide
                 </Link>
@@ -371,6 +375,10 @@ export default function SuperpowerBloodTestReviewPage() {
         <div className="container">
           <p className="eyebrow">Continue comparing</p>
           <div>
+            <Link href="/tests/function-health-vs-superpower">
+              <span>Head-to-head</span>
+              <strong>Function Health vs. Superpower (2026)</strong>
+            </Link>
             <Link href="/tests/function-health-review">
               <span>Membership review</span>
               <strong>Function Health review (2026)</strong>

@@ -1,6 +1,8 @@
 {
   "last_updated": "2026-12-20",
   "market": "US",
+  "published_routes": 67,
+  "total_pages": 67,
   "pages": [
     {
       "url": "/",
@@ -75,6 +77,16 @@
       "type": "comparison",
       "silo": "tests",
       "primary_keyword_us": "function health review",
+      "funnel_goal": "email_pdf_capture + blood_panel_partner",
+      "partner_slot": "blood_panel",
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/tests/function-health-vs-superpower",
+      "type": "comparison",
+      "silo": "tests",
+      "primary_keyword_us": "function health vs superpower",
       "funnel_goal": "email_pdf_capture + blood_panel_partner",
       "partner_slot": "blood_panel",
       "linked_social_videos": [],
@@ -356,6 +368,26 @@
       "type": "article",
       "silo": "longevity",
       "primary_keyword_us": "biological vs chronological age",
+      "funnel_goal": "phenoage_calculator + email_pdf_capture + blood_panel_partner",
+      "partner_slot": "blood_panel",
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/articles/high-alkaline-phosphatase-blood-test",
+      "type": "article",
+      "silo": "tests",
+      "primary_keyword_us": "high alkaline phosphatase",
+      "funnel_goal": "phenoage_calculator + email_pdf_capture + blood_panel_partner",
+      "partner_slot": "blood_panel",
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/articles/high-rdw-blood-test-meaning",
+      "type": "article",
+      "silo": "tests",
+      "primary_keyword_us": "high rdw blood test",
       "funnel_goal": "phenoage_calculator + email_pdf_capture + blood_panel_partner",
       "partner_slot": "blood_panel",
       "linked_social_videos": [],
