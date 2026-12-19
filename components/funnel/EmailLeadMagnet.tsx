@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState, type FormEvent } from 'react';
+import { ArrowRight, CheckCircle2, FileText, Lock, Printer } from 'lucide-react';
 import type { LeadSilo } from '@/lib/leads';
 
 export interface EmailLeadMagnetProps {
@@ -155,13 +156,20 @@ export default function EmailLeadMagnet({
   return (
     <section className="funnel-lead-card" aria-label={resolvedHeading}>
       <div className="funnel-lead-copy">
+        <span className="funnel-lead-eyebrow">
+          <FileText size={14} strokeWidth={1.9} aria-hidden="true" />
+          Free printable guide
+        </span>
         <h2>{resolvedHeading}</h2>
         <p>{resolvedDescription}</p>
       </div>
 
       {status === 'success' ? (
         <div className="funnel-lead-success" role="status">
-          <p className="funnel-lead-confirmation">{feedback}</p>
+          <p className="funnel-lead-confirmation">
+            <CheckCircle2 size={17} strokeWidth={2} aria-hidden="true" />
+            <span>{feedback}</span>
+          </p>
           <details className="funnel-checklist" open>
             <summary>{preset.checklistTitle}</summary>
             <div className="funnel-checklist-body">
@@ -179,7 +187,8 @@ export default function EmailLeadMagnet({
                 className="funnel-btn funnel-btn-secondary funnel-print-btn"
                 onClick={() => window.print()}
               >
-                Print checklist
+                <Printer size={15} strokeWidth={1.85} aria-hidden="true" />
+                <span>Print checklist</span>
               </button>
             </div>
           </details>
@@ -216,10 +225,13 @@ export default function EmailLeadMagnet({
             </div>
             <button
               type="submit"
-              className="funnel-btn funnel-btn-primary"
+              className="funnel-btn funnel-btn-primary funnel-btn-arrow"
               disabled={status === 'submitting'}
             >
-              {status === 'submitting' ? 'Saving...' : resolvedButton}
+              <span>{status === 'submitting' ? 'Saving...' : resolvedButton}</span>
+              {status !== 'submitting' && (
+                <ArrowRight size={16} strokeWidth={1.9} className="funnel-arrow-icon" aria-hidden="true" />
+              )}
             </button>
           </div>
           {status === 'error' && (
@@ -228,7 +240,8 @@ export default function EmailLeadMagnet({
             </p>
           )}
           <p className="funnel-lead-privacy">
-            No spam. Unsubscribe anytime. We only record your email and requested guide.
+            <Lock size={13} strokeWidth={1.9} aria-hidden="true" />
+            <span>No spam. Unsubscribe anytime. We only record your email and requested guide.</span>
           </p>
         </form>
       )}

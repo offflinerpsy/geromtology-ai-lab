@@ -5,6 +5,7 @@ import AffiliateDisclosure from '@/components/funnel/AffiliateDisclosure';
 import MedicalReviewerBadge from '@/components/funnel/MedicalReviewerBadge';
 import ArticleFunnelStack from '@/components/funnel/ArticleFunnelStack';
 import VideoEmbed from '@/components/funnel/VideoEmbed';
+import BeFaqAccordion from '@/components/hubs/BeFaqAccordion';
 import {
   faqPageSchema,
   medicalWebPageSchema,
@@ -229,8 +230,7 @@ export default function PhenoAgeCalculatorPage() {
               or explore the full method breakdown in{' '}
               <Link className="text-link" href="/articles/phenoage-biological-age">
                 what PhenoAge can really tell you
-              </Link>
-              .
+              </Link>.
             </p>
           </section>
 
@@ -323,14 +323,7 @@ export default function PhenoAgeCalculatorPage() {
 
           <section className="article-section" aria-labelledby="faq-heading">
             <h2 id="faq-heading">Frequently asked questions</h2>
-            <div className="article-question-cards">
-              {faqItems.map((item) => (
-                <article key={item.question}>
-                  <h3>{item.question}</h3>
-                  <p>{item.answer}</p>
-                </article>
-              ))}
-            </div>
+            <BeFaqAccordion items={faqItems} defaultOpenId={null} className="calc-faq-accordion" />
           </section>
 
           <ArticleFunnelStack
@@ -378,8 +371,7 @@ export default function PhenoAgeCalculatorPage() {
                   ·{' '}
                   <Link className="text-link" href="/tests/phenoage-blood-test-panel">
                     Quest &amp; Labcorp PhenoAge blood test panel guide
-                  </Link>
-                  .
+                  </Link>.
                 </li>
               </ul>
             </div>

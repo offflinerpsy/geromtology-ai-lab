@@ -8,11 +8,16 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
-import AffiliateDisclosure from '@/components/funnel/AffiliateDisclosure';
-import MedicalReviewerBadge from '@/components/funnel/MedicalReviewerBadge';
 import InlineToolCTA from '@/components/funnel/InlineToolCTA';
 import EmailLeadMagnet from '@/components/funnel/EmailLeadMagnet';
 import PartnerSpotlight from '@/components/funnel/PartnerSpotlight';
+import { BeAccordion } from '@/components/motion/BeAccordion';
+import { BeScrollReveal } from '@/components/motion/BeScrollReveal';
+import BloodPanelInteractive, {
+  type MarkerChecklistItem,
+  type OrderCardItem,
+} from '@/components/hubs/BloodPanelInteractive';
+import { getActivePartnersBySlot } from '@/config/partners';
 import { faqPageSchema, medicalWebPageSchema, pageMetadata } from '@/lib/seo';
 
 const path = '/tests/phenoage-blood-test-panel';
@@ -30,8 +35,9 @@ export const metadata: Metadata = pageMetadata(title, description, path, {
   ],
 });
 
-const orderCards = [
+const orderCards: readonly OrderCardItem[] = [
   {
+    id: 'cmp',
     tag: 'Order 1 · Usually in annual physical',
     name: 'Comprehensive Metabolic Panel (CMP)',
     note: 'Standard fasting chemistry panel ordered routinely in US primary care.',
@@ -43,6 +49,7 @@ const orderCards = [
     ],
   },
   {
+    id: 'cbc',
     tag: 'Order 2 · Confirm "with Differential"',
     name: 'Complete Blood Count (CBC) with Differential',
     note: 'Make sure the order includes the differential so lymphocyte % is reported.',
@@ -54,9 +61,11 @@ const orderCards = [
     ],
   },
   {
-    tag: 'Order 3 · Often missing from annual labs',
+    id: 'crp',
+    tag: 'Order 3 · Most often missing',
     name: 'High-Sensitivity C-Reactive Protein (hs-CRP)',
     note: 'The single PhenoAge marker most commonly left off routine annual physical orders.',
+    highlightAlert: true,
     markers: [
       'hs-CRP (reported in mg/L at most US labs)',
       'Must be converted to mg/dL (÷ 10) for raw formula',
@@ -65,59 +74,77 @@ const orderCards = [
   },
 ];
 
-const markerChecklist = [
+const markerChecklist: readonly MarkerChecklistItem[] = [
   {
+    id: 'albumin',
+    group: 'cmp',
     marker: 'Albumin',
     order: 'CMP',
     usUnit: 'g/dL',
     check: 'Standard US output. Calculator converts g/dL to g/L (× 10) if using SI.',
   },
   {
+    id: 'creatinine',
+    group: 'cmp',
     marker: 'Creatinine',
     order: 'CMP',
     usUnit: 'mg/dL',
     check: 'Note creatine supplements can mildly raise serum creatinine on bloodwork.',
   },
   {
+    id: 'glucose',
+    group: 'cmp',
     marker: 'Fasting Glucose',
     order: 'CMP',
     usUnit: 'mg/dL',
     check: 'Fast 8–12 hours with plain water only for a consistent baseline.',
   },
   {
+    id: 'alp',
+    group: 'cmp',
     marker: 'Alkaline Phosphatase (ALP)',
     order: 'CMP',
     usUnit: 'U/L',
     check: 'Same numeric value in both US conventional and SI reporting.',
   },
   {
+    id: 'lymphocyte',
+    group: 'cbc',
     marker: 'Lymphocyte %',
     order: 'CBC with differential',
     usUnit: '%',
     check: 'Use relative percentage (e.g., 28.5%), not absolute lymphocyte count.',
   },
   {
+    id: 'mcv',
+    group: 'cbc',
     marker: 'Mean Cell Volume (MCV)',
     order: 'CBC with differential',
     usUnit: 'fL',
     check: 'Same unit across US and international laboratory reports.',
   },
   {
+    id: 'rdw',
+    group: 'cbc',
     marker: 'RDW-CV',
     order: 'CBC with differential',
     usUnit: '%',
     check: 'Use RDW-CV (%), not RDW-SD (reported in fL).',
   },
   {
+    id: 'wbc',
+    group: 'cbc',
     marker: 'White Blood Cell Count (WBC)',
     order: 'CBC with differential',
     usUnit: '10³/µL',
     check: 'Numeric value matches 10⁹/L (e.g., 5.8).',
   },
   {
+    id: 'hscrp',
+    group: 'crp',
     marker: 'hs-CRP',
     order: 'Standalone hs-CRP',
-    usUnit: 'mg/L (convert ÷ 10 to mg/dL)',
+    usUnit: 'mg/L (÷ 10 to mg/dL)',
     check: 'Most US Quest/Labcorp reports list mg/L; the Levine formula expects ln(mg/dL).',
   },
 ];
@@ -157,16 +184,33 @@ const structuredData = [
   faqPageSchema(faqItems),
 ];
 
-const toc = [
-  { id: 'three-orders', label: 'The 3 standard lab orders' },
-  { id: 'unit-callout', label: 'Quest/Labcorp unit checks' },
-  { id: 'marker-table', label: 'All 9 markers & US units' },
-  { id: 'faq', label: 'Frequently asked questions' },
-];
-
 export default function PhenoAgeBloodTestPanelPage() {
+  const hasActiveBloodPartner = getActivePartnersBySlot('blood_panel').length > 0;
+
+  const breadcrumb = (
+    <Breadcrumb className="page-breadcrumbs">
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink asChild>
+            <Link href="/">Home</Link>
+          </BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbLink asChild>
+            <Link href="/tests">Lab Tests</Link>
+          </BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage>PhenoAge Blood Test Panel</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  );
+
   return (
-    <main id="main" className="inner-page">
+    <main id="main" className="inner-page tests-hub-page">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -174,185 +218,62 @@ export default function PhenoAgeBloodTestPanelPage() {
         }}
       />
 
-      <section className="page-hero compact-hero">
-        <div className="container">
-          <Breadcrumb className="page-breadcrumbs">
-            <BreadcrumbList>
-              <BreadcrumbItem>
-                <BreadcrumbLink asChild>
-                  <Link href="/">Home</Link>
-                </BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbLink asChild>
-                  <Link href="/tests">Lab Tests</Link>
-                </BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbPage>PhenoAge Blood Test Panel</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
+      <BloodPanelInteractive
+        breadcrumb={breadcrumb}
+        orderCards={orderCards}
+        markerChecklist={markerChecklist}
+      />
 
-          <div className="hub-hero-single">
-            <h1>PhenoAge blood test panel: how to order all 9 markers at Quest or Labcorp</h1>
-            <AffiliateDisclosure compact />
-            <MedicalReviewerBadge
-              reviewerId="andrei-ilnitski"
-              lastUpdated="December 19, 2026"
-            />
-            <p className="hub-answer-summary">
-              You do not need a specialty longevity panel to gather the nine blood markers used in Clinical PhenoAge. Three standard US lab orders cover every input: a Comprehensive Metabolic Panel (CMP), a Complete Blood Count (CBC) with differential, and high-sensitivity C-reactive protein (hs-CRP) — the one test usually missing from annual physicals.
-            </p>
-          </div>
+      {/* Consolidated Next-Step Section */}
+      <section className="th-section th-section-divider" aria-label="Next steps">
+        <div className="hub-shell">
+          <BeScrollReveal>
+            <div className="th-next-step">
+              <InlineToolCTA silo="tests" />
+              {hasActiveBloodPartner ? (
+                <PartnerSpotlight
+                  slot="blood_panel"
+                  silo="tests"
+                  sourcePath="/tests/phenoage-blood-test-panel"
+                  fallbackToLeadMagnet={false}
+                />
+              ) : null}
+              <EmailLeadMagnet
+                silo="tests"
+                sourcePath="/tests/phenoage-blood-test-panel"
+              />
+            </div>
+          </BeScrollReveal>
         </div>
       </section>
 
-      <div className="container page-main-content">
-        <div className="article-layout">
-          <aside className="article-nav">
-            <nav aria-label="Page contents">
-              {toc.map((item) => (
-                <a key={item.id} href={`#${item.id}`}>
-                  {item.label}
-                </a>
-              ))}
-            </nav>
-            <Link
-              className="aside-resource"
-              href="/calculators/phenoage-biological-age-calculator"
-            >
-              Run the PhenoAge Calculator
-              <small>US conventional units default</small>
-            </Link>
-            <Link className="aside-resource" href="/tests">
-              Compare all US lab options
-              <small>Cash-pay vs. memberships</small>
-            </Link>
-          </aside>
-
-          <div className="article-copy">
-            <section id="three-orders" className="article-section">
-              <h2>The 3 standard US lab orders that cover all 9 markers</h2>
-              <p>
-                Whether you ask your primary care clinician during an annual preventive visit or compare self-pay options through Quest Diagnostics or Labcorp, these three standard panels contain every biomarker required by the published Levine et al. (2018) equation (
-                <a
-                  className="text-link"
-                  href="https://pubmed.ncbi.nlm.nih.gov/29676998/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  PMID 29676998
-                </a>
-                ).
-              </p>
-
-              <div className="order-card-grid">
-                {orderCards.map((card) => (
-                  <article key={card.name} className="order-card">
-                    <p className="order-card-tag">{card.tag}</p>
-                    <h3>{card.name}</h3>
-                    <p>{card.note}</p>
-                    <ul>
-                      {card.markers.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </article>
-                ))}
-              </div>
-            </section>
-
-            <section id="unit-callout" className="article-section">
-              <h2>US Quest &amp; Labcorp unit conversion and draw-prep callout</h2>
-              <div className="unit-callout">
-                <h3>Check these three details before entering your PDF</h3>
-                <ul>
-                  <li>
-                    <strong>hs-CRP unit trap (mg/L vs. mg/dL ÷ 10):</strong> Most US Quest and Labcorp reports display <code>hs-CRP</code> in <code>mg/L</code> (for example, <code>1.2 mg/L</code>). The original Levine formula takes the natural log of CRP in <code>mg/dL</code> — divide <code>mg/L</code> by 10 (<code>0.12 mg/dL</code>), or select <code>mg/L</code> directly inside our calculator.
-                  </li>
-                  <li>
-                    <strong>Fast 8–12 hours beforehand:</strong> Drink plain water and skip coffee with cream, caloric beverages, and breakfast so fasting glucose accurately reflects your baseline.
-                  </li>
-                  <li>
-                    <strong>Avoid draws during acute colds or infections:</strong> Viral illnesses, fevers, recent vaccinations, poor sleep, or hard workouts in the prior 24–48 hours can temporarily elevate hs-CRP and WBC, skewing a single-day PhenoAge snapshot upward.
-                  </li>
-                </ul>
-              </div>
-            </section>
-
-            <InlineToolCTA silo="tests" />
-
-            <section id="marker-table" className="article-section">
-              <h2>Exact 9-marker checklist with US conventional units</h2>
-              <div className="article-table-wrap">
-                <div
-                  className="article-table-scroll"
-                  tabIndex={0}
-                  role="region"
-                  aria-label="9 PhenoAge markers and US Quest or Labcorp unit checks"
-                >
-                  <table>
-                    <thead>
-                      <tr>
-                        <th scope="col">PhenoAge marker</th>
-                        <th scope="col">Standard US order</th>
-                        <th scope="col">US lab unit</th>
-                        <th scope="col">What to double-check on your report</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {markerChecklist.map((row) => (
-                        <tr key={row.marker}>
-                          <th scope="row">{row.marker}</th>
-                          <td>{row.order}</td>
-                          <td>{row.usUnit}</td>
-                          <td>{row.check}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-              <p>
-                Prefer reading the scientific background first? See{' '}
-                <Link className="text-link" href="/articles/phenoage-biological-age">
-                  Biological age: what can PhenoAge really tell you?
-                </Link>{' '}
-                If you take creatine daily, also review{' '}
-                <Link className="text-link" href="/articles/creatine-after-60">
-                  Creatine after 60
-                </Link>{' '}
-                for how supplementation can mildly influence serum creatinine.
-              </p>
-            </section>
-
-            <div className="hub-stack">
-              <EmailLeadMagnet silo="tests" sourcePath="/tests/phenoage-blood-test-panel" />
-              <PartnerSpotlight
-                slot="blood_panel"
-                silo="tests"
-                sourcePath="/tests/phenoage-blood-test-panel"
-                fallbackToLeadMagnet={false}
-              />
+      {/* Spring BeAccordion FAQ */}
+      <section
+        id="faq"
+        className="th-section th-section-divider"
+        aria-labelledby="panel-faq-heading"
+      >
+        <div className="hub-shell">
+          <BeScrollReveal>
+            <div className="th-section-head">
+              <p className="th-step-label">FAQ</p>
+              <h2 id="panel-faq-heading" className="th-h2">
+                Frequently asked questions
+              </h2>
             </div>
+          </BeScrollReveal>
 
-            <section id="faq" className="article-section">
-              <h2>Frequently asked questions</h2>
-              <div className="article-question-cards">
-                {faqItems.map((item) => (
-                  <article key={item.question}>
-                    <h3>{item.question}</h3>
-                    <p>{item.answer}</p>
-                  </article>
-                ))}
-              </div>
-            </section>
+          <div className="th-faq-wrap">
+            <BeAccordion
+              items={faqItems.map((item, idx) => ({
+                id: `panel-faq-${idx}`,
+                title: item.question,
+                content: <p>{item.answer}</p>,
+              }))}
+            />
           </div>
         </div>
-      </div>
+      </section>
 
       <section className="related-pages">
         <div className="container">

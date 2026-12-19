@@ -8,11 +8,13 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
-import AffiliateDisclosure from '@/components/funnel/AffiliateDisclosure';
-import MedicalReviewerBadge from '@/components/funnel/MedicalReviewerBadge';
 import InlineToolCTA from '@/components/funnel/InlineToolCTA';
 import PartnerSpotlight from '@/components/funnel/PartnerSpotlight';
 import EmailLeadMagnet from '@/components/funnel/EmailLeadMagnet';
+import { BeAccordion } from '@/components/motion/BeAccordion';
+import { BeScrollReveal } from '@/components/motion/BeScrollReveal';
+import TestsHubInteractive from '@/components/hubs/TestsHubInteractive';
+import { getActivePartnersBySlot } from '@/config/partners';
 import { faqPageSchema, medicalWebPageSchema, pageMetadata } from '@/lib/seo';
 
 const path = '/tests';
@@ -30,49 +32,6 @@ export const metadata: Metadata = pageMetadata(title, description, path, {
     'Quest Labcorp longevity panel',
   ],
 });
-
-const comparisonRows = [
-  {
-    option: 'Routine PCP / Quest / Labcorp PhenoAge Panel',
-    type: 'Standard clinical bloodwork (CMP + CBC w/ diff + hs-CRP)',
-    priceUs: '~$60–$120 cash-pay (or lower with preventive insurance coverage)',
-    frequency: 'Annual physical or as ordered by clinician',
-    biologicalAge: 'Covers all 9 markers for the free Clinical PhenoAge Calculator',
-    bestFor: 'First-time baseline testing at the lowest US out-of-pocket cost',
-  },
-  {
-    option: 'Function Health',
-    type: 'Membership bloodwork via Quest Diagnostics (100+ markers)',
-    priceUs: '~$365–$499/year (verify current pricing and state availability)',
-    frequency: 'Initial two-visit baseline plus mid-year retest',
-    biologicalAge: 'Includes PhenoAge inputs plus extended metabolic, lipid, and thyroid markers',
-    bestFor: 'Adults wanting broad preventive bloodwork and digital trend tracking',
-  },
-  {
-    option: 'InsideTracker',
-    type: 'Blood biomarker platform + optional DNA / InnerAge analysis',
-    priceUs: 'Varies by panel tier (verify current US pricing and lab coverage)',
-    frequency: 'Single panel or multi-draw annual plans',
-    biologicalAge: 'Offers proprietary InnerAge estimate alongside blood trends',
-    bestFor: 'Active adults tracking training recovery, hs-CRP, and metabolic markers',
-  },
-  {
-    option: 'Superpower',
-    type: 'Preventive bloodwork membership with digital biomarker review',
-    priceUs: '~$199/year membership (verify current fee and included tests)',
-    frequency: 'Annual core panel with optional add-on testing',
-    biologicalAge: 'Broad blood panel with summary portal; confirm hs-CRP & differential included',
-    bestFor: 'Readers comparing lower-cost annual lab memberships',
-  },
-  {
-    option: 'TruDiagnostic',
-    type: 'At-home DNA methylation / epigenetic aging test kit',
-    priceUs: '~$399–$849 per kit depending on tier (verify current pricing)',
-    frequency: 'Typically once or twice per year',
-    biologicalAge: 'Reports epigenetic clocks (including pace-of-aging metrics such as DunedinPACE)',
-    bestFor: 'Comparing methylation pace metrics alongside routine bloodwork',
-  },
-];
 
 const faqItems = [
   {
@@ -109,16 +68,29 @@ const structuredData = [
   faqPageSchema(faqItems),
 ];
 
-const toc = [
-  { id: 'comparison-table', label: 'US lab test comparison' },
-  { id: 'blood-vs-epigenetic', label: 'Blood panels vs. DNA methylation' },
-  { id: 'how-to-choose', label: 'How to choose a panel' },
-  { id: 'faq', label: 'Frequently asked questions' },
-];
-
 export default function TestsHubPage() {
+  const hasActiveBloodPartner = getActivePartnersBySlot('blood_panel').length > 0;
+  const hasActiveEpigeneticPartner =
+    getActivePartnersBySlot('epigenetic_test').length > 0;
+
+  const breadcrumb = (
+    <Breadcrumb className="page-breadcrumbs">
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink asChild>
+            <Link href="/">Home</Link>
+          </BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage>Lab Tests</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  );
+
   return (
-    <main id="main" className="inner-page">
+    <main id="main" className="inner-page tests-hub-page">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -126,189 +98,63 @@ export default function TestsHubPage() {
         }}
       />
 
-      <section className="page-hero compact-hero">
-        <div className="container">
-          <Breadcrumb className="page-breadcrumbs">
-            <BreadcrumbList>
-              <BreadcrumbItem>
-                <BreadcrumbLink asChild>
-                  <Link href="/">Home</Link>
-                </BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbPage>Lab Tests</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
+      <TestsHubInteractive breadcrumb={breadcrumb} />
 
-          <div className="hub-hero-single">
-            <h1>Compare longevity lab tests and biological age tests</h1>
-            <AffiliateDisclosure />
-            <MedicalReviewerBadge
-              reviewerId="andrei-ilnitski"
-              lastUpdated="December 19, 2026"
-            />
-            <p className="hub-answer-summary">
-              For most US adults starting out, a routine CMP, CBC with differential, and hs-CRP at Quest or Labcorp delivers all nine markers needed for Clinical PhenoAge at the lowest cost. Expanded lab memberships add broader cardiometabolic tracking, while DNA methylation kits measure slower epigenetic patterns. No test forecasts personal lifespan.
-            </p>
-          </div>
+      {/* Consolidated Next-Step Section — NO stacked redundant fallback boxes */}
+      <section className="th-section th-section-divider" aria-label="Next steps">
+        <div className="hub-shell">
+          <BeScrollReveal>
+            <div className="th-next-step">
+              <InlineToolCTA silo="tests" />
+              {hasActiveBloodPartner ? (
+                <PartnerSpotlight
+                  slot="blood_panel"
+                  silo="tests"
+                  sourcePath="/tests"
+                  fallbackToLeadMagnet={false}
+                />
+              ) : null}
+              {hasActiveEpigeneticPartner ? (
+                <PartnerSpotlight
+                  slot="epigenetic_test"
+                  silo="tests"
+                  sourcePath="/tests"
+                  fallbackToLeadMagnet={false}
+                />
+              ) : null}
+              <EmailLeadMagnet silo="tests" sourcePath="/tests" />
+            </div>
+          </BeScrollReveal>
         </div>
       </section>
 
-      <div className="container page-main-content">
-        <div className="article-layout">
-          <aside className="article-nav">
-            <nav aria-label="Page contents">
-              {toc.map((item) => (
-                <a key={item.id} href={`#${item.id}`}>
-                  {item.label}
-                </a>
-              ))}
-            </nav>
-            <Link className="aside-resource" href="/tests/phenoage-blood-test-panel">
-              How to order the 9 markers
-              <small>Quest &amp; Labcorp checklist</small>
-            </Link>
-            <Link
-              className="aside-resource"
-              href="/calculators/phenoage-biological-age-calculator"
-            >
-              Free PhenoAge Calculator
-              <small>Browser-only · US conventional units</small>
-            </Link>
-          </aside>
-
-          <div className="article-copy">
-            <section id="comparison-table" className="article-section">
-              <h2>US longevity test comparison table</h2>
-              <p>
-                Before subscribing to an annual biomarker membership or buying an at-home methylation kit, compare what each US testing option actually measures, how often it repeats draws, and how pricing typically compares to standard preventive bloodwork. List prices change frequently — verify current pricing, included markers, and state eligibility directly with each provider.
-              </p>
-
-              <div className="article-table-wrap">
-                <div
-                  className="article-table-scroll"
-                  tabIndex={0}
-                  role="region"
-                  aria-label="US longevity blood test and DNA methylation comparison table"
-                >
-                  <table>
-                    <thead>
-                      <tr>
-                        <th scope="col">Option / Category</th>
-                        <th scope="col">Test type</th>
-                        <th scope="col">Approx. US price</th>
-                        <th scope="col">Frequency</th>
-                        <th scope="col">Biological age output</th>
-                        <th scope="col">Best fit</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {comparisonRows.map((row) => (
-                        <tr key={row.option}>
-                          <th scope="row">{row.option}</th>
-                          <td>{row.type}</td>
-                          <td>{row.priceUs}</td>
-                          <td>{row.frequency}</td>
-                          <td>{row.biologicalAge}</td>
-                          <td>{row.bestFor}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
-              <p>
-                Want to start with standard clinical orders before paying for a membership? Read our exact breakdown:{' '}
-                <Link className="text-link" href="/tests/phenoage-blood-test-panel">
-                  PhenoAge Blood Test Panel: How to Order All 9 Markers at Quest or Labcorp
-                </Link>
-                .
-              </p>
-            </section>
-
-            <InlineToolCTA silo="tests" />
-
-            <section id="blood-vs-epigenetic" className="article-section">
-              <h2>Routine blood biomarkers vs. DNA methylation clocks</h2>
-              <p>
-                Commercial longevity tests generally fall into two categories. Understanding how their biology and day-to-day variability differ prevents over-interpreting a single report.
-              </p>
-
-              <div className="article-question-cards">
-                <article>
-                  <h3>Routine blood biomarkers (e.g., Clinical PhenoAge)</h3>
-                  <p>
-                    Measure circulating proteins, glucose, blood cells, liver and kidney markers, and systemic inflammation (hs-CRP). Values come from accredited clinical laboratories and inform routine medical decisions. Limitation: acute colds, poor sleep, dehydration, or heavy workouts right before a draw can temporarily distort results.
-                  </p>
-                </article>
-                <article>
-                  <h3>DNA methylation clocks (e.g., DunedinPACE, DNAm PhenoAge)</h3>
-                  <p>
-                    Analyze chemical methylation patterns at specific CpG sites across blood-cell DNA using published algorithms. They capture slower biological signals and population aging associations. Limitation: kits cost substantially more, cell-type shifts can add noise, and reducing a methylation number has not been proven to extend individual human lifespan.
-                  </p>
-                </article>
-              </div>
-            </section>
-
-            <section id="how-to-choose" className="article-section">
-              <h2>Practical limits to check before buying any test</h2>
-              <div className="article-limitations-box">
-                <ul className="editorial-points">
-                  <li>
-                    <strong>Check your existing portal first:</strong> Log into MyChart, Quest, or Labcorp from your last annual physical. You may already have 8 of the 9 Clinical PhenoAge markers and only need an inexpensive add-on hs-CRP test.
-                  </li>
-                  <li>
-                    <strong>Ask for published methods:</strong> Prefer scores tied to peer-reviewed formulas (such as Levine et al., 2018,{' '}
-                    <a
-                      className="text-link"
-                      href="https://pubmed.ncbi.nlm.nih.gov/29676998/"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      PMID 29676998
-                    </a>
-                    ) rather than opaque proprietary scores with undisclosed weights.
-                  </li>
-                  <li>
-                    <strong>Remember clinical follow-up:</strong> Direct-to-consumer platforms do not replace primary care. Discuss persistently elevated glucose, hs-CRP, liver enzymes, kidney markers, or blood count flags with a licensed US physician.
-                  </li>
-                </ul>
-              </div>
-            </section>
-
-            <div className="hub-stack">
-              <PartnerSpotlight
-                slot="blood_panel"
-                silo="tests"
-                sourcePath="/tests"
-                fallbackToLeadMagnet={false}
-              />
-              <PartnerSpotlight
-                slot="epigenetic_test"
-                silo="tests"
-                sourcePath="/tests"
-                fallbackToLeadMagnet={false}
-              />
-              <EmailLeadMagnet silo="tests" sourcePath="/tests" />
+      {/* Spring BeAccordion FAQ */}
+      <section
+        id="faq"
+        className="th-section th-section-divider"
+        aria-labelledby="tests-faq-heading"
+      >
+        <div className="hub-shell">
+          <BeScrollReveal>
+            <div className="th-section-head">
+              <p className="th-step-label">FAQ</p>
+              <h2 id="tests-faq-heading" className="th-h2">
+                Frequently asked questions
+              </h2>
             </div>
+          </BeScrollReveal>
 
-            <section id="faq" className="article-section">
-              <h2>Frequently asked questions</h2>
-              <div className="article-question-cards">
-                {faqItems.map((item) => (
-                  <article key={item.question}>
-                    <h3>{item.question}</h3>
-                    <p>{item.answer}</p>
-                  </article>
-                ))}
-              </div>
-            </section>
+          <div className="th-faq-wrap">
+            <BeAccordion
+              items={faqItems.map((item, idx) => ({
+                id: `tests-faq-${idx}`,
+                title: item.question,
+                content: <p>{item.answer}</p>,
+              }))}
+            />
           </div>
         </div>
-      </div>
+      </section>
 
       <section className="related-pages">
         <div className="container">

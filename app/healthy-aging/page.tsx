@@ -1,17 +1,13 @@
 import type { Metadata } from 'next';
 import Link from '@/components/site/research-link';
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '@/components/ui/breadcrumb';
-import MedicalReviewerBadge from '@/components/funnel/MedicalReviewerBadge';
-import InlineToolCTA from '@/components/funnel/InlineToolCTA';
 import EmailLeadMagnet from '@/components/funnel/EmailLeadMagnet';
 import PartnerSpotlight from '@/components/funnel/PartnerSpotlight';
+import HealthyAgingInteractive, {
+  type HealthyAgingCategoryMeta,
+  type HealthyAgingGuide,
+} from '@/components/hubs/HealthyAgingInteractive';
+import { getActivePartnersBySlot } from '@/config/partners';
+import { getReviewer } from '@/config/reviewers';
 import { medicalWebPageSchema, pageMetadata } from '@/lib/seo';
 
 const path = '/healthy-aging';
@@ -29,95 +25,136 @@ export const metadata: Metadata = pageMetadata(title, description, path, {
   ],
 });
 
-const guideThemes = [
+const categories: readonly HealthyAgingCategoryMeta[] = [
+  {
+    id: 'all',
+    label: 'All Guides',
+    description:
+      'Every ProAge Atlas review cites primary PubMed-indexed studies, separates human randomized trials from mouse models, and notes practical limits.',
+  },
   {
     id: 'biomarkers-fitness',
-    heading: 'Biomarkers & fitness',
-    intro:
-      'Understand what routine blood panels and consumer wearables actually measure, where their calibration comes from, and how error margins affect interpretation.',
-    guides: [
-      {
-        href: '/articles/phenoage-biological-age',
-        meta: 'Blood biomarkers · PMID 29676998',
-        title: 'Biological age: what can PhenoAge really tell you?',
-        summary:
-          'How the Levine et al. (2018) Clinical PhenoAge equation combines chronological age with 9 routine blood markers — and what the score cannot prove.',
-      },
-      {
-        href: '/articles/vo2-max-smartwatch-accuracy',
-        meta: 'Wearables & cardio fitness',
-        title: "VO2 max: how accurate is your watch's fitness score?",
-        summary:
-          'How smartwatch VO2 max estimates compare against laboratory indirect calorimetry, why individual error bars matter, and how to read multi-month trends.',
-      },
-    ],
+    label: 'Biomarkers & Fitness',
+    description:
+      'Understand what routine US blood panels and wearable fitness scores actually measure, including calibration limits and error margins.',
   },
   {
     id: 'muscle-strength',
-    heading: 'Muscle & strength',
-    intro:
-      'Human randomized controlled trials on preserving strength, muscle function, and physical independence across midlife and older adulthood.',
-    guides: [
-      {
-        href: '/articles/creatine-after-60',
-        meta: 'Supplements & resistance training',
-        title: 'Creatine after 60: does it help build muscle?',
-        summary:
-          'What human trials show when creatine supplementation is paired with resistance training in older adults, including kidney-lab creatinine context.',
-      },
-      {
-        href: '/articles/strength-training-after-80',
-        meta: 'Geriatric exercise · PMID 8000516',
-        title: 'Strength training after 80: is it too late to get stronger?',
-        summary:
-          'Evidence review of progressive resistance training in adults in their 80s and 90s, starting with the landmark Fiatarone 1994 randomized trial.',
-      },
-    ],
+    label: 'Muscle & Strength',
+    description:
+      'Human randomized trials on preserving strength, muscle function, and physical independence across midlife and older adulthood.',
   },
   {
     id: 'supplements-brain-literacy',
-    heading: 'Supplements, brain & research literacy',
-    intro:
-      'Distinguish biomarker shifts from clinical outcomes, separate mouse discoveries from human therapies, and audit chatbot health claims against primary citations.',
-    guides: [
-      {
-        href: '/articles/nmn-nad-human-trial',
-        meta: 'Human trial · NAD+ metabolism',
-        title: 'NMN and NAD+: what did the human trial actually show?',
-        summary:
-          'Review of the Okabe et al. (2022) NMN human trial and related RCTs: what changed in blood NAD+ markers versus what remains unproven clinically.',
-      },
-      {
-        href: '/articles/rapamycin-muscle-strength-human-trial',
-        meta: 'Human trial · PMID 41985884',
-        title: 'Rapamycin and muscle strength: what did the human trial find?',
-        summary:
-          'What the RAPA-EX-01 trial and complementary human rapamycin studies found on muscle strength, dosing tradeoffs, and open safety questions.',
-      },
-      {
-        href: '/articles/partial-reprogramming-memory-mice',
-        meta: 'Mouse study · PMID 41672073',
-        title: 'Partial reprogramming and memory: what happened in mice?',
-        summary:
-          'Plain-English review of the 2026 Neuron study on partial cellular reprogramming in aged and Alzheimer’s mouse models — and the gap before human trials.',
-      },
-      {
-        href: '/articles/superagers-memory-brain-scans',
-        meta: 'Longitudinal brain imaging',
-        title: 'SuperAgers and memory: what do brain scans reveal?',
-        summary:
-          'Findings from the Vallecas Project cognitive cohort and structural MRI studies comparing exceptional memory performers against typical aging.',
-      },
-      {
-        href: '/articles/ai-longevity-advice-verification',
-        meta: 'Evidence literacy checklist',
-        title: 'AI longevity advice: can you trust the answer?',
-        summary:
-          'A manual verification workflow for checking chatbot health claims, spotting fabricated medical citations, and confirming human trial endpoints on PubMed.',
-      },
-    ],
+    label: 'Supplements & Brain',
+    description:
+      'Separate lab-marker shifts from real clinical outcomes, distinguish mouse research from human therapy, and verify chatbot health claims.',
   },
 ];
+
+const guides: readonly HealthyAgingGuide[] = [
+  {
+    href: '/articles/phenoage-biological-age',
+    category: 'biomarkers-fitness',
+    categoryLabel: 'Biomarkers',
+    meta: 'PMID 29676998',
+    title: 'Biological age: what can PhenoAge really tell you?',
+    summary:
+      'How the Levine et al. (2018) Clinical PhenoAge equation combines chronological age with 9 routine blood markers — and what it cannot prove.',
+    image: '/images/phenoage-biomarkers.webp',
+    imageAlt: 'Illustration of the nine routine clinical blood biomarkers used in the PhenoAge model',
+  },
+  {
+    href: '/articles/vo2-max-smartwatch-accuracy',
+    category: 'biomarkers-fitness',
+    categoryLabel: 'Cardio Fitness',
+    meta: 'Wearables vs. lab',
+    title: "VO2 max: how accurate is your watch's fitness score?",
+    summary:
+      'How smartwatch VO2 max estimates compare against lab calorimetry, why individual error bars matter, and how to read multi-month trends.',
+    image: '/images/vo2max-oxygen-cells.webp',
+    imageAlt: 'Illustration of oxygen delivery from blood vessels into muscle cells during aerobic fitness',
+  },
+  {
+    href: '/articles/creatine-after-60',
+    category: 'muscle-strength',
+    categoryLabel: 'Muscle & Strength',
+    meta: 'Human RCTs',
+    title: 'Creatine after 60: does it help build muscle?',
+    summary:
+      'What human trials show when creatine is paired with resistance training in older adults, including kidney-lab creatinine context.',
+    image: '/images/creatine-muscle-atp.webp',
+    imageAlt: 'Illustration of creatine supporting ATP energy buffering inside skeletal muscle fibers',
+  },
+  {
+    href: '/articles/strength-training-after-80',
+    category: 'muscle-strength',
+    categoryLabel: 'Muscle & Strength',
+    meta: 'PMID 8000516',
+    title: 'Strength training after 80: is it too late to get stronger?',
+    summary:
+      'Evidence review of progressive resistance training in adults in their 80s and 90s, starting with the landmark Fiatarone 1994 trial.',
+    image: '/images/strength-80-muscle.webp',
+    imageAlt: 'Illustration of skeletal muscle fibers adapting to progressive strength training later in life',
+  },
+  {
+    href: '/articles/nmn-nad-human-trial',
+    category: 'supplements-brain-literacy',
+    categoryLabel: 'Supplements',
+    meta: 'Human trial',
+    title: 'NMN and NAD+: what did the human trial actually show?',
+    summary:
+      'Review of the Okabe et al. (2022) NMN trial and related RCTs: blood NAD+ marker shifts versus what remains unproven clinically.',
+    image: '/images/nmn-nad-pathway.webp',
+    imageAlt: 'Diagram illustrating the NMN to NAD+ cellular metabolism pathway',
+  },
+  {
+    href: '/articles/rapamycin-muscle-strength-human-trial',
+    category: 'supplements-brain-literacy',
+    categoryLabel: 'Supplements',
+    meta: 'PMID 41985884',
+    title: 'Rapamycin and muscle strength: what did the human trial find?',
+    summary:
+      'What the RAPA-EX-01 trial and human rapamycin studies found on muscle strength, dosing tradeoffs, and open safety questions.',
+    image: '/images/rapamycin-mtor-pathway.webp',
+    imageAlt: 'Illustration of mTOR signaling pathway involved in rapamycin longevity research',
+  },
+  {
+    href: '/articles/partial-reprogramming-memory-mice',
+    category: 'supplements-brain-literacy',
+    categoryLabel: 'Brain Research',
+    meta: 'Mouse study · PMID 41672073',
+    title: 'Partial reprogramming and memory: what happened in mice?',
+    summary:
+      'Plain-English review of the 2026 Neuron study on cellular reprogramming in aged mouse models — and the gap before human trials.',
+    image: '/images/reprogramming-neurons.webp',
+    imageAlt: 'Illustration of aging and rejuvenated neural cells from mouse memory research',
+  },
+  {
+    href: '/articles/superagers-memory-brain-scans',
+    category: 'supplements-brain-literacy',
+    categoryLabel: 'Brain Health',
+    meta: 'Brain imaging cohort',
+    title: 'SuperAgers and memory: what do brain scans reveal?',
+    summary:
+      'Findings from the Vallecas Project and structural MRI studies comparing exceptional memory performers against typical aging.',
+    image: '/images/superagers-brain-cortex.webp',
+    imageAlt: 'Illustration of brain cortical thickness observed in SuperAger MRI studies',
+  },
+  {
+    href: '/articles/ai-longevity-advice-verification',
+    category: 'supplements-brain-literacy',
+    categoryLabel: 'Research Literacy',
+    meta: 'Verification checklist',
+    title: 'AI longevity advice: can you trust the answer?',
+    summary:
+      'A step-by-step workflow for checking chatbot health claims, spotting fabricated citations, and verifying human trials on PubMed.',
+    image: '/images/ai-evidence-pyramid.webp',
+    imageAlt: 'Illustration of the medical evidence pyramid used to verify AI longevity claims',
+  },
+];
+
+const reviewer = getReviewer('andrei-ilnitski');
 
 const structuredData = medicalWebPageSchema({
   title,
@@ -128,15 +165,12 @@ const structuredData = medicalWebPageSchema({
   reviewerId: 'andrei-ilnitski',
 });
 
-const toc = [
-  { id: 'biomarkers-fitness', label: 'Biomarkers & fitness' },
-  { id: 'muscle-strength', label: 'Muscle & strength' },
-  { id: 'supplements-brain-literacy', label: 'Supplements, brain & literacy' },
-];
-
 export default function HealthyAgingHubPage() {
+  const hasActiveSupplementsPartner =
+    getActivePartnersBySlot('supplements').length > 0;
+
   return (
-    <main id="main" className="inner-page">
+    <main id="main" className="inner-page ha-page">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -144,89 +178,29 @@ export default function HealthyAgingHubPage() {
         }}
       />
 
-      <section className="page-hero compact-hero">
-        <div className="container">
-          <Breadcrumb className="page-breadcrumbs">
-            <BreadcrumbList>
-              <BreadcrumbItem>
-                <BreadcrumbLink asChild>
-                  <Link href="/">Home</Link>
-                </BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbPage>Healthy Aging</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
+      <HealthyAgingInteractive
+        guides={guides}
+        categories={categories}
+        reviewerId={reviewer.id}
+        reviewerName={reviewer.fullName}
+        lastUpdated="December 19, 2026"
+      />
 
-          <div className="hub-hero-single">
-            <h1>Healthy aging and longevity guides</h1>
-            <MedicalReviewerBadge
-              reviewerId="andrei-ilnitski"
-              lastUpdated="December 19, 2026"
-            />
-            <p className="hub-answer-summary">
-              Healthy aging focuses on healthspan — years lived with strength, mobility, clear cognition, and metabolic resilience — not simply extending total lifespan. Every guide below cites primary PubMed-indexed studies, separates human randomized trials from animal models, and explains practical limits without supplement hype or miracle promises.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <div className="container page-main-content">
-        <div className="article-layout">
-          <aside className="article-nav">
-            <nav aria-label="Guide themes">
-              {toc.map((item) => (
-                <a key={item.id} href={`#${item.id}`}>
-                  {item.label}
-                </a>
-              ))}
-            </nav>
-            <Link
-              className="aside-resource"
-              href="/calculators/phenoage-biological-age-calculator"
-            >
-              Free PhenoAge Calculator
-              <small>9 routine US blood markers</small>
-            </Link>
-            <Link className="aside-resource" href="/tests">
-              Compare US lab tests
-              <small>Routine panels vs. memberships</small>
-            </Link>
-          </aside>
-
-          <div className="article-copy">
-            {guideThemes.map((theme) => (
-              <section key={theme.id} id={theme.id} className="article-section">
-                <h2>{theme.heading}</h2>
-                <p>{theme.intro}</p>
-                <div className="guide-grid">
-                  {theme.guides.map((guide) => (
-                    <Link key={guide.href} href={guide.href} className="guide-card">
-                      <p className="guide-card-meta">{guide.meta}</p>
-                      <h3>{guide.title}</h3>
-                      <p>{guide.summary}</p>
-                      <span className="guide-card-link">Read evidence review</span>
-                    </Link>
-                  ))}
-                </div>
-              </section>
-            ))}
-
-            <div className="hub-stack">
-              <InlineToolCTA silo="longevity" />
-              <EmailLeadMagnet silo="longevity" sourcePath="/healthy-aging" />
+      <section className="ha-bottom-section" aria-label="Checklist and partners">
+        <div className="hub-shell ha-shell">
+          <div className="hub-stack">
+            <EmailLeadMagnet silo="longevity" sourcePath="/healthy-aging" />
+            {hasActiveSupplementsPartner && (
               <PartnerSpotlight
                 slot="supplements"
                 silo="longevity"
                 sourcePath="/healthy-aging"
                 fallbackToLeadMagnet={false}
               />
-            </div>
+            )}
           </div>
         </div>
-      </div>
+      </section>
 
       <section className="related-pages">
         <div className="container">

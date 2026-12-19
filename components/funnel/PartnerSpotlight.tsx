@@ -1,3 +1,4 @@
+import { ArrowRight, Check, ExternalLink } from 'lucide-react';
 import Link from '@/components/site/research-link';
 import { getActivePartnersBySlot, type PartnerSlot } from '@/config/partners';
 import type { LeadSilo } from '@/lib/leads';
@@ -92,13 +93,17 @@ export default function PartnerSpotlight({
             <p>{fallback.description}</p>
             <ul className="funnel-partner-points">
               {fallback.contextItems.map((item) => (
-                <li key={item}>{item}</li>
+                <li key={item}>
+                  <Check size={15} strokeWidth={2.2} aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
               ))}
             </ul>
           </div>
           <div className="funnel-partner-fallback-action">
-            <Link className="funnel-btn funnel-btn-secondary" href={fallback.href}>
-              {fallback.ctaLabel}
+            <Link className="funnel-btn funnel-btn-secondary funnel-btn-arrow" href={fallback.href}>
+              <span>{fallback.ctaLabel}</span>
+              <ArrowRight size={16} strokeWidth={1.9} className="funnel-arrow-icon" aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -129,12 +134,13 @@ export default function PartnerSpotlight({
             <p className="funnel-partner-pitch">{offer.shortPitch}</p>
             <p className="funnel-partner-price">{offer.priceNoteUs}</p>
             <a
-              className="funnel-btn funnel-btn-primary"
+              className="funnel-btn funnel-btn-primary funnel-btn-arrow"
               href={offer.url}
               target="_blank"
               rel="sponsored noopener noreferrer"
             >
-              {offer.ctaLabel}
+              <span>{offer.ctaLabel}</span>
+              <ExternalLink size={15} strokeWidth={1.9} className="funnel-arrow-icon" aria-hidden="true" />
             </a>
           </article>
         ))}

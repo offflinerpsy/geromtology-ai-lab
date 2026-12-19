@@ -10,6 +10,10 @@ import "./atlas-cinematic.css";
 import "./audit-refinement.css";
 import "./visual-system.css";
 import "./funnel-system.css";
+import "./beui-redesign.css";
+import "./beui-home-footer.css";
+import "./beui-tests-hub.css";
+import "./beui-hubs-funnel.css";
 import { SITE_ORIGIN, organizationStructuredData, websiteStructuredData } from "@/lib/seo";
 
 export const metadata:Metadata={

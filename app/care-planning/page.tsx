@@ -1,18 +1,14 @@
 import type { Metadata } from 'next';
 import Link from '@/components/site/research-link';
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '@/components/ui/breadcrumb';
-import AffiliateDisclosure from '@/components/funnel/AffiliateDisclosure';
-import MedicalReviewerBadge from '@/components/funnel/MedicalReviewerBadge';
-import InlineToolCTA from '@/components/funnel/InlineToolCTA';
 import EmailLeadMagnet from '@/components/funnel/EmailLeadMagnet';
 import PartnerSpotlight from '@/components/funnel/PartnerSpotlight';
+import BeFaqAccordion from '@/components/hubs/BeFaqAccordion';
+import CarePlanningInteractive, {
+  type CareFormatItem,
+  type ReadinessChecklistItem,
+} from '@/components/hubs/CarePlanningInteractive';
+import { getActivePartnersBySlot } from '@/config/partners';
+import { getReviewer } from '@/config/reviewers';
 import { faqPageSchema, medicalWebPageSchema, pageMetadata } from '@/lib/seo';
 
 const path = '/care-planning';
@@ -30,45 +26,85 @@ export const metadata: Metadata = pageMetadata(title, description, path, {
   ],
 });
 
-const careFormats = [
+const careFormats: readonly CareFormatItem[] = [
   {
+    id: 'aging-in-place',
+    tabLabel: 'Aging in Place',
     format: 'Aging in Place + Home Modifications',
-    independence: 'High — remains in current home with targeted accessibility updates',
-    costStructure: 'One-time home upgrades (grab bars, lighting, ramp, bath retrofit) plus routine household upkeep',
-    medicare: 'Generally does not pay for home remodeling; medically ordered durable equipment may qualify for partial coverage',
-    bestFit: 'Older adults who drive or have reliable local support and want to remain in a familiar neighborhood',
+    subtitle:
+      'Stay in a familiar home with targeted accessibility updates and fall-prevention upgrades.',
+    independence:
+      'High — remains in current home with targeted accessibility updates',
+    costStructure:
+      'One-time home upgrades (grab bars, lighting, ramp, bath retrofit) plus routine household upkeep',
+    medicare:
+      'Generally does not pay for home remodeling; medically ordered durable equipment may qualify for partial coverage',
+    bestFit:
+      'Older adults who drive or have reliable local support and want to remain in a familiar neighborhood',
   },
   {
+    id: 'in-home-care',
+    tabLabel: 'In-Home Care',
     format: 'Concierge / In-Home Care',
-    independence: 'High to moderate — scheduled help with meals, rides, errands, or personal care at home',
-    costStructure: 'Hourly private-pay rate (varies sharply by US metro area and weekly hour minimums)',
-    medicare: 'Covers short-term skilled home health ordered by a doctor; does not cover ongoing non-medical custodial care',
-    bestFit: 'Families bridging part-time daily support before considering a residential move',
+    subtitle:
+      'Flexible scheduled help at home for meals, rides, errands, or personal care routines.',
+    independence:
+      'High to moderate — scheduled help with meals, rides, errands, or personal care at home',
+    costStructure:
+      'Hourly private-pay rate (varies sharply by US metro area and weekly hour minimums)',
+    medicare:
+      'Covers short-term skilled home health ordered by a doctor; does not cover ongoing non-medical custodial care',
+    bestFit:
+      'Families bridging part-time daily support before considering a residential move',
   },
   {
+    id: 'independent-living',
+    tabLabel: 'Independent Living',
     format: 'Independent Living',
-    independence: 'High — private apartment or cottage with dining, housekeeping, and social calendar',
-    costStructure: 'Monthly rental or lease fee; personal care aides are usually hired separately if needs grow',
-    medicare: 'Does not pay rent, meals, or lifestyle amenities (standard medical visits remain covered)',
-    bestFit: 'Active adults 65+ seeking maintenance-free housing and community without on-site clinical care',
+    subtitle:
+      'Maintenance-free private apartment or cottage with dining, housekeeping, and social life.',
+    independence:
+      'High — private apartment or cottage with dining, housekeeping, and social calendar',
+    costStructure:
+      'Monthly rental or lease fee; personal care aides are usually hired separately if needs grow',
+    medicare:
+      'Does not pay rent, meals, or lifestyle amenities (standard medical visits remain covered)',
+    bestFit:
+      'Active adults 65+ seeking maintenance-free housing and community without on-site clinical care',
   },
   {
+    id: 'ccrc',
+    tabLabel: 'Life Plan (CCRC)',
     format: 'Life Plan Communities (CCRC)',
-    independence: 'Continuum — transitions from Independent Living to higher support on the same campus',
-    costStructure: 'Entrance fee (contract types A, B, or C) plus ongoing monthly fee; refundability terms vary',
-    medicare: 'Does not cover entrance fees or ongoing residential fees; short-term rehab stays follow Medicare rules',
-    bestFit: 'Couples or individuals planning ahead while healthy to secure predictable campus-level continuity',
+    subtitle:
+      'Multi-level campus offering continuity from independent living to higher support over time.',
+    independence:
+      'Continuum — transitions from Independent Living to higher support on the same campus',
+    costStructure:
+      'Entrance fee (contract types A, B, or C) plus ongoing monthly fee; refundability terms vary',
+    medicare:
+      'Does not cover entrance fees or ongoing residential fees; short-term rehab stays follow Medicare rules',
+    bestFit:
+      'Couples or individuals planning ahead while healthy to secure predictable campus-level continuity',
   },
   {
+    id: 'memory-care',
+    tabLabel: 'Memory Care',
     format: 'Memory Care',
-    independence: 'Structured — secure residential setting with 24/7 staff trained in cognitive support',
-    costStructure: 'All-inclusive or tiered monthly private-pay fee; long-term care insurance may help if active',
-    medicare: 'Covers physician care and qualifying medical services, not ongoing room, board, or custodial care',
-    bestFit: 'Older adults living with dementia or Alzheimer’s who need consistent safety cues and daily supervision',
+    subtitle:
+      'Structured, secure residence staffed around the clock for cognitive safety and daily cues.',
+    independence:
+      'Structured — secure residential setting with 24/7 staff trained in cognitive support',
+    costStructure:
+      'All-inclusive or tiered monthly private-pay fee; long-term care insurance may help if active',
+    medicare:
+      'Covers physician care and qualifying medical services, not ongoing room, board, or custodial care',
+    bestFit:
+      'Older adults living with dementia or Alzheimer’s who need consistent safety cues and daily supervision',
   },
 ];
 
-const readinessChecklist = [
+const readinessChecklist: readonly ReadinessChecklistItem[] = [
   {
     title: 'Walk the home for single-level flow and fall hazards',
     detail:
@@ -98,17 +134,20 @@ const readinessChecklist = [
 
 const faqItems = [
   {
-    question: 'Does Medicare pay for Aging in Place renovations, Independent Living, or CCRCs?',
+    question:
+      'Does Medicare pay for Aging in Place renovations, Independent Living, or CCRCs?',
     answer:
       'Standard Medicare generally does not pay for ongoing room and board, home remodeling, Independent Living rent, CCRC entrance fees, or long-term custodial personal care. It covers medically necessary physician visits, qualifying durable medical equipment, and limited short-term skilled rehabilitation or home health services.',
   },
   {
-    question: 'What is the difference between Type A, B, and C contracts at a Life Plan Community (CCRC)?',
+    question:
+      'What is the difference between Type A, B, and C contracts at a Life Plan Community (CCRC)?',
     answer:
       'Type A (Life Care) typically pairs a higher entrance fee with more predictable monthly costs if higher care levels are later needed. Type B (Modified) covers a defined period or discount on higher care. Type C (Fee-for-Service) usually carries a lower upfront fee, with higher care billed at market rates when used.',
   },
   {
-    question: 'When is the right time for a US family to tour senior living options?',
+    question:
+      'When is the right time for a US family to tour senior living options?',
     answer:
       'The most helpful time to explore local options is before a fall, hospitalization, or sudden cognitive change. Many Life Plan Communities require incoming residents to qualify for Independent Living on entry and maintain wait lists for preferred floor plans.',
   },
@@ -118,6 +157,8 @@ const faqItems = [
       'Yes. The 2-minute Functional Readiness Check-In runs entirely in your browser tab’s memory. Answers are never sent to our servers, saved in an account, or shared with senior living providers.',
   },
 ];
+
+const reviewer = getReviewer('kiryl-prashchayeu');
 
 const structuredData = [
   medicalWebPageSchema({
@@ -131,16 +172,14 @@ const structuredData = [
   faqPageSchema(faqItems),
 ];
 
-const toc = [
-  { id: 'format-comparison', label: 'Compare US care formats' },
-  { id: 'readiness-checklist', label: 'Family readiness checklist' },
-  { id: 'medicare-notes', label: 'Medicare coverage notes' },
-  { id: 'faq', label: 'Frequently asked questions' },
-];
-
 export default function CarePlanningHubPage() {
+  const hasSeniorLivingPartner =
+    getActivePartnersBySlot('senior_living').length > 0;
+  const hasHomeSafetyPartner =
+    getActivePartnersBySlot('home_safety').length > 0;
+
   return (
-    <main id="main" className="inner-page">
+    <main id="main" className="inner-page cp-page">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -148,158 +187,50 @@ export default function CarePlanningHubPage() {
         }}
       />
 
-      <section className="page-hero compact-hero">
-        <div className="container">
-          <Breadcrumb className="page-breadcrumbs">
-            <BreadcrumbList>
-              <BreadcrumbItem>
-                <BreadcrumbLink asChild>
-                  <Link href="/">Home</Link>
-                </BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbPage>Care Planning</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
+      <CarePlanningInteractive
+        careFormats={careFormats}
+        readinessChecklist={readinessChecklist}
+        reviewerId={reviewer.id}
+        reviewerName={reviewer.fullName}
+        lastUpdated="December 19, 2026"
+      />
 
-          <div className="hub-hero-single">
-            <h1>Proactive care planning and aging in place guide</h1>
-            <AffiliateDisclosure compact />
-            <MedicalReviewerBadge
-              reviewerId="kiryl-prashchayeu"
-              lastUpdated="December 19, 2026"
-            />
-            <p className="hub-answer-summary">
-              Proactive care planning helps US families compare Aging in Place, Concierge Home Care, Independent Living, Life Plan Communities (CCRC), and Memory Care before an urgent change narrows choices. Weighing home accessibility, local private-pay costs, and Medicare boundaries early keeps decisions centered on dignity, comfort, and daily independence.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <div className="container page-main-content">
-        <div className="article-layout">
-          <aside className="article-nav">
-            <nav aria-label="Page contents">
-              {toc.map((item) => (
-                <a key={item.id} href={`#${item.id}`}>
-                  {item.label}
-                </a>
-              ))}
-            </nav>
-            <Link className="aside-resource" href="/check-ins/aging-in-place">
-              Functional Readiness Check-In
-              <small>Private · 2 minutes in browser</small>
-            </Link>
-            <Link className="aside-resource" href="/tools/check-ins/muscle-function">
-              SARC-F Strength Check-In
-              <small>Validated mobility reflection</small>
-            </Link>
-          </aside>
-
-          <div className="article-copy">
-            <section id="format-comparison" className="article-section">
-              <h2>US senior living and home care format comparison</h2>
-              <p>
-                Every family balances independence, proximity to loved ones, daily support needs, and long-term budget differently. Actual pricing varies significantly by state, metro area, contract type, and weekly care hours — confirm current fee schedules directly with local providers.
-              </p>
-
-              <div className="article-table-wrap">
-                <div
-                  className="article-table-scroll"
-                  tabIndex={0}
-                  role="region"
-                  aria-label="US senior living and home care format comparison table"
-                >
-                  <table>
-                    <thead>
-                      <tr>
-                        <th scope="col">Care / living format</th>
-                        <th scope="col">Independence level</th>
-                        <th scope="col">Typical US cost structure</th>
-                        <th scope="col">Medicare coverage</th>
-                        <th scope="col">Best-fit scenario</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {careFormats.map((row) => (
-                        <tr key={row.format}>
-                          <th scope="row">{row.format}</th>
-                          <td>{row.independence}</td>
-                          <td>{row.costStructure}</td>
-                          <td>{row.medicare}</td>
-                          <td>{row.bestFit}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </section>
-
-            <InlineToolCTA silo="care-planning" />
-
-            <section id="readiness-checklist" className="article-section">
-              <h2>Five-point family readiness checklist</h2>
-              <p>
-                Use this calm discussion guide during a regular visit or weekend phone call. Addressing practical questions step by step prevents overwhelm later.
-              </p>
-              <ul className="readiness-checklist">
-                {readinessChecklist.map((item) => (
-                  <li key={item.title}>
-                    <strong>{item.title}</strong>
-                    <span>{item.detail}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            <section id="medicare-notes" className="article-section">
-              <h2>Important note on Medicare, legal planning, and strength</h2>
-              <div className="article-limitations-box">
-                <p>
-                  This guide provides educational planning information for US families, not legal, financial, or medical advice. Review CCRC residency agreements with a qualified US elder-law attorney, confirm Medicare Advantage or long-term care policy details with your insurer, and discuss balance or memory changes with a geriatrician or primary care clinician.
-                </p>
-                <p>
-                  Related family reading:{' '}
-                  <Link className="text-link" href="/articles/strength-training-after-80">
-                    Strength training after 80: is it too late to get stronger?
-                  </Link>
-                </p>
-              </div>
-            </section>
-
-            <div className="hub-stack">
-              <EmailLeadMagnet silo="care-planning" sourcePath="/care-planning" />
+      <section className="cp-bottom-section" aria-label="Planning checklist and partners">
+        <div className="hub-shell cp-shell">
+          <div className="hub-stack">
+            <EmailLeadMagnet silo="care-planning" sourcePath="/care-planning" />
+            {hasSeniorLivingPartner && (
               <PartnerSpotlight
                 slot="senior_living"
                 silo="care-planning"
                 sourcePath="/care-planning"
                 fallbackToLeadMagnet={false}
               />
+            )}
+            {hasHomeSafetyPartner && (
               <PartnerSpotlight
                 slot="home_safety"
                 silo="care-planning"
                 sourcePath="/care-planning"
                 fallbackToLeadMagnet={false}
               />
-            </div>
-
-            <section id="faq" className="article-section">
-              <h2>Frequently asked questions</h2>
-              <div className="article-question-cards">
-                {faqItems.map((item) => (
-                  <article key={item.question}>
-                    <h3>{item.question}</h3>
-                    <p>{item.answer}</p>
-                  </article>
-                ))}
-              </div>
-            </section>
+            )}
           </div>
         </div>
-      </div>
+      </section>
+
+      <section
+        id="faq"
+        className="hub-section cp-faq-section"
+        aria-labelledby="care-faq-heading"
+      >
+        <div className="hub-shell cp-shell">
+          <div className="cp-faq-inner">
+            <h2 id="care-faq-heading">Frequently asked questions</h2>
+            <BeFaqAccordion items={faqItems} defaultOpenId={null} />
+          </div>
+        </div>
+      </section>
 
       <section className="related-pages">
         <div className="container">

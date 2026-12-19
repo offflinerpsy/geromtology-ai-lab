@@ -1,3 +1,4 @@
+import { Activity, ArrowRight, FlaskConical, Home } from 'lucide-react';
 import Link from '@/components/site/research-link';
 import type { LeadSilo } from '@/lib/leads';
 
@@ -30,6 +31,16 @@ const DEFAULTS: Record<LeadSilo, { title: string; description: string; href: str
   },
 };
 
+function SiloIcon({ silo }: { silo: LeadSilo }) {
+  if (silo === 'care-planning') {
+    return <Home size={20} strokeWidth={1.85} />;
+  }
+  if (silo === 'tests') {
+    return <FlaskConical size={20} strokeWidth={1.85} />;
+  }
+  return <Activity size={20} strokeWidth={1.85} />;
+}
+
 export default function InlineToolCTA({
   silo,
   title,
@@ -45,12 +56,18 @@ export default function InlineToolCTA({
 
   return (
     <aside className="funnel-inline-cta" aria-label={resolvedTitle}>
-      <div className="funnel-inline-cta-copy">
-        <p className="funnel-inline-cta-title">{resolvedTitle}</p>
-        <p className="funnel-inline-cta-desc">{resolvedDescription}</p>
+      <div className="funnel-inline-cta-lead">
+        <span className="funnel-inline-cta-icon" aria-hidden="true">
+          <SiloIcon silo={silo} />
+        </span>
+        <div className="funnel-inline-cta-copy">
+          <p className="funnel-inline-cta-title">{resolvedTitle}</p>
+          <p className="funnel-inline-cta-desc">{resolvedDescription}</p>
+        </div>
       </div>
-      <Link className="funnel-btn funnel-btn-primary" href={resolvedHref}>
-        {resolvedLabel}
+      <Link className="funnel-btn funnel-btn-primary funnel-btn-arrow" href={resolvedHref}>
+        <span>{resolvedLabel}</span>
+        <ArrowRight size={16} strokeWidth={1.9} className="funnel-arrow-icon" aria-hidden="true" />
       </Link>
     </aside>
   );
