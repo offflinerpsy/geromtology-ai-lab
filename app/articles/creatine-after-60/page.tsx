@@ -9,7 +9,12 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
-import { pageMetadata, SITE_ORIGIN } from '@/lib/seo';
+import MedicalReviewerBadge from '@/components/funnel/MedicalReviewerBadge';
+import AffiliateDisclosure from '@/components/funnel/AffiliateDisclosure';
+import InlineToolCTA from '@/components/funnel/InlineToolCTA';
+import VideoEmbed from '@/components/funnel/VideoEmbed';
+import ArticleFunnelStack from '@/components/funnel/ArticleFunnelStack';
+import { medicalWebPageSchema, pageMetadata, SITE_ORIGIN } from '@/lib/seo';
 
 const path = '/articles/creatine-after-60';
 const headline = 'Creatine after 60: does it help build muscle?';
@@ -56,7 +61,7 @@ const articleStructuredData = {
   description,
   url: `${SITE_ORIGIN}${path}`,
   datePublished: '2026-12-17',
-  dateModified: '2026-12-17',
+  dateModified: '2026-12-19',
   mainEntityOfPage: {
     '@type': 'WebPage',
     '@id': `${SITE_ORIGIN}${path}`,
@@ -107,6 +112,15 @@ const faqItems = [
   },
 ];
 
+const medicalWebPageStructuredData = medicalWebPageSchema({
+  title: headline,
+  description,
+  path,
+  reviewerId: 'andrei-ilnitski',
+  datePublished: '2026-12-17',
+  dateModified: '2026-12-19',
+});
+
 const faqStructuredData = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -146,6 +160,7 @@ const toc = [
   { id: 'sarcopenia-evidence', label: 'What clinical trials show' },
   { id: 'creatine-kidney-safety', label: 'Kidney safety & blood tests' },
   { id: 'dosing-safety-checklist', label: 'Practical dosing & checklist' },
+  { id: 'video-summary', label: 'Video summary' },
   { id: 'faq', label: 'Frequently asked questions' },
   { id: 'sources-and-limitations', label: 'Sources & limitations' },
 ];
@@ -156,13 +171,19 @@ export default function CreatineAfter60ArticlePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(articleStructuredData).replace(/</g, '\u003c'),
+          __html: JSON.stringify(articleStructuredData).replace(/</g, '\\u003c'),
         }}
       />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqStructuredData).replace(/</g, '\u003c'),
+          __html: JSON.stringify(medicalWebPageStructuredData).replace(/</g, '\\u003c'),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqStructuredData).replace(/</g, '\\u003c'),
         }}
       />
 
@@ -210,6 +231,8 @@ export default function CreatineAfter60ArticlePage() {
               <ScientificScene variant="molecule" />
             </div>
           </div>
+          <MedicalReviewerBadge reviewerId="andrei-ilnitski" lastUpdated="December 19, 2026" />
+          <AffiliateDisclosure compact />
         </div>
       </section>
 
@@ -239,6 +262,12 @@ export default function CreatineAfter60ArticlePage() {
           </aside>
 
           <div className="article-copy">
+            <div className="hub-answer-summary">
+              <p>
+                Yes, creatine monohydrate modestly helps adults over 60 build lean muscle mass and strength—but only alongside regular resistance training. Across 22 randomized trials, daily creatine plus strength exercise added about 1.37 kg more lean tissue than exercise alone. Taking 3–5 g daily appears safe for healthy kidneys, though it can harmlessly raise blood creatinine readings.
+              </p>
+            </div>
+
             <section id="creatine-after-60-overview" className="article-section">
               <h2>How creatine works for older adults and sarcopenia</h2>
               <p>
@@ -347,6 +376,8 @@ export default function CreatineAfter60ArticlePage() {
               </figure>
             </section>
 
+            <InlineToolCTA silo="longevity" />
+
             <section id="creatine-kidney-safety" className="article-section">
               <h2>Creatine kidney safety and the serum creatinine blood-test trap</h2>
               <p>
@@ -434,6 +465,18 @@ export default function CreatineAfter60ArticlePage() {
                 </Link>
                 .
               </p>
+            </section>
+
+            <section id="video-summary" className="article-section">
+              <h2>Video summary</h2>
+              <VideoEmbed
+                youtubeId="QAmRSeXHy8o"
+                title="Creatine After 60: Muscle Gain or Gym Hype? Clinical Trials Explained"
+                description={description}
+                uploadDate="2026-12-18"
+                thumbnailUrl={`${SITE_ORIGIN}/images/creatine-muscle-atp.webp`}
+                articleUrl={`${SITE_ORIGIN}${path}`}
+              />
             </section>
 
             <section id="faq" className="article-section">
@@ -532,6 +575,8 @@ export default function CreatineAfter60ArticlePage() {
             </a>
           </div>
         </section>
+
+        <ArticleFunnelStack silo="longevity" slot="supplements" sourcePath={path} />
       </div>
 
       <section className="related-pages">

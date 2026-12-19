@@ -9,7 +9,12 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
-import { pageMetadata, SITE_ORIGIN } from '@/lib/seo';
+import MedicalReviewerBadge from '@/components/funnel/MedicalReviewerBadge';
+import AffiliateDisclosure from '@/components/funnel/AffiliateDisclosure';
+import InlineToolCTA from '@/components/funnel/InlineToolCTA';
+import VideoEmbed from '@/components/funnel/VideoEmbed';
+import ArticleFunnelStack from '@/components/funnel/ArticleFunnelStack';
+import { medicalWebPageSchema, pageMetadata, SITE_ORIGIN } from '@/lib/seo';
 
 const path = '/articles/partial-reprogramming-memory-mice';
 const headline = 'Partial reprogramming and memory: what happened in mice?';
@@ -57,7 +62,7 @@ const articleStructuredData = {
   description,
   url: `${SITE_ORIGIN}${path}`,
   datePublished: '2026-12-17',
-  dateModified: '2026-12-17',
+  dateModified: '2026-12-19',
   mainEntityOfPage: {
     '@type': 'WebPage',
     '@id': `${SITE_ORIGIN}${path}`,
@@ -109,6 +114,15 @@ const faqItems = [
   },
 ];
 
+const medicalWebPageStructuredData = medicalWebPageSchema({
+  title: headline,
+  description,
+  path,
+  reviewerId: 'kiryl-prashchayeu',
+  datePublished: '2026-12-17',
+  dateModified: '2026-12-19',
+});
+
 const faqStructuredData = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -154,6 +168,7 @@ const toc = [
   { id: 'epigenetic-reprogramming-neurons', label: 'Inside the 2026 mouse engram study' },
   { id: 'foundational-mouse-studies', label: 'How four mouse studies built the field' },
   { id: 'cellular-rejuvenation-mice-vs-humans', label: 'Mice vs. humans & gene therapy limits' },
+  { id: 'video-summary', label: 'Video summary' },
   { id: 'faq', label: 'Frequently asked questions' },
   { id: 'sources-and-limitations', label: 'Sources & limitations' },
 ];
@@ -165,6 +180,12 @@ export default function PartialReprogrammingMemoryMicePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(articleStructuredData).replace(/</g, '\\u003c'),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(medicalWebPageStructuredData).replace(/</g, '\\u003c'),
         }}
       />
       <script
@@ -218,6 +239,8 @@ export default function PartialReprogrammingMemoryMicePage() {
               <ScientificScene variant="cell" />
             </div>
           </div>
+          <MedicalReviewerBadge reviewerId="kiryl-prashchayeu" lastUpdated="December 19, 2026" />
+          <AffiliateDisclosure compact />
         </div>
       </section>
 
@@ -247,6 +270,12 @@ export default function PartialReprogrammingMemoryMicePage() {
           </aside>
 
           <div className="article-copy">
+            <div className="hub-answer-summary">
+              <p>
+                In a 2026 mouse study published in Neuron, targeted OSK gene therapy reset age-related cellular markers in memory-trace neurons and restored learning and memory in aged and Alzheimer&apos;s-model mice to young-animal levels. While notable as preclinical biology, all findings came from mice—human brain delivery, long-term tumor safety, and clinical dementia benefits remain completely unproven.
+              </p>
+            </div>
+
             <section id="yamanaka-factors-aging" className="article-section">
               <h2>Yamanaka factors aging: why partial reprogramming avoids full reset</h2>
               <p>
@@ -312,6 +341,8 @@ export default function PartialReprogrammingMemoryMicePage() {
                 </figcaption>
               </figure>
             </section>
+
+            <InlineToolCTA silo="longevity" />
 
             <section id="foundational-mouse-studies" className="article-section">
               <h2>From progeria mice to vision and memory: four verified mouse milestones</h2>
@@ -454,6 +485,18 @@ export default function PartialReprogrammingMemoryMicePage() {
               </p>
             </section>
 
+            <section id="video-summary" className="article-section">
+              <h2>Video summary</h2>
+              <VideoEmbed
+                youtubeId="zO7ccWAoRi8"
+                title="Partial Epigenetic Reprogramming & Memory: Mouse Science vs. Human Reality"
+                description={description}
+                uploadDate="2026-12-18"
+                thumbnailUrl={`${SITE_ORIGIN}/images/reprogramming-neurons.webp`}
+                articleUrl={`${SITE_ORIGIN}${path}`}
+              />
+            </section>
+
             <section id="faq" className="article-section">
               <h2>Frequently asked questions</h2>
               <div className="article-question-cards">
@@ -569,6 +612,8 @@ export default function PartialReprogrammingMemoryMicePage() {
             </a>
           </div>
         </section>
+
+        <ArticleFunnelStack silo="longevity" slot="epigenetic_test" sourcePath={path} />
       </div>
 
       <section className="related-pages">

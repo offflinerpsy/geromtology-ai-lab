@@ -7,10 +7,37 @@ import { downloadJSON } from './export';
 import { AnimatedNumber } from './motion';
 import { ResearchNumber, ResearchSegment } from '@/components/ui/research-controls';
 import { numericInput } from '@/lib/numeric-input';
+import Link from '@/components/site/research-link';
+import EmailLeadMagnet from '@/components/funnel/EmailLeadMagnet';
+import PartnerSpotlight from '@/components/funnel/PartnerSpotlight';
+
+export interface PhenoAgeExplorerProps {
+  defaultUnits?: UnitSystem;
+  showResultFunnel?: boolean;
+  sourcePath?: string;
+}
+
+const BIOMARKER_DETAILS: Record<BiomarkerKey, string> = {
+  age: 'Your age in years on the date your blood was drawn.',
+  albumin: 'Main liver protein from a CMP; reflects nutrition and overall health.',
+  creatinine: 'Kidney filtration marker from a CMP; also influenced by muscle mass.',
+  glucose: 'Blood sugar from a CMP (fasting draw preferred for consistency).',
+  crp: 'Quest/Labcorp often report hs-CRP in mg/L — divide by 10 for mg/dL, or switch to SI units.',
+  lymphocytes: 'From a CBC with differential. Enter percentage (%), not absolute count.',
+  mcv: 'Average red blood cell size from a standard CBC.',
+  rdw: 'Red cell size variation from a CBC. Use RDW-CV (%), not RDW-SD.',
+  alp: 'Alkaline phosphatase enzyme from a CMP; reflects liver and bone turnover.',
+  wbc: 'Total white blood cell count from a CBC. Equivalent numeric value in both unit systems.',
+};
+
 type Result=ReturnType<typeof calculatePhenoAge>;
 const empty=()=>Object.fromEntries(biomarkerFields.map(f=>[f.key,''])) as Record<BiomarkerKey,string>;
-export default function PhenoAgeExplorer() {
-  const [fields,setFields]=useState(empty);const [units,setUnits]=useState<UnitSystem>('si');const [errors,setErrors]=useState<Partial<Record<BiomarkerKey,string>>>({});
+export default function PhenoAgeExplorer({
+  defaultUnits = 'si',
+  showResultFunnel = false,
+  sourcePath = '/tools/phenoage',
+}: PhenoAgeExplorerProps = {}) {
+  const [fields,setFields]=useState(empty);const [units,setUnits]=useState<UnitSystem>(defaultUnits);const [errors,setErrors]=useState<Partial<Record<BiomarkerKey,string>>>({});
   const resultPanel=useRef<HTMLElement>(null);
   const [result,setResult]=useState<Result|null>(null);const [sample,setSample]=useState(false);
   const complete=biomarkerFields.filter(f=>fields[f.key].trim()!=='').length;
@@ -19,8 +46,11 @@ export default function PhenoAgeExplorer() {
   function calculate(e:React.FormEvent){e.preventDefault();const values=Object.fromEntries(biomarkerFields.map(f=>[f.key,fields[f.key].trim()===''?NaN:numericInput(fields[f.key])])) as BiomarkerValues;const invalid=validateBiomarkers(values,units);setErrors(invalid);if(Object.keys(invalid).length){setResult(null);const first=biomarkerFields.find(f=>invalid[f.key]);if(first)document.getElementById(`pheno-${first.key}`)?.focus();return;}setResult(calculatePhenoAge(values,units));requestAnimationFrame(()=>resultPanel.current?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'}));}
   const field = (key: BiomarkerKey) => {
     const item = biomarkerFields.find(item => item.key === key)!;
+    const detail = key === 'crp' && units === 'si'
+      ? 'Matches standard Quest/Labcorp hs-CRP mg/L reports. Enter a measured value greater than zero.'
+      : BIOMARKER_DETAILS[key];
     return <ResearchNumber key={key} id={`pheno-${key}`} label={item.label}
-      unit={units === 'si' ? item.si : item.conventional} detail={item.detail}
+      unit={units === 'si' ? item.si : item.conventional} detail={detail}
       value={fields[key]} error={errors[key]} onChange={value => {
         setFields(previous => ({...previous, [key]: value})); setResult(null);
         if (sample) setSample(false);
@@ -37,7 +67,7 @@ export default function PhenoAgeExplorer() {
       <div className="atlas-panel-heading"><h2>Blood biomarkers</h2><span className="research-input-count">{complete} of 10 entered</span></div>
       <div className="research-progress" role="progressbar" aria-label="Blood panel input completion" aria-valuemin={0} aria-valuemax={10} aria-valuenow={complete}><span style={{width: `${complete * 10}%`}}/></div>
       <div className="atlas-form-toolbar">
-        <ResearchSegment label="Laboratory unit system" value={units} onValueChange={next=>changeUnits(next as UnitSystem)} options={[{value:'si',label:'SI units'},{value:'conventional',label:'Conventional'}]}/>
+        <ResearchSegment label="Laboratory unit system" value={units} onValueChange={next=>changeUnits(next as UnitSystem)} options={[{value:'conventional',label:'US Conventional'},{value:'si',label:'SI (International)'}]}/>
         <button type="button" className="research-example-button" onClick={sampleData}>Use example data</button>
       </div>
       <p className="research-form-note" id="pheno-units-note">Switching units converts your values. Dot or comma decimals; no thousands separators.</p>
@@ -73,6 +103,28 @@ export default function PhenoAgeExplorer() {
           phenotypicAge: result.phenotypicAge, chronologicalAge: result.chronologicalAge, difference: result.difference,
           source: 'https://doi.org/10.18632/aging.101414', purpose: 'Research and education; not a diagnosis or pace-of-aging measure'
         })}><Download size={16}/>Export calculation</button>
+        {showResultFunnel && (
+          <div className="pheno-result-funnel">
+            <p className="pheno-result-retest">
+              Missing hs-CRP or want to retest in 6 months?{' '}
+              <Link href="/tests/phenoage-blood-test-panel">Compare US longevity blood panels</Link>
+            </p>
+            <EmailLeadMagnet
+              silo="longevity"
+              sourcePath={sourcePath}
+              magnetId="phenoage-result-breakdown"
+              heading="Email my PhenoAge bloodwork cheat sheet"
+              description="Get our printable 9-marker Quest & Labcorp reference sheet and doctor discussion checklist."
+              buttonLabel="Send Free Cheat Sheet"
+            />
+            <PartnerSpotlight
+              slot="blood_panel"
+              silo="longevity"
+              sourcePath={sourcePath}
+              fallbackToLeadMagnet={false}
+            />
+          </div>
+        )}
       </> : <div className="atlas-result-empty">
         <div className="result-placeholder-number" aria-hidden="true">—<span>years</span></div>
         <h3>Your panel. In perspective.</h3>

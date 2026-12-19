@@ -9,7 +9,12 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
-import { pageMetadata, SITE_ORIGIN } from '@/lib/seo';
+import MedicalReviewerBadge from '@/components/funnel/MedicalReviewerBadge';
+import AffiliateDisclosure from '@/components/funnel/AffiliateDisclosure';
+import InlineToolCTA from '@/components/funnel/InlineToolCTA';
+import VideoEmbed from '@/components/funnel/VideoEmbed';
+import ArticleFunnelStack from '@/components/funnel/ArticleFunnelStack';
+import { medicalWebPageSchema, pageMetadata, SITE_ORIGIN } from '@/lib/seo';
 
 const path = '/articles/superagers-memory-brain-scans';
 const headline = 'SuperAgers and memory: what do brain scans reveal?';
@@ -58,7 +63,7 @@ const articleStructuredData = {
   description,
   url: `${SITE_ORIGIN}${path}`,
   datePublished: '2026-12-17',
-  dateModified: '2026-12-17',
+  dateModified: '2026-12-19',
   mainEntityOfPage: {
     '@type': 'WebPage',
     '@id': `${SITE_ORIGIN}${path}`,
@@ -109,6 +114,15 @@ const faqItems = [
   },
 ];
 
+const medicalWebPageStructuredData = medicalWebPageSchema({
+  title: headline,
+  description,
+  path,
+  reviewerId: 'andrei-ilnitski',
+  datePublished: '2026-12-17',
+  dateModified: '2026-12-19',
+});
+
 const faqStructuredData = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -148,6 +162,7 @@ const toc = [
   { id: 'vallecas-project-mri', label: 'Vallecas Project longitudinal MRI findings' },
   { id: 'cognitive-aging-mri-cohorts', label: 'Cortical thickness & anterior cingulate clues' },
   { id: 'observational-limits', label: 'What brain scans can & cannot prove' },
+  { id: 'video-summary', label: 'Video summary' },
   { id: 'faq', label: 'Frequently asked questions' },
   { id: 'sources-and-limitations', label: 'Sources & limitations' },
 ];
@@ -159,6 +174,12 @@ export default function SuperAgersMemoryBrainScansPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(articleStructuredData).replace(/</g, '\\u003c'),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(medicalWebPageStructuredData).replace(/</g, '\\u003c'),
         }}
       />
       <script
@@ -217,6 +238,8 @@ export default function SuperAgersMemoryBrainScansPage() {
               <ScientificScene variant="cell" />
             </div>
           </div>
+          <MedicalReviewerBadge reviewerId="andrei-ilnitski" lastUpdated="December 19, 2026" />
+          <AffiliateDisclosure compact />
         </div>
       </section>
 
@@ -246,6 +269,12 @@ export default function SuperAgersMemoryBrainScansPage() {
           </aside>
 
           <div className="article-copy">
+            <div className="hub-answer-summary">
+              <p>
+                Longitudinal MRI scans show SuperAgers—adults over 80 with episodic memory matching 50-year-olds—retain thicker cortex and lose medial temporal gray matter more slowly than typical peers. In the Vallecas Project, faster movement speed and better mental health stood out despite similar dementia blood markers. Because these studies are observational, they cannot prove any single habit causes SuperAging.
+              </p>
+            </div>
+
             <section id="superagers-memory-definition" className="article-section">
               <h2>SuperAgers memory and exceptional memory over 80: how cohorts define the phenotype</h2>
               <p>
@@ -340,6 +369,8 @@ export default function SuperAgersMemoryBrainScansPage() {
                 </figcaption>
               </figure>
             </section>
+
+            <InlineToolCTA silo="longevity" />
 
             <section id="cognitive-aging-mri-cohorts" className="article-section">
               <h2>Cognitive aging MRI benchmarks: Vallecas and Northwestern cortical thickness studies</h2>
@@ -476,6 +507,18 @@ export default function SuperAgersMemoryBrainScansPage() {
               </p>
             </section>
 
+            <section id="video-summary" className="article-section">
+              <h2>Video summary</h2>
+              <VideoEmbed
+                youtubeId="58xojZG77fA"
+                title="SuperAgers: What Brain Scans Reveal About 80-Year-Olds With 50-Year-Old Memory"
+                description={description}
+                uploadDate="2026-12-18"
+                thumbnailUrl={`${SITE_ORIGIN}/images/superagers-brain-cortex.webp`}
+                articleUrl={`${SITE_ORIGIN}${path}`}
+              />
+            </section>
+
             <section id="faq" className="article-section">
               <h2>Frequently asked questions</h2>
               <div className="article-question-cards">
@@ -572,6 +615,8 @@ export default function SuperAgersMemoryBrainScansPage() {
             </a>
           </div>
         </section>
+
+        <ArticleFunnelStack silo="longevity" slot="epigenetic_test" sourcePath={path} />
       </div>
 
       <section className="related-pages">

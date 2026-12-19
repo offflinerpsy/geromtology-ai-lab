@@ -9,7 +9,12 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
-import { pageMetadata, SITE_ORIGIN } from '@/lib/seo';
+import MedicalReviewerBadge from '@/components/funnel/MedicalReviewerBadge';
+import AffiliateDisclosure from '@/components/funnel/AffiliateDisclosure';
+import InlineToolCTA from '@/components/funnel/InlineToolCTA';
+import VideoEmbed from '@/components/funnel/VideoEmbed';
+import ArticleFunnelStack from '@/components/funnel/ArticleFunnelStack';
+import { medicalWebPageSchema, pageMetadata, SITE_ORIGIN } from '@/lib/seo';
 
 const path = '/articles/vo2-max-smartwatch-accuracy';
 const headline = "VO2 max: how accurate is your watch's fitness score?";
@@ -59,7 +64,7 @@ const articleStructuredData = {
   description,
   url: `${SITE_ORIGIN}${path}`,
   datePublished: '2026-12-17',
-  dateModified: '2026-12-17',
+  dateModified: '2026-12-19',
   mainEntityOfPage: {
     '@type': 'WebPage',
     '@id': `${SITE_ORIGIN}${path}`,
@@ -112,6 +117,15 @@ const faqItems = [
   },
 ];
 
+const medicalWebPageStructuredData = medicalWebPageSchema({
+  title: headline,
+  description,
+  path,
+  reviewerId: 'andrei-ilnitski',
+  datePublished: '2026-12-17',
+  dateModified: '2026-12-19',
+});
+
 const faqStructuredData = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -151,6 +165,7 @@ const toc = [
   { id: 'smartwatch-validation-studies', label: 'What validation studies actually found' },
   { id: 'cardiorespiratory-fitness-longevity', label: 'VO2 max, aging, and longevity evidence' },
   { id: 'reading-your-watch-trend', label: 'How to read your watch trend safely' },
+  { id: 'video-summary', label: 'Video summary' },
   { id: 'faq', label: 'Frequently asked questions' },
   { id: 'sources-and-limitations', label: 'Sources & limitations' },
 ];
@@ -162,6 +177,12 @@ export default function Vo2MaxSmartwatchAccuracyPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(articleStructuredData).replace(/</g, '\\u003c'),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(medicalWebPageStructuredData).replace(/</g, '\\u003c'),
         }}
       />
       <script
@@ -216,6 +237,8 @@ export default function Vo2MaxSmartwatchAccuracyPage() {
               <ScientificScene variant="cell" />
             </div>
           </div>
+          <MedicalReviewerBadge reviewerId="andrei-ilnitski" lastUpdated="December 19, 2026" />
+          <AffiliateDisclosure compact />
         </div>
       </section>
 
@@ -245,6 +268,12 @@ export default function Vo2MaxSmartwatchAccuracyPage() {
           </aside>
 
           <div className="article-copy">
+            <div className="hub-answer-summary">
+              <p>
+                Consumer smartwatches estimate VO2 max from heart rate and pace rather than measuring breathing directly, so single scores frequently miss lab results. In a 2026 trial, Apple Watch Series 10 underestimated treadmill VO2 max by 6.25 mL/kg/min on average (13.2% error) with wide scatter. Watch trends can track general direction, not replace lab testing.
+              </p>
+            </div>
+
             <section id="vo2-max-lab-vs-watch" className="article-section">
               <h2>VO2 max lab test vs watch: what each method actually measures</h2>
               <p>
@@ -370,6 +399,8 @@ export default function Vo2MaxSmartwatchAccuracyPage() {
               </figure>
             </section>
 
+            <InlineToolCTA silo="longevity" />
+
             <section id="cardiorespiratory-fitness-longevity" className="article-section">
               <h2>Cardiorespiratory fitness longevity and VO2 max aging across decades</h2>
               <p>
@@ -475,6 +506,18 @@ export default function Vo2MaxSmartwatchAccuracyPage() {
                 </Link>
                 .
               </p>
+            </section>
+
+            <section id="video-summary" className="article-section">
+              <h2>Video summary</h2>
+              <VideoEmbed
+                youtubeId="UiCd0QjB3S0"
+                title="How Accurate Is Your Smartwatch VO2 Max Score vs. a Lab Test?"
+                description={description}
+                uploadDate="2026-12-18"
+                thumbnailUrl={`${SITE_ORIGIN}/images/vo2max-oxygen-cells.webp`}
+                articleUrl={`${SITE_ORIGIN}${path}`}
+              />
             </section>
 
             <section id="faq" className="article-section">
@@ -611,6 +654,8 @@ export default function Vo2MaxSmartwatchAccuracyPage() {
             </a>
           </div>
         </section>
+
+        <ArticleFunnelStack silo="longevity" slot="blood_panel" sourcePath={path} />
       </div>
 
       <section className="related-pages">

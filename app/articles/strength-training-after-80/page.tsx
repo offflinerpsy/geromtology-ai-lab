@@ -9,7 +9,12 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
-import { pageMetadata, SITE_ORIGIN } from '@/lib/seo';
+import MedicalReviewerBadge from '@/components/funnel/MedicalReviewerBadge';
+import AffiliateDisclosure from '@/components/funnel/AffiliateDisclosure';
+import InlineToolCTA from '@/components/funnel/InlineToolCTA';
+import VideoEmbed from '@/components/funnel/VideoEmbed';
+import ArticleFunnelStack from '@/components/funnel/ArticleFunnelStack';
+import { medicalWebPageSchema, pageMetadata, SITE_ORIGIN } from '@/lib/seo';
 
 const path = '/articles/strength-training-after-80';
 const headline = 'Strength training after 80: is it too late to get stronger?';
@@ -57,7 +62,7 @@ const articleStructuredData = {
   description,
   url: `${SITE_ORIGIN}${path}`,
   datePublished: '2026-12-17',
-  dateModified: '2026-12-17',
+  dateModified: '2026-12-19',
   mainEntityOfPage: {
     '@type': 'WebPage',
     '@id': `${SITE_ORIGIN}${path}`,
@@ -109,6 +114,15 @@ const faqItems = [
   },
 ];
 
+const medicalWebPageStructuredData = medicalWebPageSchema({
+  title: headline,
+  description,
+  path,
+  reviewerId: 'andrei-ilnitski',
+  datePublished: '2026-12-17',
+  dateModified: '2026-12-19',
+});
+
 const faqStructuredData = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -154,6 +168,7 @@ const toc = [
   { id: 'fiatarone-1994-study', label: 'Inside the Fiatarone 1994 study' },
   { id: 'meta-analysis-and-sarcopenia-reversal', label: '22-RCT meta-analysis & sarcopenia' },
   { id: 'frail-older-adults-exercise-plan', label: 'Safe frail older adults exercise' },
+  { id: 'video-summary', label: 'Video summary' },
   { id: 'faq', label: 'Frequently asked questions' },
   { id: 'sources-and-limitations', label: 'Sources & limitations' },
 ];
@@ -165,6 +180,12 @@ export default function StrengthTrainingAfter80ArticlePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(articleStructuredData).replace(/</g, '\\u003c'),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(medicalWebPageStructuredData).replace(/</g, '\\u003c'),
         }}
       />
       <script
@@ -218,6 +239,8 @@ export default function StrengthTrainingAfter80ArticlePage() {
               <ScientificScene variant="cell" />
             </div>
           </div>
+          <MedicalReviewerBadge reviewerId="andrei-ilnitski" lastUpdated="December 19, 2026" />
+          <AffiliateDisclosure compact />
         </div>
       </section>
 
@@ -247,6 +270,12 @@ export default function StrengthTrainingAfter80ArticlePage() {
           </aside>
 
           <div className="article-copy">
+            <div className="hub-answer-summary">
+              <p>
+                No, it is rarely too late to get stronger after 80. In a landmark 10-week trial of frail nursing-home residents averaging 87 years old, supervised resistance training more than doubled muscle strength and improved walking speed and stair power. Always start with clinician clearance and gradual progression, as nutrition alone did not match exercise gains.
+              </p>
+            </div>
+
             <section id="strength-training-after-80-biology" className="article-section">
               <h2>Strength training after 80: why aged muscle still adapts to load</h2>
               <p>
@@ -310,6 +339,8 @@ export default function StrengthTrainingAfter80ArticlePage() {
                 </figcaption>
               </figure>
             </section>
+
+            <InlineToolCTA silo="longevity" />
 
             <section id="meta-analysis-and-sarcopenia-reversal" className="article-section">
               <h2>Sarcopenia reversal and muscle mass over 80 across 22 randomized trials</h2>
@@ -430,12 +461,28 @@ export default function StrengthTrainingAfter80ArticlePage() {
                 <Link className="text-link" href="/articles/phenoage-biological-age">
                   PhenoAge biological age guide
                 </Link>
+                , review practical home support factors in our{' '}
+                <Link className="text-link" href="/check-ins/aging-in-place">
+                  Aging in Place readiness check-in
+                </Link>
                 , or browse primary aging literature in the{' '}
                 <Link className="text-link" href="/laboratory">
                   ProAge Atlas research workspace
                 </Link>
                 .
               </p>
+            </section>
+
+            <section id="video-summary" className="article-section">
+              <h2>Video summary</h2>
+              <VideoEmbed
+                youtubeId="lVaxzImh_XM"
+                title="Strength Training After 80: Is It Ever Too Late to Build Muscle?"
+                description={description}
+                uploadDate="2026-12-18"
+                thumbnailUrl={`${SITE_ORIGIN}/images/strength-80-muscle.webp`}
+                articleUrl={`${SITE_ORIGIN}${path}`}
+              />
             </section>
 
             <section id="faq" className="article-section">
@@ -553,6 +600,8 @@ export default function StrengthTrainingAfter80ArticlePage() {
             </a>
           </div>
         </section>
+
+        <ArticleFunnelStack silo="longevity" slot="supplements" sourcePath={path} />
       </div>
 
       <section className="related-pages">
@@ -567,9 +616,9 @@ export default function StrengthTrainingAfter80ArticlePage() {
               <span>Training adjuncts</span>
               <strong>Creatine after 60 &amp; resistance training</strong>
             </Link>
-            <Link href="/articles/phenoage-biological-age">
-              <span>Biomarker context</span>
-              <strong>PhenoAge biological age blood test</strong>
+            <Link href="/check-ins/aging-in-place">
+              <span>Care planning</span>
+              <strong>Aging in Place readiness check-in</strong>
             </Link>
           </div>
         </div>

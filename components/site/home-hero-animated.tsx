@@ -48,13 +48,13 @@ export default function HomeHeroAnimated() {
       </div>
       <div className="hero-shade" />
       <div className="hero-content container">
-        <p className="eyebrow hero-eyebrow">ProAge Atlas · AI for aging research</p>
-        <h1 id="hero-title">AI research.<br />Built for<br /><span>healthy aging.</span></h1>
-        <div className="hero-intro"><p>An AI evidence workspace for geroscience teams. Find biomedical research, compare what studies support and turn a question into a source-linked brief.</p><div className="hero-product-actions"><Link className="text-link" href="/laboratory/ask">Ask a question</Link><Link className="text-link" href="/about">How Atlas works</Link></div></div>
+        <p className="eyebrow hero-eyebrow">ProAge Atlas · Healthy Aging &amp; Longevity</p>
+        <h1 id="hero-title">Measure how you are aging.<br />Plan how you<br /><span>want to live.</span></h1>
+        <div className="hero-intro"><p>Most aging advice is guesswork. Use clinical blood-marker calculators, unbiased lab test comparisons, and practical care-planning guides—reviewed by academic gerontologists.</p><div className="hero-product-actions"><Link className="text-link" href="/calculators/phenoage-biological-age-calculator">Calculate Your Biological Age (Free)</Link><Link className="text-link" href="/tests">Compare Longevity Lab Tests</Link></div></div>
       </div>
       <div className="hero-bottom container">
         <Link href="#platform" className="scroll-link">Find your starting point</Link>
-        <span>GERONTOLOGY &nbsp; / &nbsp; HUMAN POTENTIAL</span>
+        <span>Medically Reviewed by Gerontology Professors (MD, PhD) · Published Clinical Models · Source-Linked</span>
 
       </div>
     </section>

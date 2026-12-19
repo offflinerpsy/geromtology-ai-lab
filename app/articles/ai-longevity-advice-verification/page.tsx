@@ -9,7 +9,12 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
-import { pageMetadata, SITE_ORIGIN } from '@/lib/seo';
+import MedicalReviewerBadge from '@/components/funnel/MedicalReviewerBadge';
+import AffiliateDisclosure from '@/components/funnel/AffiliateDisclosure';
+import InlineToolCTA from '@/components/funnel/InlineToolCTA';
+import VideoEmbed from '@/components/funnel/VideoEmbed';
+import ArticleFunnelStack from '@/components/funnel/ArticleFunnelStack';
+import { medicalWebPageSchema, pageMetadata, SITE_ORIGIN } from '@/lib/seo';
 
 const path = '/articles/ai-longevity-advice-verification';
 const headline = 'AI longevity advice: can you trust the answer?';
@@ -57,7 +62,7 @@ const articleStructuredData = {
   description,
   url: `${SITE_ORIGIN}${path}`,
   datePublished: '2026-12-17',
-  dateModified: '2026-12-17',
+  dateModified: '2026-12-19',
   mainEntityOfPage: {
     '@type': 'WebPage',
     '@id': `${SITE_ORIGIN}${path}`,
@@ -107,6 +112,15 @@ const faqItems = [
       'ProAge Atlas Evidence Copilot retrieves PubMed-indexed abstracts via Europe PMC or uses curated source notes rather than generating references from memory, and rejects unknown citation identifiers in the generated response. Even with source grounding, retrieval relies on abstracts rather than full papers, so reading the original PubMed study remains necessary before relying on any claim.',
   },
 ];
+
+const medicalWebPageStructuredData = medicalWebPageSchema({
+  title: headline,
+  description,
+  path,
+  reviewerId: 'kiryl-prashchayeu',
+  datePublished: '2026-12-17',
+  dateModified: '2026-12-19',
+});
 
 const faqStructuredData = {
   '@context': 'https://schema.org',
@@ -161,6 +175,7 @@ const toc = [
   { id: 'three-step-verification-checklist', label: '3 checks to verify longevity claims' },
   { id: 'outcome-vs-lifespan-example', label: 'Marker vs. lifespan: RAPA-EX-01' },
   { id: 'evidence-based-aging-workflow', label: 'Evidence-based aging workflow' },
+  { id: 'video-summary', label: 'Video summary' },
   { id: 'faq', label: 'Frequently asked questions' },
   { id: 'sources-and-limitations', label: 'Sources & limitations' },
 ];
@@ -172,6 +187,12 @@ export default function AiLongevityAdviceVerificationPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(articleStructuredData).replace(/</g, '\\u003c'),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(medicalWebPageStructuredData).replace(/</g, '\\u003c'),
         }}
       />
       <script
@@ -227,6 +248,8 @@ export default function AiLongevityAdviceVerificationPage() {
               <ScientificScene variant="molecule" />
             </div>
           </div>
+          <MedicalReviewerBadge reviewerId="kiryl-prashchayeu" lastUpdated="December 19, 2026" />
+          <AffiliateDisclosure compact />
         </div>
       </section>
 
@@ -260,6 +283,12 @@ export default function AiLongevityAdviceVerificationPage() {
           </aside>
 
           <div className="article-copy">
+            <div className="hub-answer-summary">
+              <p>
+                You should not trust AI longevity advice without verifying its references. Peer-reviewed audits of ungrounded chatbots found high rates of invented citations and wrong PubMed IDs, and even real papers get overstated. Check three things manually every time: confirm the PubMed source exists, check whether subjects were humans or mice, and separate biomarkers from lifespan.
+              </p>
+            </div>
+
             <section id="ai-citation-hallucinations" className="article-section">
               <h2>AI medical citation hallucinations and ChatGPT health advice accuracy</h2>
               <p>
@@ -365,6 +394,8 @@ export default function AiLongevityAdviceVerificationPage() {
               </figure>
             </section>
 
+            <InlineToolCTA silo="longevity" />
+
             <section id="outcome-vs-lifespan-example" className="article-section">
               <h2>Verify longevity claims in practice: RAPA-EX-01 (PMID 41985884)</h2>
               <p>
@@ -469,6 +500,18 @@ export default function AiLongevityAdviceVerificationPage() {
               </div>
             </section>
 
+            <section id="video-summary" className="article-section">
+              <h2>Video summary</h2>
+              <VideoEmbed
+                youtubeId="Wqb6pU8tQf0"
+                title="Can You Trust AI Longevity Advice? 3-Step Citation Fact-Check"
+                description={description}
+                uploadDate="2026-12-18"
+                thumbnailUrl={`${SITE_ORIGIN}/images/ai-longevity-checks.webp`}
+                articleUrl={`${SITE_ORIGIN}${path}`}
+              />
+            </section>
+
             <section id="faq" className="article-section">
               <h2>Frequently asked questions</h2>
               <div className="article-question-cards">
@@ -569,6 +612,8 @@ export default function AiLongevityAdviceVerificationPage() {
             </a>
           </div>
         </section>
+
+        <ArticleFunnelStack silo="longevity" slot="blood_panel" sourcePath={path} />
       </div>
 
       <section className="related-pages">

@@ -1,0 +1,107 @@
+"use client";
+
+import { useState } from 'react';
+import { Play } from 'lucide-react';
+import Link from '@/components/site/research-link';
+import { videoObjectSchema } from '@/lib/seo';
+
+export interface VideoEmbedProps {
+  youtubeId: string;
+  title: string;
+  description: string;
+  uploadDate?: string;
+  duration?: string;
+  thumbnailUrl?: string;
+  articleUrl?: string;
+  emitSchema?: boolean;
+}
+
+export default function VideoEmbed({
+  youtubeId,
+  title,
+  description,
+  uploadDate,
+  duration,
+  thumbnailUrl,
+  articleUrl,
+  emitSchema = true,
+}: VideoEmbedProps) {
+  const [activated, setActivated] = useState(false);
+
+  const safeThumbnail = thumbnailUrl ?? `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`;
+  const embedUrl = `https://www.youtube-nocookie.com/embed/${youtubeId}?rel=0`;
+  const watchUrl = `https://youtube.com/shorts/${youtubeId}`;
+
+  const schema =
+    emitSchema && uploadDate
+      ? videoObjectSchema({
+          name: title,
+          description,
+          embedUrl,
+          contentUrl: watchUrl,
+          thumbnailUrl: safeThumbnail,
+          uploadDate,
+          duration,
+        })
+      : null;
+
+  return (
+    <figure className="funnel-video-figure">
+      {schema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}
+        />
+      )}
+      <div className="funnel-video-frame">
+        {activated ? (
+          <iframe
+            src={`${embedUrl}&autoplay=1`}
+            title={title}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            loading="lazy"
+          />
+        ) : (
+          <button
+            type="button"
+            className="funnel-video-facade"
+            onClick={() => setActivated(true)}
+            aria-label={`Play video: ${title}`}
+          >
+            <img
+              src={safeThumbnail}
+              alt={title}
+              width="480"
+              height="360"
+              loading="lazy"
+            />
+            <span className="funnel-video-scrim" aria-hidden="true" />
+            <span className="funnel-video-play" aria-hidden="true">
+              <Play size={22} fill="currentColor" strokeWidth={1.5} />
+              <span>Play video</span>
+            </span>
+          </button>
+        )}
+      </div>
+      <figcaption className="funnel-video-caption">
+        <span className="funnel-video-title">{title}</span>
+        <span className="funnel-video-links">
+          <a href={watchUrl} target="_blank" rel="noopener noreferrer">
+            Watch on YouTube
+          </a>
+          {articleUrl && (
+            <Link href={articleUrl}>Read full guide</Link>
+          )}
+        </span>
+      </figcaption>
+      <noscript>
+        <p className="funnel-video-noscript">
+          <a href={watchUrl} target="_blank" rel="noopener noreferrer">
+            Watch &ldquo;{title}&rdquo; on YouTube
+          </a>
+        </p>
+      </noscript>
+    </figure>
+  );
+}

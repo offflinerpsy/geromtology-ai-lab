@@ -9,7 +9,12 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
-import { pageMetadata, SITE_ORIGIN } from '@/lib/seo';
+import MedicalReviewerBadge from '@/components/funnel/MedicalReviewerBadge';
+import AffiliateDisclosure from '@/components/funnel/AffiliateDisclosure';
+import InlineToolCTA from '@/components/funnel/InlineToolCTA';
+import VideoEmbed from '@/components/funnel/VideoEmbed';
+import ArticleFunnelStack from '@/components/funnel/ArticleFunnelStack';
+import { medicalWebPageSchema, pageMetadata, SITE_ORIGIN } from '@/lib/seo';
 
 const path = '/articles/nmn-nad-human-trial';
 const headline = 'NMN and NAD+: what did the human trial actually show?';
@@ -56,7 +61,7 @@ const articleStructuredData = {
   description,
   url: `${SITE_ORIGIN}${path}`,
   datePublished: '2026-12-17',
-  dateModified: '2026-12-17',
+  dateModified: '2026-12-19',
   mainEntityOfPage: {
     '@type': 'WebPage',
     '@id': `${SITE_ORIGIN}${path}`,
@@ -107,6 +112,15 @@ const faqItems = [
   },
 ];
 
+const medicalWebPageStructuredData = medicalWebPageSchema({
+  title: headline,
+  description,
+  path,
+  reviewerId: 'kiryl-prashchayeu',
+  datePublished: '2026-12-17',
+  dateModified: '2026-12-19',
+});
+
 const faqStructuredData = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -146,6 +160,7 @@ const toc = [
   { id: 'nmn-human-trial-okabe', label: 'Inside the Okabe 2022 trial' },
   { id: 'complementary-nmn-rcts', label: 'What other human RCTs show' },
   { id: 'biomarker-vs-lifespan', label: 'Biomarker vs lifespan gap' },
+  { id: 'video-summary', label: 'Video summary' },
   { id: 'faq', label: 'Frequently asked questions' },
   { id: 'sources-and-limitations', label: 'Sources & limitations' },
 ];
@@ -157,6 +172,12 @@ export default function NmnNadHumanTrialArticlePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(articleStructuredData).replace(/</g, '\\u003c'),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(medicalWebPageStructuredData).replace(/</g, '\\u003c'),
         }}
       />
       <script
@@ -210,6 +231,8 @@ export default function NmnNadHumanTrialArticlePage() {
               <ScientificScene variant="molecule" />
             </div>
           </div>
+          <MedicalReviewerBadge reviewerId="kiryl-prashchayeu" lastUpdated="December 19, 2026" />
+          <AffiliateDisclosure compact />
         </div>
       </section>
 
@@ -239,6 +262,12 @@ export default function NmnNadHumanTrialArticlePage() {
           </aside>
 
           <div className="article-copy">
+            <div className="hub-answer-summary">
+              <p>
+                Short-term human trials confirm that oral NMN (250–900 mg daily) safely raises whole-blood NAD+ levels, with modest improvements in muscle insulin sensitivity or walking distance in select groups. However, these 8- to 12-week trials measure surrogate markers rather than disease or survival, so current human evidence cannot show that NMN slows aging or extends lifespan.
+              </p>
+            </div>
+
             <section id="nmn-and-nad-pathway" className="article-section">
               <h2>NMN and NAD+: how nicotinamide mononucleotide feeds cellular cofactors</h2>
               <p>
@@ -293,6 +322,8 @@ export default function NmnNadHumanTrialArticlePage() {
                 </figcaption>
               </figure>
             </section>
+
+            <InlineToolCTA silo="longevity" />
 
             <section id="complementary-nmn-rcts" className="article-section">
               <h2>What complementary human nicotinamide mononucleotide trials show</h2>
@@ -424,6 +455,18 @@ export default function NmnNadHumanTrialArticlePage() {
               </p>
             </section>
 
+            <section id="video-summary" className="article-section">
+              <h2>Video summary</h2>
+              <VideoEmbed
+                youtubeId="-f9qK-Bj044"
+                title="NMN & NAD+ Supplements: What Human Clinical Trials Actually Show"
+                description={description}
+                uploadDate="2026-12-18"
+                thumbnailUrl={`${SITE_ORIGIN}/images/nmn-nad-pathway.webp`}
+                articleUrl={`${SITE_ORIGIN}${path}`}
+              />
+            </section>
+
             <section id="faq" className="article-section">
               <h2>Frequently asked questions</h2>
               <div className="article-question-cards">
@@ -520,6 +563,8 @@ export default function NmnNadHumanTrialArticlePage() {
             </a>
           </div>
         </section>
+
+        <ArticleFunnelStack silo="longevity" slot="supplements" sourcePath={path} />
       </div>
 
       <section className="related-pages">

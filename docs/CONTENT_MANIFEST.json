@@ -1,0 +1,695 @@
+{
+  "last_updated": "2026-12-19",
+  "market": "US",
+  "pages": [
+    {
+      "url": "/",
+      "type": "hub",
+      "silo": "longevity",
+      "primary_keyword_us": "biological age calculator",
+      "funnel_goal": "phenoage_calculator + email_pdf_capture",
+      "partner_slot": "blood_panel",
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/calculators/phenoage-biological-age-calculator",
+      "type": "tool",
+      "silo": "longevity",
+      "primary_keyword_us": "phenoage calculator",
+      "funnel_goal": "email_pdf_capture + blood_panel_partner",
+      "partner_slot": "blood_panel",
+      "linked_social_videos": [
+        {
+          "platform": "youtube_shorts",
+          "url": "https://youtube.com/shorts/BrDmYRwmWpg"
+        },
+        {
+          "platform": "instagram_reel",
+          "url": "https://www.instagram.com/gerontology.app/reel/DhD4jh7RALR/"
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "url": "/tools/phenoage",
+      "type": "tool",
+      "silo": "longevity",
+      "primary_keyword_us": "phenoage biological age calculator",
+      "funnel_goal": "email_pdf_capture + blood_panel_partner",
+      "partner_slot": "blood_panel",
+      "linked_social_videos": [
+        {
+          "platform": "youtube_shorts",
+          "url": "https://youtube.com/shorts/BrDmYRwmWpg"
+        },
+        {
+          "platform": "instagram_reel",
+          "url": "https://www.instagram.com/gerontology.app/reel/DhD4jh7RALR/"
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "url": "/tests",
+      "type": "hub",
+      "silo": "tests",
+      "primary_keyword_us": "best longevity blood test",
+      "funnel_goal": "comparison_click + email_pdf_capture + partner_card",
+      "partner_slot": "blood_panel",
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/tests/phenoage-blood-test-panel",
+      "type": "comparison",
+      "silo": "tests",
+      "primary_keyword_us": "phenoage blood test panel",
+      "funnel_goal": "email_pdf_capture + blood_panel_partner",
+      "partner_slot": "blood_panel",
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/healthy-aging",
+      "type": "hub",
+      "silo": "longevity",
+      "primary_keyword_us": "evidence based healthy aging",
+      "funnel_goal": "phenoage_calculator + email_pdf_capture",
+      "partner_slot": "blood_panel",
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/care-planning",
+      "type": "hub",
+      "silo": "care-planning",
+      "primary_keyword_us": "aging in place vs ccrc",
+      "funnel_goal": "readiness_checkin + care_guide_pdf + senior_living_partner",
+      "partner_slot": "senior_living",
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/check-ins/aging-in-place",
+      "type": "tool",
+      "silo": "care-planning",
+      "primary_keyword_us": "aging in place readiness checklist",
+      "funnel_goal": "care_guide_pdf + home_safety_partner",
+      "partner_slot": "home_safety",
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/medical-review-board",
+      "type": "trust",
+      "silo": "longevity",
+      "primary_keyword_us": "gerontology medical review board",
+      "funnel_goal": "ymyl_trust",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/editorial-policy",
+      "type": "trust",
+      "silo": "longevity",
+      "primary_keyword_us": "medical editorial policy",
+      "funnel_goal": "ymyl_trust",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/affiliate-disclosure",
+      "type": "trust",
+      "silo": "tests",
+      "primary_keyword_us": "ftc affiliate disclosure",
+      "funnel_goal": "ftc_compliance",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/medical-disclaimer",
+      "type": "trust",
+      "silo": "longevity",
+      "primary_keyword_us": "health information medical disclaimer",
+      "funnel_goal": "ymyl_compliance",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/articles/phenoage-biological-age",
+      "type": "article",
+      "silo": "longevity",
+      "primary_keyword_us": "phenoage biological age blood test",
+      "funnel_goal": "phenoage_calculator + email_pdf_capture + blood_panel_partner",
+      "partner_slot": "blood_panel",
+      "linked_social_videos": [
+        {
+          "platform": "youtube_shorts",
+          "url": "https://youtube.com/shorts/BrDmYRwmWpg"
+        },
+        {
+          "platform": "instagram_reel",
+          "url": "https://www.instagram.com/gerontology.app/reel/DhD4jh7RALR/"
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "url": "/articles/creatine-after-60",
+      "type": "article",
+      "silo": "longevity",
+      "primary_keyword_us": "creatine for adults over 60",
+      "funnel_goal": "phenoage_calculator + email_pdf_capture + supplements_partner",
+      "partner_slot": "supplements",
+      "linked_social_videos": [
+        {
+          "platform": "youtube_shorts",
+          "url": "https://youtube.com/shorts/QAmRSeXHy8o"
+        },
+        {
+          "platform": "instagram_reel",
+          "url": "https://www.instagram.com/gerontology.app/reel/DhELGd_xV7D/"
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "url": "/articles/nmn-nad-human-trial",
+      "type": "article",
+      "silo": "longevity",
+      "primary_keyword_us": "nmn nad human trial results",
+      "funnel_goal": "phenoage_calculator + email_pdf_capture + supplements_partner",
+      "partner_slot": "supplements",
+      "linked_social_videos": [
+        {
+          "platform": "youtube_shorts",
+          "url": "https://youtube.com/shorts/-f9qK-Bj044"
+        },
+        {
+          "platform": "instagram_reel",
+          "url": "https://www.instagram.com/gerontology.app/reel/DhELaNKxEp5/"
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "url": "/articles/strength-training-after-80",
+      "type": "article",
+      "silo": "care-planning",
+      "primary_keyword_us": "strength training after 80",
+      "funnel_goal": "readiness_checkin + care_guide_pdf + home_safety_partner",
+      "partner_slot": "home_safety",
+      "linked_social_videos": [
+        {
+          "platform": "youtube_shorts",
+          "url": "https://youtube.com/shorts/lVaxzImh_XM"
+        },
+        {
+          "platform": "instagram_reel",
+          "url": "https://www.instagram.com/gerontology.app/reel/DhELoLBRsNf/"
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "url": "/articles/rapamycin-muscle-strength-human-trial",
+      "type": "article",
+      "silo": "longevity",
+      "primary_keyword_us": "rapamycin muscle strength human trial",
+      "funnel_goal": "phenoage_calculator + email_pdf_capture + blood_panel_partner",
+      "partner_slot": "blood_panel",
+      "linked_social_videos": [
+        {
+          "platform": "youtube_shorts",
+          "url": "https://youtube.com/shorts/jPDRuFxvMFM"
+        },
+        {
+          "platform": "instagram_reel",
+          "url": "https://www.instagram.com/gerontology.app/reel/DhEL1Wyxh1Y/"
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "url": "/articles/partial-reprogramming-memory-mice",
+      "type": "article",
+      "silo": "longevity",
+      "primary_keyword_us": "partial cellular reprogramming memory study",
+      "funnel_goal": "phenoage_calculator + email_pdf_capture + epigenetic_test_partner",
+      "partner_slot": "epigenetic_test",
+      "linked_social_videos": [
+        {
+          "platform": "youtube_shorts",
+          "url": "https://youtube.com/shorts/zO7ccWAoRi8"
+        },
+        {
+          "platform": "instagram_reel",
+          "url": "https://www.instagram.com/gerontology.app/reel/DhEMCSexaBO/"
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "url": "/articles/superagers-memory-brain-scans",
+      "type": "article",
+      "silo": "longevity",
+      "primary_keyword_us": "superagers memory brain scans",
+      "funnel_goal": "phenoage_calculator + email_pdf_capture + blood_panel_partner",
+      "partner_slot": "blood_panel",
+      "linked_social_videos": [
+        {
+          "platform": "youtube_shorts",
+          "url": "https://youtube.com/shorts/58xojZG77fA"
+        },
+        {
+          "platform": "instagram_reel",
+          "url": "https://www.instagram.com/gerontology.app/reel/DhEMPx6RBY7/"
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "url": "/articles/vo2-max-smartwatch-accuracy",
+      "type": "article",
+      "silo": "longevity",
+      "primary_keyword_us": "smartwatch vo2 max accuracy",
+      "funnel_goal": "phenoage_calculator + email_pdf_capture + blood_panel_partner",
+      "partner_slot": "blood_panel",
+      "linked_social_videos": [
+        {
+          "platform": "youtube_shorts",
+          "url": "https://youtube.com/shorts/UiCd0QjB3S0"
+        },
+        {
+          "platform": "instagram_reel",
+          "url": "https://www.instagram.com/gerontology.app/reel/DhEMc7fxDZJ/"
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "url": "/articles/ai-longevity-advice-verification",
+      "type": "article",
+      "silo": "longevity",
+      "primary_keyword_us": "how to verify ai longevity advice",
+      "funnel_goal": "phenoage_calculator + email_pdf_capture + blood_panel_partner",
+      "partner_slot": "blood_panel",
+      "linked_social_videos": [
+        {
+          "platform": "youtube_shorts",
+          "url": "https://youtube.com/shorts/Wqb6pU8tQf0"
+        },
+        {
+          "platform": "instagram_reel",
+          "url": "https://www.instagram.com/gerontology.app/reel/DhEMqDRx9pB/"
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "url": "/tools",
+      "type": "hub",
+      "silo": "longevity",
+      "primary_keyword_us": "healthy aging calculators and check-ins",
+      "funnel_goal": "phenoage_calculator + email_pdf_capture",
+      "partner_slot": "blood_panel",
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/tools/study-planner",
+      "type": "tool",
+      "silo": "academic-lab",
+      "primary_keyword_us": "clinical trial sample size planner",
+      "funnel_goal": "academic_utility",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/tools/check-ins",
+      "type": "hub",
+      "silo": "care-planning",
+      "primary_keyword_us": "senior health self check-ins",
+      "funnel_goal": "readiness_checkin + care_guide_pdf",
+      "partner_slot": "home_safety",
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/tools/check-ins/anxiety",
+      "type": "tool",
+      "silo": "care-planning",
+      "primary_keyword_us": "gad-7 anxiety check-in",
+      "funnel_goal": "self_assessment",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/tools/check-ins/mood",
+      "type": "tool",
+      "silo": "care-planning",
+      "primary_keyword_us": "phq-9 mood check-in",
+      "funnel_goal": "self_assessment",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/tools/check-ins/sleep",
+      "type": "tool",
+      "silo": "longevity",
+      "primary_keyword_us": "sleep quality self check-in",
+      "funnel_goal": "self_assessment",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/tools/check-ins/digital-wellbeing",
+      "type": "tool",
+      "silo": "longevity",
+      "primary_keyword_us": "digital wellbeing check-in",
+      "funnel_goal": "self_assessment",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/tools/check-ins/pain",
+      "type": "tool",
+      "silo": "care-planning",
+      "primary_keyword_us": "pain tracking check-in",
+      "funnel_goal": "self_assessment",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/tools/check-ins/stiffness",
+      "type": "tool",
+      "silo": "care-planning",
+      "primary_keyword_us": "joint stiffness check-in",
+      "funnel_goal": "self_assessment",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/tools/check-ins/muscle-function",
+      "type": "tool",
+      "silo": "care-planning",
+      "primary_keyword_us": "sarc-f sarcopenia screening questionnaire",
+      "funnel_goal": "care_guide_pdf + home_safety_partner",
+      "partner_slot": "home_safety",
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/tools/check-ins/memory",
+      "type": "tool",
+      "silo": "care-planning",
+      "primary_keyword_us": "memory and attention self check-in",
+      "funnel_goal": "care_guide_pdf",
+      "partner_slot": "senior_living",
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/tools/check-ins/illness-recovery",
+      "type": "tool",
+      "silo": "care-planning",
+      "primary_keyword_us": "illness recovery self check-in",
+      "funnel_goal": "self_assessment",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/tools/check-ins/general-health",
+      "type": "tool",
+      "silo": "longevity",
+      "primary_keyword_us": "self-rated health check-in",
+      "funnel_goal": "self_assessment",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/tools/check-ins/skin",
+      "type": "tool",
+      "silo": "longevity",
+      "primary_keyword_us": "skin comfort check-in",
+      "funnel_goal": "self_assessment",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/about",
+      "type": "trust",
+      "silo": "longevity",
+      "primary_keyword_us": "about gerontology.app",
+      "funnel_goal": "brand_trust",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/privacy",
+      "type": "trust",
+      "silo": "longevity",
+      "primary_keyword_us": "gerontology.app privacy policy",
+      "funnel_goal": "compliance",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/contact",
+      "type": "trust",
+      "silo": "academic-lab",
+      "primary_keyword_us": "contact gerontology.app",
+      "funnel_goal": "enquiry_form",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/investors",
+      "type": "academic",
+      "silo": "academic-lab",
+      "primary_keyword_us": "proage atlas partnerships",
+      "funnel_goal": "institutional_contact",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/roadmap",
+      "type": "academic",
+      "silo": "academic-lab",
+      "primary_keyword_us": "proage atlas roadmap",
+      "funnel_goal": "product_transparency",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/institute",
+      "type": "academic",
+      "silo": "academic-lab",
+      "primary_keyword_us": "open institute of age and aging",
+      "funnel_goal": "scientific_authority",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/research",
+      "type": "academic",
+      "silo": "academic-lab",
+      "primary_keyword_us": "healthy aging research",
+      "funnel_goal": "scientific_authority",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/research/longevity",
+      "type": "academic",
+      "silo": "academic-lab",
+      "primary_keyword_us": "longevity research life course",
+      "funnel_goal": "scientific_authority",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/research/geriatrics",
+      "type": "academic",
+      "silo": "academic-lab",
+      "primary_keyword_us": "geriatric medicine functional ability",
+      "funnel_goal": "scientific_authority",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/research/clinical-peptidology",
+      "type": "academic",
+      "silo": "academic-lab",
+      "primary_keyword_us": "clinical peptidology evidence",
+      "funnel_goal": "scientific_authority",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/laboratory",
+      "type": "academic",
+      "silo": "academic-lab",
+      "primary_keyword_us": "proage atlas research laboratory",
+      "funnel_goal": "scientific_authority",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/laboratory/biomarkers",
+      "type": "academic",
+      "silo": "academic-lab",
+      "primary_keyword_us": "aging biomarkers methods",
+      "funnel_goal": "soft_calculator_link",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/laboratory/ai-evaluation",
+      "type": "academic",
+      "silo": "academic-lab",
+      "primary_keyword_us": "ai evaluation biomedical literature",
+      "funnel_goal": "scientific_authority",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/laboratory/evidence",
+      "type": "academic",
+      "silo": "academic-lab",
+      "primary_keyword_us": "curated geroscience evidence library",
+      "funnel_goal": "scientific_authority",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/laboratory/ask",
+      "type": "tool",
+      "silo": "academic-lab",
+      "primary_keyword_us": "pubmed aging evidence assistant",
+      "funnel_goal": "research_utility",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/education",
+      "type": "academic",
+      "silo": "academic-lab",
+      "primary_keyword_us": "gerontology professional education",
+      "funnel_goal": "scientific_authority",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/projects",
+      "type": "academic",
+      "silo": "academic-lab",
+      "primary_keyword_us": "gerontology projects",
+      "funnel_goal": "scientific_authority",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/projects/congo",
+      "type": "academic",
+      "silo": "academic-lab",
+      "primary_keyword_us": "gerontology project congo",
+      "funnel_goal": "scientific_authority",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/projects/cote-divoire",
+      "type": "academic",
+      "silo": "academic-lab",
+      "primary_keyword_us": "gerontology project cote divoire",
+      "funnel_goal": "scientific_authority",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/projects/peptide-platform",
+      "type": "academic",
+      "silo": "academic-lab",
+      "primary_keyword_us": "peptide calculator platform",
+      "funnel_goal": "scientific_authority",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/people",
+      "type": "trust",
+      "silo": "academic-lab",
+      "primary_keyword_us": "gerontology scientific leadership",
+      "funnel_goal": "ymyl_trust",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/people/andrei-ilnitski",
+      "type": "profile",
+      "silo": "longevity",
+      "primary_keyword_us": "prof andrei ilnitski gerontology",
+      "funnel_goal": "ymyl_trust",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/people/kiryl-prashchayeu",
+      "type": "profile",
+      "silo": "longevity",
+      "primary_keyword_us": "prof kiryl prashchayeu gerontology",
+      "funnel_goal": "ymyl_trust",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/people/alex-yarosh",
+      "type": "profile",
+      "silo": "academic-lab",
+      "primary_keyword_us": "alex yarosh proage atlas",
+      "funnel_goal": "brand_trust",
+      "partner_slot": null,
+      "linked_social_videos": [],
+      "status": "published"
+    }
+  ]
+}

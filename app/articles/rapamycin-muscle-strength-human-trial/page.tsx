@@ -9,7 +9,12 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
-import { pageMetadata, SITE_ORIGIN } from '@/lib/seo';
+import MedicalReviewerBadge from '@/components/funnel/MedicalReviewerBadge';
+import AffiliateDisclosure from '@/components/funnel/AffiliateDisclosure';
+import InlineToolCTA from '@/components/funnel/InlineToolCTA';
+import VideoEmbed from '@/components/funnel/VideoEmbed';
+import ArticleFunnelStack from '@/components/funnel/ArticleFunnelStack';
+import { medicalWebPageSchema, pageMetadata, SITE_ORIGIN } from '@/lib/seo';
 
 const path = '/articles/rapamycin-muscle-strength-human-trial';
 const headline = 'Rapamycin and muscle strength: what did the human trial find?';
@@ -57,7 +62,7 @@ const articleStructuredData = {
   description,
   url: `${SITE_ORIGIN}${path}`,
   datePublished: '2026-12-17',
-  dateModified: '2026-12-17',
+  dateModified: '2026-12-19',
   mainEntityOfPage: {
     '@type': 'WebPage',
     '@id': `${SITE_ORIGIN}${path}`,
@@ -109,6 +114,15 @@ const faqItems = [
   },
 ];
 
+const medicalWebPageStructuredData = medicalWebPageSchema({
+  title: headline,
+  description,
+  path,
+  reviewerId: 'kiryl-prashchayeu',
+  datePublished: '2026-12-17',
+  dateModified: '2026-12-19',
+});
+
 const faqStructuredData = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -154,6 +168,7 @@ const toc = [
   { id: 'rapa-ex-01-human-trial', label: 'Inside the RAPA-EX-01 trial' },
   { id: 'rapamycin-older-adults-safety', label: 'Adverse events & older-adult trials' },
   { id: 'rapamycin-longevity-evidence', label: 'Evaluating rapamycin longevity evidence' },
+  { id: 'video-summary', label: 'Video summary' },
   { id: 'faq', label: 'Frequently asked questions' },
   { id: 'sources-and-limitations', label: 'Sources & limitations' },
 ];
@@ -165,6 +180,12 @@ export default function RapamycinMuscleStrengthArticlePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(articleStructuredData).replace(/</g, '\\u003c'),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(medicalWebPageStructuredData).replace(/</g, '\\u003c'),
         }}
       />
       <script
@@ -218,6 +239,8 @@ export default function RapamycinMuscleStrengthArticlePage() {
               <ScientificScene variant="molecule" />
             </div>
           </div>
+          <MedicalReviewerBadge reviewerId="kiryl-prashchayeu" lastUpdated="December 19, 2026" />
+          <AffiliateDisclosure compact />
         </div>
       </section>
 
@@ -247,6 +270,12 @@ export default function RapamycinMuscleStrengthArticlePage() {
           </aside>
 
           <div className="article-copy">
+            <div className="hub-answer-summary">
+              <p>
+                No, adding weekly rapamycin (sirolimus 6 mg) did not improve muscle strength in the 13-week RAPA-EX-01 trial of 40 adults aged 65–85. Both exercise groups improved 30-second chair stands, yet sensitivity analyses favored placebo while sirolimus added more total adverse events, including one pneumonia case. Current human data do not prove rapamycin extends lifespan.
+              </p>
+            </div>
+
             <section id="mtor-and-exercise-biology" className="article-section">
               <h2>mTOR and exercise: why the cycling hypothesis needed a human test</h2>
               <p>
@@ -304,6 +333,8 @@ export default function RapamycinMuscleStrengthArticlePage() {
                 </figcaption>
               </figure>
             </section>
+
+            <InlineToolCTA silo="longevity" />
 
             <section id="rapamycin-older-adults-safety" className="article-section">
               <h2>Rapamycin older adults safety: adverse events across clinical trials</h2>
@@ -462,6 +493,18 @@ export default function RapamycinMuscleStrengthArticlePage() {
               </p>
             </section>
 
+            <section id="video-summary" className="article-section">
+              <h2>Video summary</h2>
+              <VideoEmbed
+                youtubeId="jPDRuFxvMFM"
+                title="Rapamycin & Muscle Strength: What the Human Clinical Trial Found"
+                description={description}
+                uploadDate="2026-12-18"
+                thumbnailUrl={`${SITE_ORIGIN}/images/rapamycin-mtor-pathway.webp`}
+                articleUrl={`${SITE_ORIGIN}${path}`}
+              />
+            </section>
+
             <section id="faq" className="article-section">
               <h2>Frequently asked questions</h2>
               <div className="article-question-cards">
@@ -577,6 +620,8 @@ export default function RapamycinMuscleStrengthArticlePage() {
             </a>
           </div>
         </section>
+
+        <ArticleFunnelStack silo="longevity" slot="supplements" sourcePath={path} />
       </div>
 
       <section className="related-pages">

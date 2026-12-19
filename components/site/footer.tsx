@@ -1,12 +1,113 @@
 import Link from './research-link';
+import { activeSocialLinks } from '@/config/socials';
+
 const navigation = [
-  { title: 'Explore', links: [['Ask AI','/laboratory/ask'],['Health check-ins','/tools/check-ins'],['Research tools','/tools'],['Evidence library','/laboratory/evidence']] },
-  { title: 'Project', links: [['About Atlas','/about'],['Investors','/investors'],['Roadmap','/roadmap'],['Contact','/contact']] },
+  {
+    title: 'Tools & Guides',
+    links: [
+      ['PhenoAge Calculator', '/calculators/phenoage-biological-age-calculator'],
+      ['Health Check-Ins', '/tools/check-ins'],
+      ['Compare Lab Tests', '/tests'],
+      ['Healthy Aging', '/healthy-aging'],
+      ['Care Planning', '/care-planning'],
+      ['Ask AI', '/laboratory/ask'],
+    ],
+  },
+  {
+    title: 'Trust & Legal',
+    links: [
+      ['Medical Review Board', '/medical-review-board'],
+      ['Editorial Policy', '/editorial-policy'],
+      ['Affiliate Disclosure', '/affiliate-disclosure'],
+      ['Medical Disclaimer', '/medical-disclaimer'],
+      ['Privacy & Data', '/privacy'],
+      ['Contact', '/contact'],
+    ],
+  },
 ];
+
+const researchDirectoryLinks: [string, string][] = [
+  ['Research overview', '/research'],
+  ['Laboratory', '/laboratory'],
+  ['Measurement methods', '/laboratory/biomarkers'],
+  ['Evidence library', '/laboratory/evidence'],
+  ['Study Planner', '/tools/study-planner'],
+  ['AI evaluation', '/laboratory/ai-evaluation'],
+  ['Open Institute of Age and Aging', '/institute'],
+  ['Longevity medicine', '/research/longevity'],
+  ['Geriatric medicine', '/research/geriatrics'],
+  ['Clinical peptidology', '/research/clinical-peptidology'],
+  ['Professional education', '/education'],
+  ['Projects & initiatives', '/projects'],
+  ['Our people', '/people'],
+  ['About Atlas', '/about'],
+  ['Product roadmap', '/roadmap'],
+  ['Investors', '/investors'],
+];
+
 export default function Footer() {
-  return <footer className="footer premium-footer global-footer"><div className="container">
-    <div className="footer-composition"><div className="footer-signature"><Link className="footer-brand" href="/" aria-label="ProAge Atlas home"><span className="brand-symbol" aria-hidden="true">a</span><span>ProAge <em>Atlas</em></span></Link><p>Scientific evidence. Clearer methods.<br/>A better starting point for research.</p><a className="footer-email" href="mailto:hello@gerontology.app">hello@gerontology.app</a></div><div className="footer-primary-nav">{navigation.map(group=><nav key={group.title} aria-label={`Footer ${group.title}`}><h2>{group.title}</h2>{group.links.map(([label,href])=><Link key={href} href={href}>{label}</Link>)}</nav>)}</div></div>
-    <details className="footer-directory"><summary>Institute & research</summary><nav aria-label="Institute and research directory"><Link href="/institute">About the institute</Link><Link href="/people">Our people</Link><Link href="/education">Professional education</Link><Link href="/projects">Projects & initiatives</Link><Link href="/research">Research overview</Link><Link href="/research/longevity">Longevity medicine</Link><Link href="/research/geriatrics">Geriatric medicine</Link><Link href="/research/clinical-peptidology">Clinical peptidology</Link><Link href="/laboratory/biomarkers">Measurement methods</Link><Link href="/articles/phenoage-biological-age">PhenoAge biological age guide</Link><Link href="/articles/creatine-after-60">Creatine after 60 guide</Link><Link href="/articles/nmn-nad-human-trial">NMN and NAD+ human trial guide</Link><Link href="/articles/strength-training-after-80">Strength training after 80 guide</Link><Link href="/articles/rapamycin-muscle-strength-human-trial">Rapamycin muscle strength trial</Link><Link href="/articles/partial-reprogramming-memory-mice">Partial reprogramming &amp; memory</Link><Link href="/articles/superagers-memory-brain-scans">SuperAgers &amp; brain scans</Link><Link href="/articles/vo2-max-smartwatch-accuracy">VO2 max smartwatch accuracy</Link><Link href="/articles/ai-longevity-advice-verification">AI longevity advice checks</Link><Link href="/laboratory/ai-evaluation">AI evaluation</Link><Link href="/contact?type=research">Research collaboration</Link><Link href="/contact?type=pilot">Product pilots</Link><Link href="/contact?type=investment">Investment enquiries</Link></nav></details>
-    <div className="footer-bottom"><span>© {new Date().getFullYear()} ProAge Atlas</span><span>Scientific context · Open Institute of Age and Aging</span><Link href="/privacy">Privacy & data</Link></div>
-  </div></footer>;
+  const socials = activeSocialLinks();
+  return (
+    <footer className="footer premium-footer global-footer">
+      <div className="container">
+        <div className="footer-composition">
+          <div className="footer-signature">
+            <Link className="footer-brand" href="/" aria-label="ProAge Atlas home">
+              <span className="brand-symbol" aria-hidden="true">a</span>
+              <span>ProAge <em>Atlas</em></span>
+            </Link>
+            <p>
+              Evidence-based biological age tools, lab test comparisons, and healthy aging guides reviewed by academic gerontologists.
+            </p>
+            <a className="footer-email" href="mailto:hello@gerontology.app">
+              hello@gerontology.app
+            </a>
+          </div>
+          <div className="footer-primary-nav">
+            {navigation.map((group) => (
+              <nav key={group.title} aria-label={`Footer ${group.title}`}>
+                <h2>{group.title}</h2>
+                {group.links.map(([label, href]) => (
+                  <Link key={href} href={href}>
+                    {label}
+                  </Link>
+                ))}
+              </nav>
+            ))}
+            <nav aria-label="Footer Social Channels">
+              <h2>Social Channels</h2>
+              {socials.map((social) => (
+                <a
+                  key={social.key}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {social.label}
+                </a>
+              ))}
+            </nav>
+          </div>
+        </div>
+        <details className="footer-directory">
+          <summary>For Researchers &amp; Clinicians</summary>
+          <nav aria-label="For Researchers and Clinicians directory">
+            {researchDirectoryLinks.map(([label, href]) => (
+              <Link key={href} href={href}>
+                {label}
+              </Link>
+            ))}
+          </nav>
+        </details>
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} ProAge Atlas</span>
+          <span>Reviewed by academic gerontologists · Educational only, not medical advice</span>
+          <div className="footer-bottom-links">
+            <Link href="/medical-disclaimer">Medical Disclaimer</Link>
+            <Link href="/privacy">Privacy &amp; data</Link>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
 }

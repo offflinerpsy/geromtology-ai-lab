@@ -9,7 +9,12 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
-import { pageMetadata, SITE_ORIGIN } from '@/lib/seo';
+import MedicalReviewerBadge from '@/components/funnel/MedicalReviewerBadge';
+import AffiliateDisclosure from '@/components/funnel/AffiliateDisclosure';
+import InlineToolCTA from '@/components/funnel/InlineToolCTA';
+import VideoEmbed from '@/components/funnel/VideoEmbed';
+import ArticleFunnelStack from '@/components/funnel/ArticleFunnelStack';
+import { medicalWebPageSchema, pageMetadata, SITE_ORIGIN } from '@/lib/seo';
 
 const path = '/articles/phenoage-biological-age';
 const headline = 'Biological age: what can PhenoAge really tell you?';
@@ -63,7 +68,7 @@ const articleStructuredData = {
   description,
   url: `${SITE_ORIGIN}${path}`,
   datePublished: '2026-12-17',
-  dateModified: '2026-12-17',
+  dateModified: '2026-12-19',
   mainEntityOfPage: {
     '@type': 'WebPage',
     '@id': `${SITE_ORIGIN}${path}`,
@@ -110,6 +115,15 @@ const faqItems = [
       'Yes. Because clinical PhenoAge relies on a single blood draw, acute infection, poor sleep, strenuous exercise before phlebotomy, dehydration, or recent medication changes can temporarily shift markers such as CRP, WBC, or glucose without reflecting a change in underlying aging rate.',
   },
 ];
+
+const medicalWebPageStructuredData = medicalWebPageSchema({
+  title: headline,
+  description,
+  path,
+  reviewerId: 'andrei-ilnitski',
+  datePublished: '2026-12-17',
+  dateModified: '2026-12-19',
+});
 
 const faqStructuredData = {
   '@context': 'https://schema.org',
@@ -196,6 +210,7 @@ const toc = [
   { id: 'nhanes-validation', label: 'How it was built & validated' },
   { id: 'same-birthday-variation', label: 'Same birthday, different scores' },
   { id: 'two-questions', label: 'Two questions to ask' },
+  { id: 'video-summary', label: 'Video summary' },
   { id: 'faq', label: 'Frequently asked questions' },
   { id: 'sources-and-limitations', label: 'Source & limitations' },
 ];
@@ -206,13 +221,19 @@ export default function PhenoAgeBiologicalAgeArticlePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(articleStructuredData).replace(/</g, '\u003c'),
+          __html: JSON.stringify(articleStructuredData).replace(/</g, '\\u003c'),
         }}
       />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqStructuredData).replace(/</g, '\u003c'),
+          __html: JSON.stringify(medicalWebPageStructuredData).replace(/</g, '\\u003c'),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqStructuredData).replace(/</g, '\\u003c'),
         }}
       />
 
@@ -248,8 +269,8 @@ export default function PhenoAgeBiologicalAgeArticlePage() {
                 Clinical PhenoAge is a biological age blood test model from Levine et al. (2018) that combines chronological age with 9 blood markers from routine labs—it does not read an internal clock inside your DNA, but expresses population-calibrated health risk in years.
               </p>
               <div className="article-hero-actions">
-                <Link className="article-cta" href="/tools/phenoage">
-                  Open PhenoAge Explorer
+                <Link className="article-cta" href="/calculators/phenoage-biological-age-calculator">
+                  Open PhenoAge Calculator
                 </Link>
                 <Link className="text-link" href="/laboratory/biomarkers">
                   Compare measurement methods
@@ -260,6 +281,8 @@ export default function PhenoAgeBiologicalAgeArticlePage() {
               <ScientificScene variant="cell" />
             </div>
           </div>
+          <MedicalReviewerBadge reviewerId="andrei-ilnitski" lastUpdated="December 19, 2026" />
+          <AffiliateDisclosure compact />
         </div>
       </section>
 
@@ -273,9 +296,9 @@ export default function PhenoAgeBiologicalAgeArticlePage() {
                 </a>
               ))}
             </nav>
-            <Link className="aside-resource" href="/tools/phenoage">
-              Calculate with PhenoAge Explorer
-              <small>Interactive model · SI &amp; conventional units</small>
+            <Link className="aside-resource" href="/calculators/phenoage-biological-age-calculator">
+              Calculate with PhenoAge Calculator
+              <small>Interactive model · US &amp; SI units</small>
             </Link>
             <a
               className="aside-resource"
@@ -289,6 +312,12 @@ export default function PhenoAgeBiologicalAgeArticlePage() {
           </aside>
 
           <div className="article-copy">
+            <div className="hub-answer-summary">
+              <p>
+                Clinical PhenoAge estimates mortality-linked biological risk in years using your chronological age and nine routine US blood markers from a standard chemistry panel and CBC. Built from NHANES survey cohorts by Levine et al. (2018), it helps summarize baseline lab patterns, but a single score cannot diagnose disease, predict personal lifespan, or prove an intervention slows aging.
+              </p>
+            </div>
+
             <section id="what-phenoage-measures" className="article-section">
               <h2>What clinical PhenoAge actually measures</h2>
               <p>
@@ -352,7 +381,7 @@ export default function PhenoAgeBiologicalAgeArticlePage() {
               </div>
 
               <p>
-                In the ProAge Atlas <Link className="text-link" href="/tools/phenoage">PhenoAge Explorer</Link>, chronological age serves as the tenth required input alongside these nine markers. Missing values, zero or below-detection CRP entries, and substituted units cannot be silently imputed without changing the model.
+                In the ProAge Atlas <Link className="text-link" href="/calculators/phenoage-biological-age-calculator">PhenoAge Calculator</Link>, chronological age serves as the tenth required input alongside these nine markers. Missing values, zero or below-detection CRP entries, and substituted units cannot be silently imputed without changing the model.
               </p>
 
               <figure className="article-figure article-figure-portrait">
@@ -368,6 +397,8 @@ export default function PhenoAgeBiologicalAgeArticlePage() {
                 </figcaption>
               </figure>
             </section>
+
+            <InlineToolCTA silo="longevity" />
 
             <section id="nhanes-validation" className="article-section">
               <h2>How researchers built and validated it</h2>
@@ -439,8 +470,8 @@ export default function PhenoAgeBiologicalAgeArticlePage() {
 
               <p>
                 You can inspect the published clinical formula directly with your own laboratory units in the{' '}
-                <Link className="text-link" href="/tools/phenoage">
-                  PhenoAge Explorer
+                <Link className="text-link" href="/calculators/phenoage-biological-age-calculator">
+                  PhenoAge Calculator
                 </Link>
                 , or review how clinical PhenoAge differs from epigenetic clocks and functional assessments on our{' '}
                 <Link className="text-link" href="/laboratory/biomarkers">
@@ -452,6 +483,18 @@ export default function PhenoAgeBiologicalAgeArticlePage() {
                 </Link>
                 {' '}(including how supplementation can shift serum creatinine on blood panels).
               </p>
+            </section>
+
+            <section id="video-summary" className="article-section">
+              <h2>Video summary</h2>
+              <VideoEmbed
+                youtubeId="BrDmYRwmWpg"
+                title="Can a Routine Blood Test Measure Biological Age? (PhenoAge Explained)"
+                description={description}
+                uploadDate="2026-12-18"
+                thumbnailUrl={`${SITE_ORIGIN}/images/phenoage-biomarkers.webp`}
+                articleUrl={`${SITE_ORIGIN}${path}`}
+              />
             </section>
 
             <section id="faq" className="article-section">
@@ -550,15 +593,17 @@ export default function PhenoAgeBiologicalAgeArticlePage() {
             </a>
           </div>
         </section>
+
+        <ArticleFunnelStack silo="longevity" slot="blood_panel" sourcePath={path} />
       </div>
 
       <section className="related-pages">
         <div className="container">
           <p className="eyebrow">Continue exploring</p>
           <div>
-            <Link href="/tools/phenoage">
-              <span>Research instrument</span>
-              <strong>PhenoAge Explorer</strong>
+            <Link href="/calculators/phenoage-biological-age-calculator">
+              <span>Interactive calculator</span>
+              <strong>PhenoAge Calculator (US units)</strong>
             </Link>
             <Link href="/laboratory/biomarkers">
               <span>Method comparison</span>

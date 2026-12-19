@@ -1,0 +1,1123 @@
+/* Shared funnel, trust, disclosure, lead-capture, partner, and video facade styles.
+ * Uses only the mineral surface, deep blue-black ink, and restrained slate accent
+ * tokens defined in app/visual-system.css. No decorative numbering or link nudges.
+ */
+
+/* Shared buttons */
+.funnel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 11px 20px;
+  border-radius: 8px;
+  font: 500 0.9rem/1.2 var(--font-sans);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, opacity 0.2s;
+}
+.funnel-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.funnel-btn-primary {
+  background: var(--brand);
+  border: 1px solid var(--brand);
+  color: #fff;
+}
+.funnel-btn-primary:not(:disabled):hover {
+  background: #2b4252;
+  border-color: #2b4252;
+  color: #fff;
+}
+.funnel-btn-secondary {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.funnel-btn-secondary:not(:disabled):hover {
+  background: var(--surface-subtle);
+  border-color: #96a8b5;
+  color: var(--ink);
+}
+
+/* Medical Reviewer Badge */
+.funnel-reviewer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding: 14px 18px;
+  margin: 20px 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: 400 0.85rem/1.55 var(--font-sans);
+  color: var(--text-secondary);
+}
+.funnel-reviewer-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  min-width: 0;
+}
+.funnel-reviewer-label {
+  color: var(--text-secondary);
+}
+.funnel-reviewer-link {
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: #8b9ca8;
+  text-underline-offset: 4px;
+}
+.funnel-reviewer-link:hover {
+  color: var(--brand);
+  text-decoration-color: currentColor;
+}
+.funnel-reviewer-affiliation {
+  color: var(--text-secondary);
+}
+.funnel-reviewer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+.funnel-reviewer-disclaimer {
+  color: var(--brand);
+  text-decoration: underline;
+  text-decoration-color: #3d566848;
+  text-underline-offset: 4px;
+}
+.funnel-reviewer-disclaimer:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
+/* Affiliate Disclosure */
+.funnel-disclosure {
+  padding: 14px 18px;
+  margin: 18px 0;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: 400 0.82rem/1.6 var(--font-sans);
+  color: var(--text-secondary);
+}
+.funnel-disclosure p {
+  margin: 0;
+}
+.funnel-disclosure a {
+  color: var(--brand);
+  text-decoration: underline;
+  text-decoration-color: #3d566855;
+  text-underline-offset: 3px;
+}
+.funnel-disclosure a:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+.funnel-disclosure-compact {
+  padding: 0;
+  margin: 8px 0 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+/* Inline Tool CTA */
+.funnel-inline-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 28px;
+  padding: 24px 26px;
+  margin: 30px 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--brand);
+  border-radius: 12px;
+}
+.funnel-inline-cta-copy {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+.funnel-inline-cta-title {
+  margin: 0 0 6px;
+  font: 500 1.2rem/1.3 var(--font-display);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.funnel-inline-cta-desc {
+  margin: 0;
+  font: 400 0.92rem/1.65 var(--font-sans);
+  color: var(--text-secondary);
+}
+
+/* Email Lead Magnet */
+.funnel-lead-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 24px 36px;
+  align-items: center;
+  padding: 28px 30px;
+  margin: 32px 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.funnel-lead-copy {
+  min-width: 0;
+}
+.funnel-lead-copy h2 {
+  margin: 0 0 10px;
+  font: 500 clamp(1.35rem, 2.2vw, 1.7rem)/1.25 var(--font-display);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.funnel-lead-copy p {
+  margin: 0;
+  font: 400 0.93rem/1.65 var(--font-sans);
+  color: var(--text-secondary);
+}
+.funnel-lead-form {
+  min-width: 0;
+}
+.funnel-lead-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: stretch;
+}
+.funnel-lead-row input[type='email'] {
+  flex: 1 1 210px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 0.94rem/1.4 var(--font-sans);
+}
+.funnel-lead-row input[type='email']:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-color: var(--brand);
+  background: #fff;
+}
+.funnel-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.funnel-lead-error {
+  margin: 10px 0 0;
+  font: 500 0.84rem/1.45 var(--font-sans);
+  color: #9e3d33;
+}
+.funnel-lead-privacy {
+  margin: 10px 0 0;
+  font: 400 0.78rem/1.5 var(--font-sans);
+  color: var(--text-secondary);
+}
+.funnel-lead-success {
+  grid-column: 1 / -1;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.funnel-lead-confirmation {
+  margin: 0 0 14px;
+  font: 500 0.94rem/1.55 var(--font-sans);
+  color: var(--brand);
+}
+.funnel-checklist {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 20px;
+}
+.funnel-checklist summary {
+  cursor: pointer;
+  font: 500 1rem/1.4 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.funnel-checklist summary::after {
+  content: '+';
+  font: 400 1.25rem/1 var(--font-sans);
+  color: var(--brand);
+}
+.funnel-checklist[open] summary::after {
+  content: '−';
+}
+.funnel-checklist-body {
+  padding-top: 14px;
+}
+.funnel-checklist-note {
+  margin: 0 0 14px;
+  font: 400 0.86rem/1.6 var(--font-sans);
+  color: var(--text-secondary);
+}
+.funnel-checklist-list {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+.funnel-checklist-list li {
+  display: grid;
+  gap: 2px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.funnel-checklist-list li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.funnel-checklist-list strong {
+  font: 500 0.9rem/1.4 var(--font-sans);
+  color: var(--ink);
+}
+.funnel-checklist-list span {
+  font: 400 0.84rem/1.5 var(--font-sans);
+  color: var(--text-secondary);
+}
+
+/* Partner Spotlight & Zero-Lost-Leads Fallback */
+.funnel-partner-section {
+  margin: 28px 0;
+}
+.funnel-partner-header {
+  margin-bottom: 18px;
+}
+.funnel-partner-header h2 {
+  margin: 0;
+  font: 500 clamp(1.35rem, 2.2vw, 1.7rem)/1.25 var(--font-display);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.funnel-partner-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+.funnel-partner-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.funnel-partner-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.funnel-partner-card h3 {
+  margin: 0;
+  font: 500 1.25rem/1.25 var(--font-display);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.funnel-promo-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  font: 500 0.78rem/1.2 var(--font-sans);
+  color: var(--brand);
+}
+.funnel-partner-pitch {
+  margin: 0;
+  font: 400 0.9rem/1.6 var(--font-sans);
+  color: var(--text-secondary);
+}
+.funnel-partner-price {
+  margin: 0;
+  font: 400 0.8rem/1.5 var(--font-sans);
+  color: var(--text-secondary);
+  margin-top: auto;
+}
+.funnel-partner-fallback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  padding: 26px 28px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.funnel-partner-fallback-copy {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.funnel-partner-fallback-copy h2 {
+  margin: 0 0 8px;
+  font: 500 clamp(1.3rem, 2vw, 1.6rem)/1.25 var(--font-display);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.funnel-partner-fallback-copy p {
+  margin: 0 0 12px;
+  font: 400 0.92rem/1.65 var(--font-sans);
+  color: var(--text-secondary);
+}
+.funnel-partner-points {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+  font: 400 0.86rem/1.55 var(--font-sans);
+  color: var(--ink);
+}
+.funnel-partner-fallback-action {
+  flex-shrink: 0;
+}
+.funnel-partner-lead-wrap .funnel-lead-card {
+  margin-top: 18px;
+}
+
+/* Article Funnel Stack */
+.funnel-article-stack {
+  margin: 36px 0;
+  display: grid;
+  gap: 8px;
+}
+.funnel-article-stack .funnel-lead-card,
+.funnel-article-stack .funnel-partner-section {
+  margin: 0;
+}
+
+/* Lightweight Video Facade */
+.funnel-video-figure {
+  margin: 28px 0;
+  max-width: 720px;
+}
+.funnel-video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #141c21;
+  border: 1px solid var(--line);
+}
+.funnel-video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.funnel-video-facade {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.funnel-video-facade img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.funnel-video-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(12, 18, 23, 0.12), rgba(12, 18, 23, 0.56));
+  transition: opacity 0.2s;
+}
+.funnel-video-facade:is(:hover, :focus-visible) .funnel-video-scrim {
+  opacity: 0.85;
+}
+.funnel-video-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 0.92rem/1 var(--font-sans);
+  box-shadow: 0 10px 30px rgba(12, 18, 23, 0.3);
+  transition: background-color 0.2s, color 0.2s;
+}
+.funnel-video-facade:is(:hover, :focus-visible) .funnel-video-play {
+  background: var(--brand);
+  color: #fff;
+}
+.funnel-video-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 18px;
+  margin-top: 10px;
+  font: 400 0.82rem/1.5 var(--font-sans);
+  color: var(--text-secondary);
+}
+.funnel-video-title {
+  color: var(--ink);
+  font-weight: 500;
+}
+.funnel-video-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.funnel-video-links a,
+.funnel-video-noscript a {
+  color: var(--brand);
+  text-decoration: underline;
+  text-decoration-color: #3d56684d;
+  text-underline-offset: 4px;
+}
+.funnel-video-links a:hover,
+.funnel-video-noscript a:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+.funnel-video-noscript {
+  margin: 8px 0 0;
+  font: 400 0.82rem/1.5 var(--font-sans);
+}
+
+/* Header & Footer 4-group / 3-column adjustments */
+.shared-header .header-laboratory {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.global-footer .footer-primary-nav {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+.global-footer .footer-bottom-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.global-footer .footer-bottom-links a {
+  font-size: 0.74rem;
+}
+
+@media (max-width: 959px) {
+  .funnel-lead-card {
+    grid-template-columns: 1fr;
+    padding: 24px;
+  }
+  .global-footer .footer-primary-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+}
+
+@media (max-width: 700px) {
+  .funnel-inline-cta,
+  .funnel-partner-fallback {
+    padding: 20px;
+  }
+  .funnel-inline-cta .funnel-btn,
+  .funnel-partner-fallback-action,
+  .funnel-partner-fallback-action .funnel-btn {
+    width: 100%;
+  }
+  .funnel-lead-card {
+    padding: 20px;
+  }
+  .funnel-lead-row {
+    flex-direction: column;
+  }
+  .funnel-lead-row input[type='email'] {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+  .funnel-lead-row .funnel-btn {
+    width: 100%;
+  }
+  .funnel-reviewer-bar {
+    padding: 12px 14px;
+  }
+}
+
+@media (max-width: 520px) {
+  .global-footer .footer-primary-nav {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .funnel-btn,
+  .funnel-video-scrim,
+  .funnel-video-play {
+    transition: none !important;
+  }
+}
+
+@media print {
+  .funnel-print-btn,
+  .funnel-lead-privacy,
+  .funnel-video-facade {
+    display: none !important;
+  }
+  .funnel-checklist {
+    border: 1px solid #000;
+    background: #fff;
+  }
+}
+
+/* Flagship PhenoAge Calculator & Result-Screen Funnel */
+.pheno-result-funnel {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 16px;
+}
+.pheno-result-retest {
+  margin: 0;
+  font: 400 0.9rem/1.6 var(--font-sans);
+  color: var(--text-secondary);
+}
+.pheno-result-retest a {
+  color: var(--brand);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: #3d566855;
+  text-underline-offset: 4px;
+}
+.pheno-result-retest a:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+.pheno-result-funnel .funnel-lead-card {
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin: 0;
+  padding: 20px;
+}
+.pheno-result-funnel .funnel-lead-row {
+  flex-direction: column;
+}
+.pheno-result-funnel .funnel-lead-row input[type='email'] {
+  flex: 0 0 auto;
+  width: 100%;
+}
+.pheno-result-funnel .funnel-lead-row .funnel-btn {
+  width: 100%;
+}
+.pheno-result-funnel .funnel-partner-section {
+  margin: 0;
+}
+.pheno-result-funnel .funnel-partner-fallback {
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px;
+  gap: 14px;
+}
+.pheno-result-funnel .funnel-partner-fallback-copy {
+  flex: none;
+  width: 100%;
+}
+.pheno-result-funnel .funnel-partner-fallback-action,
+.pheno-result-funnel .funnel-partner-fallback-action .funnel-btn {
+  width: 100%;
+}
+.calc-flagship-page .funnel-reviewer-bar {
+  margin: 18px 0 26px;
+}
+.calc-below-fold {
+  max-width: 960px;
+  margin-top: 64px;
+}
+.calc-below-fold .article-section {
+  max-width: none;
+}
+.calc-answer-summary {
+  font-size: 1.06rem;
+  line-height: 1.8;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--brand);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* Aging in Place Readiness Check-In */
+.aip-meta-bar {
+  max-width: 880px;
+  margin: 0 auto 24px;
+}
+.aip-options {
+  grid-template-columns: 1fr;
+}
+.aip-options .checkin-option > span strong {
+  display: block;
+  font-weight: 500;
+  color: var(--ink);
+}
+.aip-summary-grid {
+  display: grid;
+  gap: 18px;
+  margin: 0 0 24px;
+}
+.aip-tier-group {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 22px;
+  background: var(--paper);
+}
+.aip-tier-priority {
+  border-left: 3px solid #9e3d33;
+}
+.aip-tier-review {
+  border-left: 3px solid #7d6741;
+}
+.aip-tier-strong {
+  border-left: 3px solid var(--brand);
+}
+.aip-tier-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 6px;
+}
+.aip-tier-header h3 {
+  margin: 0;
+  font: 500 1.25rem/1.25 var(--font-display);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.aip-tier-header span {
+  font: 500 0.78rem/1.3 var(--font-sans);
+  color: var(--text-secondary);
+}
+.aip-tier-desc {
+  margin: 0 0 14px;
+  font: 400 0.86rem/1.6 var(--font-sans);
+  color: var(--text-secondary);
+}
+.aip-tier-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+.aip-tier-list li {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.aip-tier-list li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.aip-item-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-bottom: 4px;
+}
+.aip-item-top strong {
+  font: 500 0.92rem/1.4 var(--font-sans);
+  color: var(--ink);
+}
+.aip-item-choice {
+  font: 400 0.8rem/1.3 var(--font-sans);
+  color: var(--text-secondary);
+}
+.aip-tier-list p {
+  margin: 0;
+  font: 400 0.86rem/1.6 var(--font-sans);
+  color: var(--text-secondary);
+}
+.aip-funnel-section {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 16px;
+}
+.aip-funnel-section .funnel-lead-card,
+.aip-funnel-section .funnel-partner-section {
+  margin: 0;
+}
+.aip-method {
+  margin-inline: auto;
+  max-width: 880px;
+}
+
+@media (max-width: 700px) {
+  .calc-below-fold {
+    margin-top: 44px;
+  }
+  .calc-answer-summary {
+    padding: 16px 18px;
+    font-size: 0.98rem;
+  }
+  .aip-tier-group {
+    padding: 16px;
+  }
+}
+
+/* Phase 5A: Trust, E-E-A-T & Consumer Silo Hub Layout Helpers */
+.inner-page .hub-hero-single {
+  max-width: 820px;
+}
+.inner-page .hub-hero-single h1 {
+  max-width: 820px;
+}
+.inner-page .hub-hero-single .page-lead {
+  max-width: 720px;
+}
+.reviewer-board-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin: 28px 0 36px;
+}
+.reviewer-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 26px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  scroll-margin-top: 112px;
+}
+.reviewer-card-head {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+}
+.reviewer-portrait {
+  width: 96px;
+  height: 96px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.reviewer-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.reviewer-card-head h2,
+.reviewer-card-head h3 {
+  margin: 0 0 4px;
+  font: 500 1.4rem/1.2 var(--font-display);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.reviewer-role {
+  margin: 0;
+  font: 500 0.85rem/1.45 var(--font-sans);
+  color: var(--brand);
+}
+.reviewer-specialty {
+  margin: 4px 0 0;
+  font: 400 0.82rem/1.5 var(--font-sans);
+  color: var(--text-secondary);
+}
+.reviewer-card p {
+  margin: 0;
+  font: 400 0.92rem/1.7 var(--font-sans);
+  color: var(--text-secondary);
+}
+.reviewer-card-footer {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+.founder-note-card {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  padding: 26px;
+  margin: 24px 0;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.founder-note-card h3 {
+  margin: 0 0 4px;
+  font: 500 1.3rem/1.25 var(--font-display);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.founder-note-card p {
+  margin: 10px 0 0;
+  font: 400 0.92rem/1.7 var(--font-sans);
+  color: var(--text-secondary);
+}
+.order-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 24px 0;
+}
+.order-card {
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.order-card-tag {
+  margin: 0;
+  font: 600 0.75rem/1.3 var(--font-sans);
+  color: var(--brand);
+  letter-spacing: 0.02em;
+}
+.order-card h3 {
+  margin: 0;
+  font: 500 1.2rem/1.3 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.order-card p {
+  margin: 0;
+  font: 400 0.88rem/1.65 var(--font-sans);
+  color: var(--text-secondary);
+}
+.order-card ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+  font: 400 0.86rem/1.55 var(--font-sans);
+  color: var(--ink);
+}
+.unit-callout {
+  padding: 22px 26px;
+  margin: 26px 0;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--brand);
+  border-radius: 12px;
+}
+.unit-callout h3 {
+  margin: 0 0 8px;
+  font: 500 1.15rem/1.3 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.unit-callout p {
+  margin: 0 0 10px;
+  font: 400 0.92rem/1.65 var(--font-sans);
+  color: var(--text-secondary);
+}
+.unit-callout p:last-child,
+.unit-callout ul:last-child {
+  margin-bottom: 0;
+}
+.unit-callout ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font: 400 0.9rem/1.6 var(--font-sans);
+  color: var(--text-secondary);
+}
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 20px 0 12px;
+}
+.guide-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.guide-card:is(:hover, :focus-visible) {
+  border-color: #8b9ca8;
+  background: var(--surface-subtle);
+}
+.guide-card-meta {
+  margin: 0;
+  font: 500 0.76rem/1.3 var(--font-sans);
+  color: var(--brand);
+}
+.guide-card h3 {
+  margin: 0;
+  font: 500 1.2rem/1.32 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.guide-card p {
+  margin: 0;
+  font: 400 0.89rem/1.62 var(--font-sans);
+  color: var(--text-secondary);
+}
+.guide-card-link {
+  margin-top: auto;
+  padding-top: 8px;
+  font: 500 0.86rem/1.4 var(--font-sans);
+  color: var(--brand);
+  text-decoration: underline;
+  text-decoration-color: #3d56684d;
+  text-underline-offset: 4px;
+}
+.readiness-checklist {
+  margin: 22px 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 14px;
+}
+.readiness-checklist li {
+  padding: 18px 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.readiness-checklist strong {
+  display: block;
+  margin-bottom: 4px;
+  font: 500 1rem/1.35 var(--font-display);
+  color: var(--ink);
+}
+.readiness-checklist span {
+  display: block;
+  font: 400 0.9rem/1.65 var(--font-sans);
+  color: var(--text-secondary);
+}
+.hub-answer-summary {
+  margin: 22px 0 0;
+  font: 400 1.02rem/1.75 var(--font-sans);
+  color: var(--ink);
+  max-width: 720px;
+}
+.hub-stack {
+  margin: 34px 0;
+  display: grid;
+  gap: 16px;
+}
+.hub-stack .funnel-lead-card,
+.hub-stack .funnel-partner-section,
+.hub-stack .funnel-inline-cta {
+  margin: 0;
+}
+.trust-workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 24px 0;
+}
+.trust-workflow-card {
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.trust-workflow-card h3 {
+  margin: 0 0 8px;
+  font: 500 1.15rem/1.3 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.trust-workflow-card p {
+  margin: 0;
+  font: 400 0.9rem/1.65 var(--font-sans);
+  color: var(--text-secondary);
+}
+
+@media (max-width: 1000px) {
+  .order-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .reviewer-board-grid,
+  .guide-grid,
+  .trust-workflow-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .reviewer-card,
+  .founder-note-card {
+    padding: 20px;
+  }
+  .reviewer-card-head,
+  .founder-note-card {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .reviewer-portrait {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide-card {
+    transition: none !important;
+  }
+}

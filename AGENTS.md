@@ -27,3 +27,13 @@ Keep AI secrets server-side. Keep the private inbox behind Cloudflare Access and
 ## Verification
 
 For UI changes inspect 390/768/1440/1920 layouts and actual browser interactions when a supported browser is available. Check reduced motion, animation pause, meaningful no-JavaScript content and horizontal overflow. Report unavailable browser/FPS/AI sign-in checks; do not claim them from a server response.
+
+## Content, Funnel & Social Memory Protocol
+
+Before writing a new blog post, landing page, or social media plan (Reels, YouTube Shorts, Stories, Threads), ALWAYS read these three repository files first:
+
+1. `docs/CONTENT_MANIFEST.json` — canonical inventory of published and planned URLs, silos, US primary keywords, funnel goals, partner slots, and linked social videos.
+2. `docs/FUNNEL_MAP.md` — traffic-to-revenue routing rules for `longevity`, `tests`, `care-planning`, and isolated `academic-lab`, plus zero-lost-leads email fallbacks.
+3. `docs/EDITORIAL_RULES.md` — anti-AI-slop rules, American consumer health voice, Answer-First GEO summaries, Information Gain requirements, US conventional units, YMYL medical reviewer attribution, and FTC disclosures.
+
+Never invent URLs, never duplicate existing topics, never fabricate clinical statistics, ORCID/Scholar links, or partner promo codes, and always attach the matching funnel CTA from `docs/FUNNEL_MAP.md`. Update `docs/CONTENT_MANIFEST.json` whenever a page or linked social video is added, moved, or published.

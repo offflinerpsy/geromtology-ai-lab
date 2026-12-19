@@ -1,12 +1,33 @@
 import type { Metadata } from 'next';
+import { socialSameAsUrls } from '../config/socials.ts';
+import { MEDICAL_REVIEWERS, type ReviewerId } from '../config/reviewers.ts';
 
 export const SITE_ORIGIN = 'https://gerontology.app';
-const brand = 'ProAge Atlas';
+const brand = 'Gerontology.app';
+const legacyBrand = 'ProAge Atlas';
 
-// The root template adds the brand to ordinary titles. Avoid repeating it on
-// routes whose editorial title already names the project.
+/**
+ * Returns a clean HTTPS canonical URL on gerontology.app with query parameters
+ * (including ?utm_* tracking parameters) and fragments stripped.
+ */
+export function canonicalUrl(path: string): string {
+  const url = new URL(path, SITE_ORIGIN);
+  url.search = '';
+  url.hash = '';
+  if (url.origin !== SITE_ORIGIN) {
+    return new URL(`${url.pathname}`, SITE_ORIGIN).href;
+  }
+  return url.href;
+}
+
+// The root template appends the brand to ordinary titles. Avoid repeating it on
+// routes whose editorial title already names the brand.
 function documentTitle(title: string): Metadata['title'] {
-  return title.toLowerCase().includes(brand.toLowerCase()) ? { absolute: title } : title;
+  const lower = title.toLowerCase();
+  if (lower.includes(brand.toLowerCase()) || lower.includes(legacyBrand.toLowerCase())) {
+    return { absolute: title };
+  }
+  return title;
 }
 
 export const editorialTitles: Record<string, string> = {
@@ -26,17 +47,176 @@ export const websiteStructuredData = {
   '@type': 'WebSite',
   '@id': `${SITE_ORIGIN}/#website`,
   name: brand,
+  alternateName: legacyBrand,
   url: `${SITE_ORIGIN}/`,
-  description: 'Research software for healthy aging, scientific evidence and study planning.',
-  inLanguage: 'en',
+  description:
+    'Biological age calculator, longevity lab test comparisons, and evidence-based healthy aging guides reviewed by gerontology professors.',
+  inLanguage: 'en-US',
 };
-export function pageMetadata(title: string, description: string, path: string): Metadata {
+
+export const organizationStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${SITE_ORIGIN}/#organization`,
+  name: brand,
+  alternateName: legacyBrand,
+  url: `${SITE_ORIGIN}/`,
+  logo: `${SITE_ORIGIN}/favicon.svg`,
+  description:
+    'Independent US consumer platform for biological age measurement, lab test comparisons, healthy aging guides, and proactive care planning — backed by academic gerontology research.',
+  sameAs: socialSameAsUrls(),
+};
+
+export function medicalWebPageSchema(input: {
+  title: string;
+  description: string;
+  path: string;
+  datePublished?: string;
+  dateModified?: string;
+  reviewerId?: ReviewerId;
+  about?: string;
+}) {
+  const url = canonicalUrl(input.path);
+  const reviewer = input.reviewerId ? MEDICAL_REVIEWERS[input.reviewerId] : undefined;
   return {
-    title: documentTitle(title), description,
-    alternates: { canonical: new URL(path, SITE_ORIGIN).href },
-    openGraph: { type: 'website', siteName: 'ProAge Atlas', title, description,
-      url: new URL(path, SITE_ORIGIN).href,
-      images: [{url: `${SITE_ORIGIN}/images/proage-atlas-share.png`, width: 1200, height: 630, alt: 'ProAge Atlas — research workspace for healthy aging'}] },
-    twitter: {card: 'summary_large_image', title, description, images: [`${SITE_ORIGIN}/images/proage-atlas-share.png`]},
+    '@context': 'https://schema.org',
+    '@type': 'MedicalWebPage',
+    '@id': `${url}#medicalwebpage`,
+    name: input.title,
+    description: input.description,
+    url,
+    inLanguage: 'en-US',
+    mainEntityOfPage: url,
+    isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+    publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+    ...(input.about ? { about: { '@type': 'MedicalCondition', name: input.about } } : {}),
+    ...(input.datePublished ? { datePublished: input.datePublished } : {}),
+    ...(input.dateModified ? { dateModified: input.dateModified, lastReviewed: input.dateModified } : {}),
+    ...(reviewer
+      ? {
+          reviewedBy: {
+            '@type': 'Person',
+            '@id': `${SITE_ORIGIN}${reviewer.profilePath}#person`,
+            name: reviewer.fullName,
+            jobTitle: reviewer.role,
+            url: `${SITE_ORIGIN}${reviewer.profilePath}`,
+            sameAs: reviewer.sameAs,
+          },
+        }
+      : {}),
+  };
+}
+
+export function webApplicationSchema(input: {
+  name: string;
+  description: string;
+  path: string;
+  applicationCategory?: string;
+  operatingSystem?: string;
+}) {
+  const url = canonicalUrl(input.path);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    '@id': `${url}#webapp`,
+    name: input.name,
+    description: input.description,
+    url,
+    applicationCategory: input.applicationCategory ?? 'HealthApplication',
+    operatingSystem: input.operatingSystem ?? 'All',
+    browserRequirements: 'Requires JavaScript for interactive calculation',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+    publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+  };
+}
+
+export function videoObjectSchema(input: {
+  name: string;
+  description: string;
+  embedUrl: string;
+  contentUrl?: string;
+  thumbnailUrl: string;
+  uploadDate: string;
+  duration?: string;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: input.name,
+    description: input.description,
+    embedUrl: input.embedUrl,
+    ...(input.contentUrl ? { contentUrl: input.contentUrl } : {}),
+    thumbnailUrl: input.thumbnailUrl,
+    uploadDate: input.uploadDate,
+    ...(input.duration ? { duration: input.duration } : {}),
+    publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+  };
+}
+
+export function faqPageSchema(items: readonly { question: string; answer: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  };
+}
+
+export function pageMetadata(
+  title: string,
+  description: string,
+  path: string,
+  overrides?: Partial<Metadata>,
+): Metadata {
+  const canonical = canonicalUrl(path);
+  const baseOpenGraph: NonNullable<Metadata['openGraph']> = {
+    type: 'website',
+    siteName: brand,
+    title,
+    description,
+    url: canonical,
+    images: [
+      {
+        url: `${SITE_ORIGIN}/images/proage-atlas-share.png`,
+        width: 1200,
+        height: 630,
+        alt: 'Gerontology.app — biological age calculators, lab test comparisons, and healthy aging guides',
+      },
+    ],
+  };
+  const baseTwitter: NonNullable<Metadata['twitter']> = {
+    card: 'summary_large_image',
+    title,
+    description,
+    images: [`${SITE_ORIGIN}/images/proage-atlas-share.png`],
+  };
+
+  return {
+    title: documentTitle(title),
+    description,
+    ...overrides,
+    alternates: {
+      ...overrides?.alternates,
+      canonical,
+    },
+    openGraph: {
+      ...baseOpenGraph,
+      ...overrides?.openGraph,
+      url: canonical,
+    },
+    twitter: {
+      ...baseTwitter,
+      ...overrides?.twitter,
+    },
   };
 }
