@@ -15,6 +15,7 @@ import "./beui-home-footer.css";
 import "./beui-tests-hub.css";
 import "./beui-hubs-funnel.css";
 import "./beui-articles.css";
+import "./beui-polish.css";
 import { SITE_ORIGIN, organizationStructuredData, websiteStructuredData } from "@/lib/seo";
 
 export const metadata:Metadata={

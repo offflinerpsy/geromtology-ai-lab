@@ -60,7 +60,7 @@ export default function Home() {
             </h2>
             <div className="home-project-cta-col">
               <p>
-                Ask a question -&gt; get PubMed-indexed answers with attached
+                Ask a question → get PubMed-indexed answers with attached
                 sources. Evidence Copilot checks scope, compares published
                 abstracts, and links directly to the studies behind each claim.
               </p>

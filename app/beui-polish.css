@@ -1,0 +1,369 @@
+/* ProAge Atlas · BEUI Micro-Polish Layer
+ * Final optical, materiality, and tactile pass loaded last in app/layout.tsx.
+ * Strictly explicit transition properties (never `transition: all`),
+ * fine-pointer hover guards, and full reduced-motion compliance.
+ */
+
+/* ------------------------------------------------------------------------- */
+/* 1. Ceramic / Porcelain Card Elevation & Specular Top Highlight            */
+/* ------------------------------------------------------------------------- */
+.hub-card,
+.th-option-card,
+.th-compare-card,
+.th-check-card,
+.bp-order-card,
+.bp-marker-card,
+.ha-card,
+.cp-spotlight,
+.cp-spotlight-card,
+.cp-compare-card,
+.cp-checklist-item,
+.start-paths-beui .start-path,
+.funnel-lead-card,
+.funnel-inline-cta,
+.ed-figure,
+.ed-takeaway,
+.article-editorial .article-table-wrap,
+.article-editorial .article-question-cards article,
+.article-editorial .article-limitations-box,
+.inner-page .related-pages a {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 1px 2px rgba(20, 32, 42, 0.04),
+    0 10px 26px -18px rgba(20, 32, 42, 0.14);
+}
+
+/* Preserve state border tints on alert / checked / featured cards */
+.hub-card,
+.th-option-card:not([data-featured="true"]),
+.th-compare-card,
+.th-check-card,
+.bp-order-card:not([data-alert="true"]),
+.bp-marker-card:not([data-checked="true"]),
+.ha-card,
+.cp-spotlight,
+.cp-spotlight-card,
+.cp-compare-card,
+.cp-checklist-item,
+.start-paths-beui .start-path,
+.funnel-lead-card,
+.ed-figure,
+.article-editorial .article-table-wrap,
+.article-editorial .article-question-cards article,
+.article-editorial .article-limitations-box,
+.inner-page .related-pages a {
+  border-color: rgba(32, 40, 46, 0.1);
+}
+
+/* Preserve brand left accent border on editorial callouts */
+.funnel-inline-cta,
+.ed-takeaway {
+  border-top-color: rgba(32, 40, 46, 0.1);
+  border-right-color: rgba(32, 40, 46, 0.1);
+  border-bottom-color: rgba(32, 40, 46, 0.1);
+}
+
+.start-paths-beui .start-path,
+.ha-card,
+.cp-checklist-item,
+.bp-marker-card,
+.inner-page .related-pages a {
+  transition:
+    transform 200ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 200ms ease,
+    box-shadow 220ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .start-paths-beui .start-path:hover,
+  .ha-card:hover,
+  .cp-checklist-item:hover,
+  .bp-marker-card:hover,
+  .inner-page .related-pages a:hover {
+    transform: translateY(-2px);
+    border-color: rgba(61, 86, 104, 0.28);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.92),
+      0 4px 10px -4px rgba(20, 32, 42, 0.08),
+      0 18px 34px -18px rgba(20, 32, 42, 0.18);
+  }
+}
+
+/* ------------------------------------------------------------------------- */
+/* 2. Tactile Buttons with Specular Rim & Contact Shadow                     */
+/* ------------------------------------------------------------------------- */
+.be-btn-primary,
+.funnel-btn-primary,
+.shared-header:not(.header-home) .header-laboratory,
+.shared-header.scrolled .header-laboratory {
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(255, 255, 255, 0) 55%,
+    rgba(0, 0, 0, 0.06) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 2px 6px -1px rgba(20, 32, 42, 0.22),
+    0 1px 2px rgba(20, 32, 42, 0.12);
+}
+
+.shared-header.header-home:not(.scrolled) .header-laboratory {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 2px 8px -2px rgba(10, 20, 16, 0.26);
+}
+
+.be-btn-primary,
+.funnel-btn-primary,
+.be-btn-secondary,
+.funnel-btn-secondary,
+.shared-header .header-laboratory {
+  transition:
+    transform 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 200ms cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 180ms ease;
+}
+
+.be-btn-secondary,
+.funnel-btn-secondary {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(20, 32, 42, 0.05);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .be-btn-primary:hover:not(:disabled),
+  .funnel-btn-primary:not(:disabled):hover,
+  .shared-header:not(.header-home) .header-laboratory:hover,
+  .shared-header.scrolled .header-laboratory:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.26),
+      0 6px 14px -3px rgba(20, 32, 42, 0.26),
+      0 2px 4px rgba(20, 32, 42, 0.14);
+  }
+
+  .be-btn-secondary:hover:not(:disabled),
+  .funnel-btn-secondary:not(:disabled):hover {
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      0 4px 10px -3px rgba(20, 32, 42, 0.1),
+      0 1px 2px rgba(20, 32, 42, 0.06);
+  }
+}
+
+.be-btn-primary:active:not(:disabled),
+.funnel-btn-primary:active:not(:disabled),
+.be-btn-secondary:active:not(:disabled),
+.funnel-btn-secondary:active:not(:disabled),
+.shared-header .header-laboratory:active {
+  transform: scale(0.97);
+}
+
+/* ------------------------------------------------------------------------- */
+/* 3. Hero Quick Decision Strip Frosted Glass Polish                         */
+/* ------------------------------------------------------------------------- */
+.hero-decision-strip {
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 14px 36px rgba(6, 14, 10, 0.28);
+}
+
+.hero-decision-tile,
+.hero-decision-item {
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition:
+    background-color 180ms ease,
+    border-color 200ms ease,
+    box-shadow 220ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.hero-decision-icon {
+  transition:
+    filter 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-decision-tile:hover,
+  .hero-decision-item:hover {
+    border-color: rgba(195, 220, 167, 0.45);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      0 6px 18px -6px rgba(6, 14, 10, 0.32);
+  }
+
+  .hero-decision-tile:hover .hero-decision-icon,
+  .hero-decision-item:hover .hero-decision-icon {
+    filter: brightness(1.14);
+    background: rgba(195, 220, 167, 0.2);
+    border-color: rgba(195, 220, 167, 0.36);
+  }
+}
+
+/* ------------------------------------------------------------------------- */
+/* 4. macOS / iOS-Grade Segmented BeTabs Well                                */
+/* ------------------------------------------------------------------------- */
+.be-tabs,
+.be-tabs-list {
+  background: rgba(32, 40, 46, 0.055);
+  border: 1px solid rgba(32, 40, 46, 0.08);
+  box-shadow: inset 0 1px 2px rgba(20, 32, 42, 0.06);
+}
+
+.be-tabs:not([data-variant="pill"]) .be-tab-pill,
+.be-tabs-list .be-tab-pill {
+  background: #ffffff;
+  border-color: rgba(32, 40, 46, 0.06);
+  box-shadow:
+    0 1px 3px rgba(20, 32, 42, 0.1),
+    0 6px 14px -6px rgba(20, 32, 42, 0.14);
+}
+
+.be-tabs[data-variant="pill"] .be-tab-pill {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 2px 6px -1px rgba(20, 32, 42, 0.22),
+    0 6px 14px -6px rgba(20, 32, 42, 0.18);
+}
+
+/* ------------------------------------------------------------------------- */
+/* 5. Crisp BeAccordion Open-State & Chevron Badge                           */
+/* ------------------------------------------------------------------------- */
+.be-accordion-item[data-open="true"] {
+  border-color: rgba(61, 86, 104, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 4px 12px -4px rgba(20, 32, 42, 0.08),
+    0 16px 32px -18px rgba(20, 32, 42, 0.16);
+}
+
+.be-accordion-chevron {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: rgba(61, 86, 104, 0.08);
+  color: var(--brand);
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.be-accordion-item[data-open="true"] .be-accordion-chevron {
+  background: var(--brand);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 2px 6px -1px rgba(20, 32, 42, 0.22);
+}
+
+/* ------------------------------------------------------------------------- */
+/* 6. Optical Typography & Tabular Numbers                                   */
+/* ------------------------------------------------------------------------- */
+html,
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(61, 86, 104, 0.18);
+  color: #162026;
+}
+
+.th-metric-value,
+.th-price,
+.th-price-main,
+.th-price-sub,
+.bp-conv-output,
+.bp-converter-input,
+.bp-converter-result,
+.article-editorial table td {
+  font-variant-numeric: tabular-nums;
+}
+
+.hub-eyebrow-pill,
+.th-cat-pill {
+  letter-spacing: 0.025em;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 7. Three.js Hero Stage Card Studio Rim                                    */
+/* ------------------------------------------------------------------------- */
+.th-hero-stage-card {
+  border-color: rgba(32, 40, 46, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 14px 36px -22px rgba(20, 32, 42, 0.16);
+}
+
+/* ------------------------------------------------------------------------- */
+/* 8. Mobile Disclosure Inline Flow (<= 640px) & Reduced Motion              */
+/* ------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  .funnel-disclosure-compact,
+  .article-editorial .article-hero-compact .funnel-disclosure-compact {
+    display: block;
+    white-space: normal;
+    line-height: 1.55;
+    max-width: 100%;
+  }
+
+  .funnel-disclosure-compact a,
+  .article-editorial .article-hero-compact .funnel-disclosure-compact a {
+    display: inline;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .start-paths-beui .start-path,
+  .ha-card,
+  .cp-checklist-item,
+  .bp-marker-card,
+  .inner-page .related-pages a,
+  .be-btn-primary,
+  .funnel-btn-primary,
+  .be-btn-secondary,
+  .funnel-btn-secondary,
+  .shared-header .header-laboratory,
+  .hero-decision-tile,
+  .hero-decision-item,
+  .hero-decision-icon,
+  .be-accordion-chevron {
+    transition: none;
+  }
+
+  .start-paths-beui .start-path:hover,
+  .ha-card:hover,
+  .cp-checklist-item:hover,
+  .bp-marker-card:hover,
+  .inner-page .related-pages a:hover,
+  .be-btn-primary:hover:not(:disabled),
+  .funnel-btn-primary:not(:disabled):hover,
+  .shared-header .header-laboratory:hover,
+  .be-btn-secondary:hover:not(:disabled),
+  .funnel-btn-secondary:not(:disabled):hover,
+  .be-btn-primary:active:not(:disabled),
+  .funnel-btn-primary:active:not(:disabled),
+  .be-btn-secondary:active:not(:disabled),
+  .funnel-btn-secondary:active:not(:disabled),
+  .shared-header .header-laboratory:active {
+    transform: none;
+  }
+}
