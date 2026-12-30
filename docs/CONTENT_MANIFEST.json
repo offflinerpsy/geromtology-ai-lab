@@ -1,8 +1,8 @@
 {
-  "last_updated": "2026-12-20",
+  "last_updated": "2026-12-31",
   "market": "US",
-  "published_routes": 67,
-  "total_pages": 67,
+  "published_routes": 68,
+  "total_pages": 68,
   "pages": [
     {
       "url": "/",
@@ -237,6 +237,16 @@
           "url": "https://www.instagram.com/gerontology.app/reel/DhELaNKxEp5/"
         }
       ],
+      "status": "published"
+    },
+    {
+      "url": "/articles/grip-strength-test",
+      "type": "article",
+      "silo": "longevity",
+      "primary_keyword_us": "grip strength test",
+      "funnel_goal": "muscle_function_checkin + phenoage_calculator",
+      "partner_slot": null,
+      "linked_social_videos": [],
       "status": "published"
     },
     {

@@ -67,8 +67,8 @@ Every consumer blog post or guide MUST include **at least two** high-signal elem
 
 Every consumer health, lab test, supplement, or care-planning page must display:
 
-- `<MedicalReviewerBadge />` referencing verified academic reviewers in `config/reviewers.ts` (`Prof. Andrei Ilnitski, MD, PhD` or `Prof. Kiryl Prashchayeu, MD, PhD`), linking to `/medical-review-board/`.
-- A visible **Last Updated** date matching actual substantive review.
+- A visible **Last Updated** date matching the latest substantive editorial change.
+- Named physician attribution is optional. Use `<MedicalReviewerBadge />` and `reviewedBy` only for a verified, attributable review of the exact page. Leave those fields and `lastReviewed` out without documented details. Never use a default reviewer, infer a review date, or insert an unverified notice about review status.
 - A clear **Medical Disclaimer** noting that tools and articles provide educational information, not medical diagnosis or treatment.
 - Source links to primary peer-reviewed papers (PMID/DOI), official guidelines, or validated instruments.
 

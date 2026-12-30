@@ -822,6 +822,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ed-reading-progress {
+    display: none;
+  }
+
   .article-editorial .article-nav > nav > a,
   .article-editorial .article-section p a,
   .article-editorial .article-section li a,

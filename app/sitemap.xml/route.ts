@@ -2,7 +2,10 @@ import { SITE_ORIGIN } from '@/lib/seo';
 import { pages } from '@/lib/site-content';
 import { healthCheckIns } from '@/lib/health-checkins';
 
-const LAST_MODIFIED = '2026-12-20';
+const updated = new Set([
+  '/', '/healthy-aging', '/articles/strength-training-after-80',
+  '/articles/grip-strength-test', '/editorial-policy', '/medical-review-board',
+]);
 
 export const publicPaths = [...new Set([
   '/',
@@ -28,6 +31,7 @@ export const publicPaths = [...new Set([
   '/articles/phenoage-biological-age',
   '/articles/creatine-after-60',
   '/articles/nmn-nad-human-trial',
+  '/articles/grip-strength-test',
   '/articles/strength-training-after-80',
   '/articles/rapamycin-muscle-strength-human-trial',
   '/articles/partial-reprogramming-memory-mice',
@@ -48,7 +52,7 @@ export const publicPaths = [...new Set([
 
 export function GET() {
   return new Response(
-    `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${publicPaths.map((path) => `<url><loc>${SITE_ORIGIN}${path}</loc><lastmod>${LAST_MODIFIED}</lastmod></url>`).join('')}</urlset>`,
+    `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${publicPaths.map((path) => `<url><loc>${SITE_ORIGIN}${path}</loc><lastmod>${updated.has(path) ? '2026-12-31' : '2026-12-20'}</lastmod></url>`).join('')}</urlset>`,
     { headers: { 'Content-Type': 'application/xml; charset=utf-8' } },
   );
 }

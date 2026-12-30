@@ -1,0 +1,105 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 1fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+}
+
+.byline, .short details, .motion figcaption {
+  color: #4a5c67;
+  font-size: .93rem;
+  line-height: 1.5;
+  margin-top: 14px;
+}
+
+.byline time { white-space: nowrap; }
+
+.actions {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.actions .action, .check .action {
+  display: inline-block;
+  padding: 14px 21px;
+  line-height: 1.35;
+  color: #fff;
+  background: #173d53;
+  border-radius: 28px;
+  text-decoration: none;
+  text-align: center;
+  text-wrap: balance;
+  font-weight: 600;
+}
+
+.short {
+  width: min(100%, 320px, 37vh);
+  margin-inline: auto;
+  scroll-margin-top: 100px;
+}
+
+.short video, .motion video, .groceries img {
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  display: block;
+}
+
+.short video { aspect-ratio: 9 / 16; }
+.short summary { cursor: pointer; text-align: center; }
+.short details p { margin-top: 1em; }
+
+.motion, .groceries {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  margin: 26px 0;
+}
+
+.motion figcaption { margin: 0; font-size: 1.1rem; }
+.motion video, .groceries img { aspect-ratio: 1; max-width: 310px; }
+.groceries img { justify-self: end; }
+.groceries blockquote p, .check blockquote {
+  font: italic clamp(1.65rem, 2.25vw, 2.1rem)/1.22 var(--font-editorial, Georgia), serif;
+  margin: 0 0 20px;
+  color: var(--ink);
+}
+
+.note, .check {
+  background: #e8eeec;
+  border-radius: 16px;
+  margin: 28px 0;
+  padding: clamp(20px, 3vw, 32px);
+}
+
+.note.note h3 { margin-top: 0; }
+.note ul { margin-bottom: 16px; }
+.comparison { margin: 22px 0; }
+.comparison table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.comparison th, .comparison td {
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  padding: 14px 12px 14px 0;
+  border-bottom: 1px solid #cbd3d6;
+}
+.comparison th { border-top: 2px solid var(--ink); }
+.comparison tr > :first-child { width: 44%; font-weight: 600; }
+.comparison tr > :last-child { padding-right: 0; }
+.disclaimer.disclaimer { padding-top: 25px; }
+@media (max-width: 760px) {
+  .hero, .motion, .groceries { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .motion video, .groceries img { justify-self: center; max-width: 270px; }
+  .comparison table { font-size: .94rem; }
+  .short { width: min(100%, 302px); }
+}
+@media print {
+  .short, .motion, .actions { display: none; }
+  .hero { display: block; }
+  .note, .comparison { break-inside: avoid; }
+}

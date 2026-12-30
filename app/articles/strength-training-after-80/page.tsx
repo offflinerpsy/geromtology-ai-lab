@@ -437,6 +437,12 @@ export default function StrengthTrainingAfter80ArticlePage() {
               />
 
               <p>
+                Is a familiar task like opening a jar getting harder? Our{' '}
+                <Link className="text-link" href="/articles/grip-strength-test">grip strength test guide</Link>{' '}
+                explains what a dynamometer measures and how to compare readings from two visits.
+              </p>
+
+              <p>
                 To reflect on everyday strength, stair climbing, and fall history before speaking with a clinician, try our private in-browser{' '}
                 <Link className="text-link" href="/tools/check-ins/muscle-function">
                   SARC-F muscle function check-in

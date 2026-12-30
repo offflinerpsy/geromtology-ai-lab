@@ -2,7 +2,7 @@ import { SITE_ORIGIN } from '@/lib/seo';
 
 const llmsTxt = `# ProAge Atlas (gerontology.app)
 
-> Evidence-based US biological age tools, clinical lab test comparisons, healthy aging reviews, and proactive care planning guides. Every consumer health guide cites primary PubMed-indexed peer-reviewed literature, distinguishes human randomized trials from observational cohorts and animal studies, defaults to US conventional lab units, and is reviewed by academic gerontology professors (Prof. Andrei Ilnitski, MD, PhD and Prof. Kiryl Prashchayeu, MD, PhD) from the Open Institute of Age and Aging. Content is educational only and does not constitute medical diagnosis or treatment advice.
+> US guides to biological age, lab tests, healthy aging and planning for care. Articles link to primary research and explain how each study applies to people. The content is educational and cannot diagnose a condition or prescribe treatment.
 
 ## Interactive Tools
 
@@ -34,6 +34,7 @@ const llmsTxt = `# ProAge Atlas (gerontology.app)
 - [Biological Age: What Can PhenoAge Really Tell You?](${SITE_ORIGIN}/articles/phenoage-biological-age): Explains the 9 routine blood markers in clinical PhenoAge, NHANES validation, and differences from 513-CpG DNAm PhenoAge (PMID 29676998).
 - [Creatine After 60: Does It Help Build Muscle?](${SITE_ORIGIN}/articles/creatine-after-60): Meta-analytic review of creatine paired with resistance training in older adults, dosing (3–5 g/day), and benign serum creatinine effects on lab panels (PMID 29138605, PMID 24576864, PMID 33557850).
 - [NMN and NAD+: What Did the Human Trial Actually Show?](${SITE_ORIGIN}/articles/nmn-nad-human-trial): Reviews human RCTs on oral nicotinamide mononucleotide blood NAD+ increases, muscle insulin sensitivity, walking distance, and biomarker-vs-lifespan gaps (PMID 35479740, PMID 33888596, PMID 36482258).
+- [Is opening a jar a grip strength test?](${SITE_ORIGIN}/articles/grip-strength-test) — Watch Sunday Jam and learn how to interpret a hand dynamometer reading, compare like-for-like results and use the SARC-F questionnaire.
 - [Strength Training After 80: Is It Too Late to Get Stronger?](${SITE_ORIGIN}/articles/strength-training-after-80): Covers the Fiatarone 1994 NEJM trial in frail octogenarians, a 22-RCT meta-analysis in adults 75+/80+, and ICFSR exercise guidelines (PMID 8190152, PMID 32740889, PMID 34409961, PMID 2342214).
 - [Rapamycin and Muscle Strength: What Did the Human Trial Find?](${SITE_ORIGIN}/articles/rapamycin-muscle-strength-human-trial): Analyzes the 13-week RAPA-EX-01 trial of weekly sirolimus 6 mg plus exercise alongside earlier pilot, TORC1 immune, and PEARL trials (PMID 41985884, PMID 29408453, PMID 29997249, PMID 40188830).
 - [Partial Reprogramming and Memory: What Happened in Mice?](${SITE_ORIGIN}/articles/partial-reprogramming-memory-mice): Reviews the 2026 Neuron study on OSK reprogramming in mouse engram neurons alongside foundational OSKM/OSK mouse milestones and human translation limits (PMID 41672073, PMID 27984723, PMID 33268865, PMID 37118377).

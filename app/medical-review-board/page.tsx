@@ -80,7 +80,7 @@ export default function MedicalReviewBoardPage() {
           <div className="hub-hero-single">
             <h1>Medical review board and scientific oversight</h1>
             <p className="hub-answer-summary">
-              ProAge Atlas consumer health guides and comparison pages are reviewed for scientific accuracy against primary peer-reviewed literature by academic gerontology physicians affiliated with the Open Institute of Age and Aging (OIAA). Their institutional credentials remain distinct from software engineering leadership and from any commercial partner relationship.
+              Academic gerontology physicians affiliated with the Open Institute of Age and Aging (OIAA) provide scientific oversight for ProAge Atlas. Their work includes checking consumer guides and comparisons against primary research. Their institutional credentials remain distinct from software engineering leadership and from any commercial partner relationship.
             </p>
           </div>
         </div>
@@ -110,7 +110,7 @@ export default function MedicalReviewBoardPage() {
             <section id="reviewers" className="article-section">
               <h2>Academic reviewers</h2>
               <p>
-                Every US consumer guide on biomarkers, longevity testing, supplements, and care planning names its assigned reviewer and last substantive update date. Institutional roles below reflect publicly documented Open Institute of Age and Aging appointments and do not imply startup employment, equity, or commercial endorsement.
+                Consumer guides show the date of their latest substantive update. Individual guides may also credit a physician for a documented review. Institutional roles below reflect publicly documented Open Institute of Age and Aging appointments and do not imply startup employment, equity, or commercial endorsement.
               </p>
 
               <div className="reviewer-board-grid">

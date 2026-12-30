@@ -78,8 +78,10 @@ export default function Home() {
           <ResearchFlow />
           <div className="home-project-bottom">
             <p>
-              Every consumer guide and calculator links to published primary
-              literature and is reviewed by academic gerontologists.
+              See how we use research to answer an everyday question.{" "}
+              <Link href="/articles/grip-strength-test" style={{ textDecoration: "underline", textUnderlineOffset: "0.2em" }}>
+                Is opening a jar a grip strength test?
+              </Link>
             </p>
             <div className="home-project-links">
               <Link className="text-link" href="/medical-review-board">

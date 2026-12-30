@@ -1,19 +1,14 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
+import { motion, useScroll, useSpring } from "motion/react";
 
 export default function ArticleReadingProgress() {
-  const prefersReducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 220,
     damping: 32,
     restDelta: 0.001,
   });
-
-  if (prefersReducedMotion) {
-    return null;
-  }
 
   return (
     <motion.div

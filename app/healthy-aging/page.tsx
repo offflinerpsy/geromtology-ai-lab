@@ -120,6 +120,16 @@ const guides: readonly HealthyAgingGuide[] = [
     imageAlt: 'Illustration of oxygen delivery from blood vessels into muscle cells during aerobic fitness',
   },
   {
+    href: '/articles/grip-strength-test',
+    category: 'muscle-strength',
+    categoryLabel: 'Muscle & Strength',
+    meta: 'Film & guide',
+    title: 'Is opening a jar a grip strength test?',
+    summary: 'Watch Sunday Jam, compare two grip readings and learn which everyday changes are worth discussing with a doctor.',
+    image: '/media/grip/grip-strength-test.jpg',
+    imageAlt: 'A father and daughter exchange a glance over a jam jar at breakfast.',
+  },
+  {
     href: '/articles/creatine-after-60',
     category: 'muscle-strength',
     categoryLabel: 'Muscle & Strength',

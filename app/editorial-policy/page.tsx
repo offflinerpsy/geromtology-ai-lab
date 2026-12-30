@@ -8,7 +8,6 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
-import { MEDICAL_REVIEWERS } from '@/config/reviewers';
 import { medicalWebPageSchema, pageMetadata } from '@/lib/seo';
 
 const path = '/editorial-policy';
@@ -210,15 +209,9 @@ export default function EditorialPolicyPage() {
               <h2>Correction &amp; update policy</h2>
               <div className="article-limitations-box">
                 <p>
-                  Health research and US consumer lab pricing change frequently. Every substantive consumer guide displays a <strong>Last Updated</strong> date reviewed alongside{' '}
-                  <Link className="text-link" href="/medical-review-board">
-                    {MEDICAL_REVIEWERS['andrei-ilnitski'].fullName}
-                  </Link>{' '}
-                  or{' '}
-                  <Link className="text-link" href="/medical-review-board#kiryl-prashchayeu">
-                    {MEDICAL_REVIEWERS['kiryl-prashchayeu'].fullName}
-                  </Link>
-                  .
+                  Health research and US lab prices change. Each guide shows its most recent substantive update.
+                  When a guide credits a physician, the name links to our{' '}
+                  <Link className="text-link" href="/medical-review-board">medical review board</Link>.
                 </p>
                 <ul className="editorial-points">
                   <li>
