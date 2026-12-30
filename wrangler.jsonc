@@ -2,7 +2,7 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "proage-atlas",
   "account_id": "0609100baf768271ea2811c9a9ee2b16",
-  "main": "vinext/server/fetch-handler",
+  "main": "worker.ts",
   "compatibility_date": "2026-10-11",
   "compatibility_flags": [
     "nodejs_compat"
@@ -24,7 +24,12 @@
     "enabled": true
   },
   "assets": {
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/media/grip/sunday-jam.mp4",
+      "/media/grip/sunday-jam-mobile.mp4",
+      "/media/grip/squeeze-and-turn.mp4"
+    ]
   },
   "d1_databases": [
     {
