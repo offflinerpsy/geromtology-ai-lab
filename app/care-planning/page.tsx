@@ -1,3 +1,4 @@
+import GuideShelf from '@/components/hubs/GuideShelf';
 import type { Metadata } from 'next';
 import Link from '@/components/site/research-link';
 import EmailLeadMagnet from '@/components/funnel/EmailLeadMagnet';
@@ -7,6 +8,8 @@ import type { CareFormatItem, ReadinessChecklistItem } from '@/components/hubs/C
 import CarePlanningInteractive from '@/components/hubs/CarePlanningInteractive';
 import { getActivePartnersBySlot } from '@/config/partners';
 import { faqPageSchema, medicalWebPageSchema, pageMetadata } from '@/lib/seo';
+
+export const dynamic = 'force-dynamic';
 
 const path = '/care-planning';
 const title = 'Aging in Place Checklist by Room (Printable)';
@@ -195,6 +198,8 @@ export default function CarePlanningHubPage() {
         readinessChecklist={readinessChecklist}
         lastUpdated="December 31, 2026"
       />
+
+      <GuideShelf silo="care-planning" />
 
       <section className="cp-bottom-section" aria-label="Planning checklist and partners">
         <div className="hub-shell cp-shell">

@@ -1,3 +1,4 @@
+import GuideShelf from '@/components/hubs/GuideShelf';
 import type { Metadata } from 'next';
 import Link from '@/components/site/research-link';
 import {
@@ -16,6 +17,8 @@ import { BeScrollReveal } from '@/components/motion/BeScrollReveal';
 import TestsHubInteractive from '@/components/hubs/TestsHubInteractive';
 import { getActivePartnersBySlot } from '@/config/partners';
 import { faqPageSchema, medicalWebPageSchema, pageMetadata } from '@/lib/seo';
+
+export const dynamic = 'force-dynamic';
 
 const path = '/tests';
 const title = 'Best Longevity Blood Test & Biological Age Tests (2026 US Guide)';
@@ -116,6 +119,8 @@ export default function TestsHubPage() {
       <TestsHubInteractive breadcrumb={breadcrumb} />
 
       {/* Consolidated Next-Step Section: NO stacked redundant fallback boxes */}
+      <GuideShelf silo="tests" />
+
       <section className="th-section th-section-divider" aria-label="Next steps">
         <div className="hub-shell">
           <BeScrollReveal>

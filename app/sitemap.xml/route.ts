@@ -1,3 +1,4 @@
+import { guidePaths } from '@/lib/guide-calendar';
 import { SITE_ORIGIN } from '@/lib/seo';
 import { pages } from '@/lib/site-content';
 import { healthCheckIns } from '@/lib/health-checkins';
@@ -52,9 +53,19 @@ export const publicPaths = [...new Set([
   ...healthCheckIns.map((check) => '/tools/check-ins/' + check.slug),
 ])];
 
+export const dynamic = 'force-dynamic';
+
 export function GET() {
+  const { paths, hubDates } = guidePaths();
+  const base = publicPaths.map(path => ({
+    path,
+    date: hubDates.get(path) ?? (updated.has(path) ? '2026-12-31' : '2026-12-20'),
+  }));
+  const entries = [...base, ...paths].map(({path, date}) =>
+    `<url><loc>${SITE_ORIGIN}${path}</loc><lastmod>${date}</lastmod></url>`
+  );
   return new Response(
-    `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${publicPaths.map((path) => `<url><loc>${SITE_ORIGIN}${path}</loc><lastmod>${updated.has(path) ? '2026-12-31' : '2026-12-20'}</lastmod></url>`).join('')}</urlset>`,
-    { headers: { 'Content-Type': 'application/xml; charset=utf-8' } },
+    `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${entries.join('')}</urlset>`,
+    { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'no-cache' } },
   );
 }

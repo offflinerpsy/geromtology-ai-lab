@@ -7,3 +7,10 @@ export const contactEnquiries = sqliteTable('contact_enquiries', {
 export const contactRateLimits = sqliteTable('contact_rate_limits', {
   key: text('key').primaryKey(), count: integer('count').notNull(), expiresAt: integer('expires_at').notNull(),
 }, (table) => [index('contact_rate_limits_expiry_idx').on(table.expiresAt)]);
+
+// Append-only editorial releases. Never join reader content with enquiries.
+export const guideEditions = sqliteTable('guide_editions', {
+  edition: text('edition').primaryKey(),
+  article: text('article').notNull(),
+  jpeg: text('jpeg').notNull(),
+});

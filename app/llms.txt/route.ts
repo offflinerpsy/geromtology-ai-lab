@@ -1,3 +1,4 @@
+import { publishedGuides } from '@/lib/guide-calendar';
 import { SITE_ORIGIN } from '@/lib/seo';
 
 const llmsTxt = `# ProAge Atlas (gerontology.app)
@@ -61,11 +62,17 @@ const llmsTxt = `# ProAge Atlas (gerontology.app)
 - [Sitemap](${SITE_ORIGIN}/sitemap.xml): Complete XML sitemap of published gerontology.app URLs.
 `;
 
+export const dynamic = 'force-dynamic';
+
 export function GET() {
-  return new Response(llmsTxt, {
+  const guides = publishedGuides().map(({title, slug}) =>
+    `- [${title}](${SITE_ORIGIN}/articles/${slug})`
+  );
+  const appendix = guides.length ? '\n## Practical guides\n\n' + guides.join('\n') + '\n' : '';
+  return new Response(llmsTxt + appendix, {
     headers: {
       'Content-Type': 'text/plain; charset=utf-8',
-      'Cache-Control': 'public, max-age=3600, s-maxage=86400',
+      'Cache-Control': 'no-cache',
     },
   });
 }

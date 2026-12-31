@@ -1,0 +1,40 @@
+import { hubs, publishedGuides, type Silo } from '@/lib/guide-calendar';
+import styles from './GuideShelf.module.css';
+
+export default function GuideShelf({ silo }: { silo: Silo }) {
+  const articles = publishedGuides().filter(g => g.silo === silo)
+    .sort((a, b) => b.publishAt.localeCompare(a.publishAt));
+  if (!articles.length) return null;
+  const latest = articles.slice(0, 3);
+  const older = articles.slice(latest.length);
+  const topics = [...new Set(older.map(item => item.category))].sort();
+  return (
+    <section id="practical-guides" aria-labelledby="guides-heading" className={styles.shelf}>
+      <div className="container">
+        <h2 id="guides-heading">{hubs[silo].heading}</h2>
+        <div className={styles.latest}>
+          {latest.map(guide => (
+            <a key={guide.slug} href={'/articles/' + guide.slug}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={guide.image} width={guide.width} height={guide.height} alt="" loading="lazy" />
+              <div>
+                <small>{guide.category}</small>
+                <h3>{guide.title}</h3>
+              </div>
+            </a>
+          ))}
+        </div>
+        {topics.map(topic => (
+          <details key={topic} open={older.length <= 12}>
+            <summary>More on {topic.toLowerCase()}</summary>
+            <ul>
+              {older.filter(item => item.category === topic).map(guide => (
+                <li key={guide.slug}><a href={'/articles/' + guide.slug}>{guide.title}</a></li>
+              ))}
+            </ul>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,26 @@
+.shelf {
+  padding-block: clamp(36px,5vw,80px);
+  background: var(--paper);
+  color: var(--ink);
+  scroll-margin-top: 100px;
+  border-block: 1px solid var(--line);
+}
+.shelf h2 {font:550 clamp(1.9rem,3.2vw,3rem)/1.12 var(--font-display); letter-spacing:-.045em; margin:0 0 32px}
+.latest {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px; margin-bottom:24px}
+.latest a:only-child {grid-column:1/-1; display:grid; grid-template-columns: minmax(210px,32%) 1fr; align-items:center; gap:5%}
+.latest img {display:block; width:100%; height:auto; border-radius:16px}
+.latest small {display:block; color:#485e68; margin-block:18px 6px; font-size:.96rem}
+.latest h3 {font:550 clamp(1.2rem,1.65vw,1.55rem)/1.28 var(--font-display); letter-spacing:-.025em; margin:0; max-width:34ch}
+.shelf details {border-top:1px solid var(--line)}
+.shelf summary {padding-block:18px; font:600 1.08rem/1.4 var(--font-display); cursor:pointer}
+.shelf ul {margin:0 0 24px; list-style:none; padding:0; display:grid; gap:4px 5%; grid-template-columns:1fr 1fr}
+.shelf li a {display:block; padding-block:10px; line-height:1.55}
+.shelf a:is(:hover,:focus-visible) :is(h3), .shelf li a:is(:hover,:focus-visible) {text-decoration:underline; text-underline-offset:4px}
+.shelf :is(summary,a):focus-visible {outline:2px solid #29566d; outline-offset:4px}
+@media(max-width:800px) {
+  .latest, .shelf ul {grid-template-columns:1fr}
+  .latest a, .latest a:only-child {display:grid; grid-template-columns:30% 1fr; gap:5%; align-items:start}
+  .latest small {margin-top:0; font-size:.9rem}
+  .latest h3 {font-size:1.1rem}
+  .latest img {border-radius:10px}
+}

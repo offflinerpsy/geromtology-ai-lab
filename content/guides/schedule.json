@@ -1,0 +1,2535 @@
+[
+  {
+    "id": "D01S01",
+    "slug": "high-protein-breakfast",
+    "publishAt": "2026-12-31T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Food",
+    "topic": "Protein through the day",
+    "title": "High protein breakfast ideas for small and hearty appetites",
+    "related": [
+      "D02S06",
+      "D06S01"
+    ],
+    "image": "/images/guides/high-protein-breakfast-48da2a8e16e5.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D01S01-dca7c3002b52c16b7d1c"
+  },
+  {
+    "id": "D01S02",
+    "slug": "how-many-steps-in-a-mile",
+    "publishAt": "2026-12-31T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Movement",
+    "topic": "Walking pace and distance",
+    "title": "How many steps in a mile? Find your own walking number",
+    "related": [
+      "D13S02",
+      "D01S07"
+    ],
+    "image": "/images/guides/how-many-steps-in-a-mile-090ff4d735f2.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D01S02-ed16dfad259932f6535c"
+  },
+  {
+    "id": "D01S03",
+    "slug": "age-spots-on-hands",
+    "publishAt": "2026-12-31T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Skin",
+    "topic": "Sun exposure and everyday skin care",
+    "title": "Age spots on hands and the one spot worth a closer look",
+    "related": [
+      "D04S03",
+      "D01S08"
+    ],
+    "image": "/images/guides/age-spots-on-hands-3cde40b326d2.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D01S03-921a9418001fed965773"
+  },
+  {
+    "id": "D01S04",
+    "slug": "grapefruit-and-medications",
+    "publishAt": "2026-12-31T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Medicines",
+    "topic": "Medication safety",
+    "title": "Grapefruit and medications: Which labels should you check?",
+    "related": [
+      "D02S04",
+      "D01S09"
+    ],
+    "image": "/images/guides/grapefruit-and-medications-d4b0b004636c.jpg",
+    "width": 1536,
+    "height": 1024,
+    "edition": "r150-D01S04-81474659927c9a8da9c3"
+  },
+  {
+    "id": "D01S05",
+    "slug": "waking-up-at-3-am",
+    "publishAt": "2026-12-31T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Sleep & mind",
+    "topic": "Waking in the night",
+    "title": "Why do I wake up at 3 a.m. and struggle to fall asleep?",
+    "related": [
+      "D12S05",
+      "D01S10"
+    ],
+    "image": "/images/guides/waking-up-at-3-am-64047efe5f91.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D01S05-16aa71e41eb3557b54a0"
+  },
+  {
+    "id": "D01S06",
+    "slug": "collagen-supplements-and-wrinkles",
+    "publishAt": "2026-12-31T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Nutrition",
+    "topic": "Skin hydration",
+    "title": "Do collagen supplements work for aging skin?",
+    "related": [
+      "D03S03",
+      "D01S03"
+    ],
+    "image": "/images/guides/collagen-supplements-and-wrinkles-d367e97dd669.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D01S06-32edff96815ca0d61867"
+  },
+  {
+    "id": "D01S07",
+    "slug": "knee-pain-going-down-stairs",
+    "publishAt": "2026-12-31T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Joints & bone",
+    "topic": "Knees and stairs",
+    "title": "Knee pain going down stairs and what to notice on the way up",
+    "related": [
+      "D07S07",
+      "D01S02"
+    ],
+    "image": "/images/guides/knee-pain-going-down-stairs-908910d45524.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D01S07-5e464a268bb8f7246171"
+  },
+  {
+    "id": "D01S08",
+    "slug": "ridges-in-fingernails",
+    "publishAt": "2026-12-31T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Everyday changes",
+    "topic": "Nails and hair",
+    "title": "Ridges in fingernails and what their direction can tell you",
+    "related": [
+      "D10S08",
+      "D01S03"
+    ],
+    "image": "/images/guides/ridges-in-fingernails-96ce24483b3f.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D01S08-849a3884591398a2f792"
+  },
+  {
+    "id": "D01S09",
+    "slug": "how-to-measure-blood-pressure-at-home",
+    "publishAt": "2026-12-31T10:00:00-05:00",
+    "silo": "tests",
+    "category": "Tests & prevention",
+    "topic": "Blood pressure and everyday choices",
+    "title": "How to measure blood pressure at home, one pair at a time",
+    "related": [
+      "D12S06",
+      "D01S04"
+    ],
+    "image": "/images/guides/how-to-measure-blood-pressure-at-home-f3f37b3e9c43.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D01S09-014c1a6eacce6a34c38a"
+  },
+  {
+    "id": "D01S10",
+    "slug": "caregiver-burnout",
+    "publishAt": "2026-12-31T10:00:00-05:00",
+    "silo": "care-planning",
+    "category": "Daily life",
+    "topic": "Help at home",
+    "title": "Caregiver burnout: How to ask for the right kind of relief",
+    "related": [
+      "D05S10",
+      "D01S05"
+    ],
+    "image": "/images/guides/caregiver-burnout-b3a1ee6f3d72.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D01S10-4ee258a55a478a2a1cc8"
+  },
+  {
+    "id": "D02S01",
+    "slug": "foods-high-in-potassium",
+    "publishAt": "2027-01-01T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Food",
+    "topic": "Blood pressure and everyday choices",
+    "title": "Foods high in potassium beyond bananas",
+    "related": [
+      "D07S04",
+      "D01S09"
+    ],
+    "image": "/images/guides/foods-high-in-potassium-50951b67d01f.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D02S01-61aa5f17abf17724796b"
+  },
+  {
+    "id": "D02S02",
+    "slug": "balance-exercises-for-seniors",
+    "publishAt": "2027-01-01T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Movement",
+    "topic": "Balance and staying independent",
+    "title": "Balance exercises for seniors who want a steady place to start",
+    "related": [
+      "D12S02",
+      "D01S07"
+    ],
+    "image": "/images/guides/balance-exercises-for-seniors-912717830e22.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D02S02-e57162d6d0a49d7a89a1"
+  },
+  {
+    "id": "D02S03",
+    "slug": "layers-of-the-skin",
+    "publishAt": "2027-01-01T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Skin",
+    "topic": "Skin hydration",
+    "title": "Layers of the skin and what each one does as you age",
+    "related": [
+      "D05S03",
+      "D01S06"
+    ],
+    "image": "/images/guides/layers-of-the-skin-984a4aaed5ab.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D02S03-e1a22a90e142d7ce0256"
+  },
+  {
+    "id": "D02S04",
+    "slug": "statins-and-muscle-pain",
+    "publishAt": "2027-01-01T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Medicines",
+    "topic": "Medication safety",
+    "title": "Statins and muscle pain: What belongs in the first call?",
+    "related": [
+      "D11S04",
+      "D01S04"
+    ],
+    "image": "/images/guides/statins-and-muscle-pain-429568cc8ff5.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D02S04-6833471ca77091d47353"
+  },
+  {
+    "id": "D02S05",
+    "slug": "how-long-should-a-nap-be",
+    "publishAt": "2027-01-01T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Sleep & mind",
+    "topic": "Waking in the night",
+    "title": "How long should a nap be if you need to wake up sharp?",
+    "related": [
+      "D13S05",
+      "D01S05"
+    ],
+    "image": "/images/guides/how-long-should-a-nap-be-c49ae3532ba0.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D02S05-95477fb36a14bc312120"
+  },
+  {
+    "id": "D02S06",
+    "slug": "how-much-protein-do-i-need",
+    "publishAt": "2027-01-01T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Nutrition",
+    "topic": "Protein through the day",
+    "title": "How much protein do I need a day as I get older?",
+    "related": [
+      "D07S06",
+      "D01S01"
+    ],
+    "image": "/images/guides/how-much-protein-do-i-need-b79a79062a1a.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D02S06-61bdf0820b0a17bd9f17"
+  },
+  {
+    "id": "D02S07",
+    "slug": "arthritis-in-hands",
+    "publishAt": "2027-01-01T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Joints & bone",
+    "topic": "Hands and fingers",
+    "title": "Arthritis in hands and the clues in a stiff morning",
+    "related": [
+      "D15S07",
+      "D01S08"
+    ],
+    "image": "/images/guides/arthritis-in-hands-b7b7c3719261.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D02S07-e3936d2c395166db10d0"
+  },
+  {
+    "id": "D02S08",
+    "slug": "dark-circles-under-eyes",
+    "publishAt": "2027-01-01T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Everyday changes",
+    "topic": "Vision",
+    "title": "Why dark circles under your eyes persist after a good night’s sleep",
+    "related": [
+      "D04S08",
+      "D01S03"
+    ],
+    "image": "/images/guides/dark-circles-under-eyes-5639bf66c538.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D02S08-5b9a60def6e1ad937a27"
+  },
+  {
+    "id": "D02S09",
+    "slug": "what-is-a-cbc-blood-test",
+    "publishAt": "2027-01-01T10:00:00-05:00",
+    "silo": "tests",
+    "category": "Tests & prevention",
+    "topic": "Blood count and iron",
+    "title": "What is a CBC blood test? How to read the main rows",
+    "related": [
+      "D07S09",
+      "D01S09"
+    ],
+    "image": "/images/guides/what-is-a-cbc-blood-test-5a02f719ef3d.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D02S09-0e10380591fd3a78a008"
+  },
+  {
+    "id": "D02S10",
+    "slug": "how-to-use-a-cane",
+    "publishAt": "2027-01-01T10:00:00-05:00",
+    "silo": "care-planning",
+    "category": "Daily life",
+    "topic": "Knees and stairs",
+    "title": "How to use a cane on level ground, curbs and stairs",
+    "related": [
+      "D07S10",
+      "D01S07"
+    ],
+    "image": "/images/guides/how-to-use-a-cane-3ccd627e1fb7.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D02S10-91d9851f02900ec9f1ba"
+  },
+  {
+    "id": "D03S01",
+    "slug": "high-fiber-foods",
+    "publishAt": "2027-01-02T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Food",
+    "topic": "Fiber in everyday food",
+    "title": "High-fiber foods for breakfast, lunch and the snack drawer",
+    "related": [
+      "D05S06",
+      "D02S06"
+    ],
+    "image": "/images/guides/high-fiber-foods-4f1cae31469f.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D03S01-d51dacef6486a657236b"
+  },
+  {
+    "id": "D03S02",
+    "slug": "walking-after-meals",
+    "publishAt": "2027-01-02T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Movement",
+    "topic": "Walking and blood sugar",
+    "title": "Walking after meals and blood sugar in older adults",
+    "related": [
+      "D03S09",
+      "D01S02"
+    ],
+    "image": "/images/guides/walking-after-meals-3232d38210cd.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D03S02-30f6ed57c4772c11ffdf"
+  },
+  {
+    "id": "D03S03",
+    "slug": "crepey-skin-on-arms",
+    "publishAt": "2027-01-02T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Skin",
+    "topic": "Skin hydration",
+    "title": "Crepey skin on arms and what a moisturizer can change",
+    "related": [
+      "D02S03",
+      "D01S06"
+    ],
+    "image": "/images/guides/crepey-skin-on-arms-3e8dcca9e8be.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D03S03-3982c852a96e06fd1879"
+  },
+  {
+    "id": "D03S04",
+    "slug": "acetaminophen-vs-ibuprofen",
+    "publishAt": "2027-01-02T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Medicines",
+    "topic": "Joint comfort",
+    "title": "Acetaminophen vs. ibuprofen: Which risks matter to you?",
+    "related": [
+      "D08S04",
+      "D02S07"
+    ],
+    "image": "/images/guides/acetaminophen-vs-ibuprofen-7174147858d9.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D03S04-5b21196da183b675afea"
+  },
+  {
+    "id": "D03S05",
+    "slug": "perimenopause-symptoms",
+    "publishAt": "2027-01-02T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Sleep & mind",
+    "topic": "Menopause",
+    "title": "Perimenopause symptoms when periods still come every month",
+    "related": [
+      "D09S05",
+      "D01S05"
+    ],
+    "image": "/images/guides/perimenopause-symptoms-06881972a77f.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D03S05-491ee06f4f3a94d1b143"
+  },
+  {
+    "id": "D03S06",
+    "slug": "magnesium-glycinate-vs-citrate",
+    "publishAt": "2027-01-02T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Nutrition",
+    "topic": "Choosing a supplement",
+    "title": "Magnesium glycinate vs. citrate for sleep and constipation",
+    "related": [
+      "D14S06",
+      "D01S04"
+    ],
+    "image": "/images/guides/magnesium-glycinate-vs-citrate-3ea4126c4a36.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D03S06-d0173f6c62c13e52944f"
+  },
+  {
+    "id": "D03S07",
+    "slug": "plantar-fasciitis-stretches",
+    "publishAt": "2027-01-02T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Joints & bone",
+    "topic": "Mobility",
+    "title": "Plantar fasciitis stretches before your first morning steps",
+    "related": [
+      "D05S07",
+      "D01S07"
+    ],
+    "image": "/images/guides/plantar-fasciitis-stretches-3375d434fe32.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D03S07-99f565e72249a7ee2892"
+  },
+  {
+    "id": "D03S08",
+    "slug": "menopause-hair-loss",
+    "publishAt": "2027-01-02T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Everyday changes",
+    "topic": "Nails and hair",
+    "title": "Menopause hair loss and the clues in a widening part",
+    "related": [
+      "D08S08",
+      "D01S08"
+    ],
+    "image": "/images/guides/menopause-hair-loss-2336c78f4d6b.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D03S08-064b31af977020c4e60d"
+  },
+  {
+    "id": "D03S09",
+    "slug": "a1c-vs-fasting-glucose",
+    "publishAt": "2027-01-02T10:00:00-05:00",
+    "silo": "tests",
+    "category": "Tests & prevention",
+    "topic": "Walking and blood sugar",
+    "title": "A1C vs. fasting glucose: Why the results can disagree",
+    "related": [
+      "D05S09",
+      "D03S02"
+    ],
+    "image": "/images/guides/a1c-vs-fasting-glucose-9c1c876a25cd.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D03S09-5286f0e5e4bce9865a23"
+  },
+  {
+    "id": "D03S10",
+    "slug": "does-medicare-cover-hearing-aids",
+    "publishAt": "2027-01-02T10:00:00-05:00",
+    "silo": "care-planning",
+    "category": "Daily life",
+    "topic": "Hearing",
+    "title": "Does Medicare cover hearing aids or the exam to get them?",
+    "related": [
+      "D07S08",
+      "D01S10"
+    ],
+    "image": "/images/guides/does-medicare-cover-hearing-aids-b22d99ef4008.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D03S10-4719ab69c596dbd04e37"
+  },
+  {
+    "id": "D04S01",
+    "slug": "steel-cut-oats-vs-rolled-oats",
+    "publishAt": "2027-01-03T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Food",
+    "topic": "Fiber in everyday food",
+    "title": "Steel-cut oats vs. rolled oats for breakfast or dinner",
+    "related": [
+      "D09S06",
+      "D03S01"
+    ],
+    "image": "/images/guides/steel-cut-oats-vs-rolled-oats-de3bfd4183b9.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D04S01-dcd1d9eaf4f82cc6588c"
+  },
+  {
+    "id": "D04S02",
+    "slug": "weighted-vest-for-walking",
+    "publishAt": "2027-01-03T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Movement",
+    "topic": "Strength for everyday tasks",
+    "title": "Weighted vest for walking after 60: Is the load worth it?",
+    "related": [
+      "D06S02",
+      "D01S02"
+    ],
+    "image": "/images/guides/weighted-vest-for-walking-7d6fb4efd971.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D04S02-59898bc0f497e896663a"
+  },
+  {
+    "id": "D04S03",
+    "slug": "sunscreen-before-or-after-moisturizer",
+    "publishAt": "2027-01-03T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Skin",
+    "topic": "Sun exposure and everyday skin care",
+    "title": "Sunscreen before or after moisturizer? A morning routine",
+    "related": [
+      "D10S03",
+      "D01S03"
+    ],
+    "image": "/images/guides/sunscreen-before-or-after-moisturizer-8b09770eb645.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D04S03-d78c2817697f8c1e1fdd"
+  },
+  {
+    "id": "D04S04",
+    "slug": "metformin-and-b12",
+    "publishAt": "2027-01-03T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Medicines",
+    "topic": "Vitamins and bloodwork",
+    "title": "Metformin and B12: When is a blood test worth asking for?",
+    "related": [
+      "D15S01",
+      "D01S04"
+    ],
+    "image": "/images/guides/metformin-and-b12-992607633f5e.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D04S04-f3095e0ba3a59f52fbf7"
+  },
+  {
+    "id": "D04S05",
+    "slug": "restless-legs-syndrome",
+    "publishAt": "2027-01-03T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Sleep & mind",
+    "topic": "Blood count and iron",
+    "title": "Restless legs syndrome: The clue that shows up at rest",
+    "related": [
+      "D12S07",
+      "D01S05"
+    ],
+    "image": "/images/guides/restless-legs-syndrome-f26790c6b6c8.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D04S05-9a89b79e506fbf72ae26"
+  },
+  {
+    "id": "D04S06",
+    "slug": "anti-inflammatory-diet",
+    "publishAt": "2027-01-03T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Nutrition",
+    "topic": "Eating patterns",
+    "title": "An anti-inflammatory diet you can cook from the pantry",
+    "related": [
+      "D10S01",
+      "D03S01"
+    ],
+    "image": "/images/guides/anti-inflammatory-diet-800ccfa4d931.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D04S06-b8741c0739ecc88959a1"
+  },
+  {
+    "id": "D04S07",
+    "slug": "osteoarthritis-vs-rheumatoid-arthritis",
+    "publishAt": "2027-01-03T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Joints & bone",
+    "topic": "Joint comfort",
+    "title": "Osteoarthritis vs. rheumatoid arthritis: What sets them apart?",
+    "related": [
+      "D03S04",
+      "D02S07"
+    ],
+    "image": "/images/guides/osteoarthritis-vs-rheumatoid-arthritis-55d1a688fe5e.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D04S07-0796f0b3f6e9483dc726"
+  },
+  {
+    "id": "D04S08",
+    "slug": "cataract-symptoms",
+    "publishAt": "2027-01-03T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Everyday changes",
+    "topic": "Vision",
+    "title": "Cataract symptoms that show up on the drive home",
+    "related": [
+      "D09S08",
+      "D02S08"
+    ],
+    "image": "/images/guides/cataract-symptoms-4051f782da8c.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D04S08-e6f9d83b7c7b7e871cfe"
+  },
+  {
+    "id": "D04S09",
+    "slug": "lipoprotein-a-test",
+    "publishAt": "2027-01-03T10:00:00-05:00",
+    "silo": "tests",
+    "category": "Tests & prevention",
+    "topic": "Heart health",
+    "title": "Lipoprotein(a) test: What to do with the number and units",
+    "related": [
+      "D08S09",
+      "D01S09"
+    ],
+    "image": "/images/guides/lipoprotein-a-test-19a760fa53e0.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D04S09-2f5a40792fa26ec0bd16"
+  },
+  {
+    "id": "D04S10",
+    "slug": "30-second-chair-stand-test",
+    "publishAt": "2027-01-03T10:00:00-05:00",
+    "silo": "care-planning",
+    "category": "Daily life",
+    "topic": "Strength for everyday tasks",
+    "title": "30-second chair stand test: What counts as a stand?",
+    "related": [
+      "D05S02",
+      "D02S02"
+    ],
+    "image": "/images/guides/30-second-chair-stand-test-9b17d9153421.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D04S10-a09277d00bd6701ea37c"
+  },
+  {
+    "id": "D05S01",
+    "slug": "low-sodium-foods",
+    "publishAt": "2027-01-04T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Food",
+    "topic": "Blood pressure and everyday choices",
+    "title": "Low-sodium foods to buy when you still want a fast dinner",
+    "related": [
+      "D02S01",
+      "D01S09"
+    ],
+    "image": "/images/guides/low-sodium-foods-b0741f9e2b4d.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D05S01-298a75bcef98683220da"
+  },
+  {
+    "id": "D05S02",
+    "slug": "chair-exercises-for-seniors",
+    "publishAt": "2027-01-04T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Movement",
+    "topic": "Strength for everyday tasks",
+    "title": "Chair exercises for seniors to loosen up after sitting",
+    "related": [
+      "D04S02",
+      "D02S02"
+    ],
+    "image": "/images/guides/chair-exercises-for-seniors-d5e33136233b.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D05S02-7d4825942130620c9aa9"
+  },
+  {
+    "id": "D05S03",
+    "slug": "skin-barrier-repair",
+    "publishAt": "2027-01-04T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Skin",
+    "topic": "Skin hydration",
+    "title": "Skin barrier repair when even your moisturizer stings",
+    "related": [
+      "D08S03",
+      "D02S03"
+    ],
+    "image": "/images/guides/skin-barrier-repair-95b2428c1f6f.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D05S03-f2c67cf8125c6a6792f3"
+  },
+  {
+    "id": "D05S04",
+    "slug": "blood-thinners-and-bruising",
+    "publishAt": "2027-01-04T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Medicines",
+    "topic": "Bleeding and bruises",
+    "title": "Blood thinners and bruising: When should you call?",
+    "related": [
+      "D11S03",
+      "D01S04"
+    ],
+    "image": "/images/guides/blood-thinners-and-bruising-57dfc8612072.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D05S04-bbd2e17336c4f09a9f9d"
+  },
+  {
+    "id": "D05S05",
+    "slug": "how-much-deep-sleep-do-you-need",
+    "publishAt": "2027-01-04T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Sleep & mind",
+    "topic": "Waking in the night",
+    "title": "How much deep sleep do you need as you get older?",
+    "related": [
+      "D15S05",
+      "D01S05"
+    ],
+    "image": "/images/guides/how-much-deep-sleep-do-you-need-84367705fa68.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D05S05-28f3fed6ae86bada08d4"
+  },
+  {
+    "id": "D05S06",
+    "slug": "how-much-fiber-per-day",
+    "publishAt": "2027-01-04T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Nutrition",
+    "topic": "Fiber in everyday food",
+    "title": "How much fiber per day? A way to count without an app",
+    "related": [
+      "D11S06",
+      "D03S01"
+    ],
+    "image": "/images/guides/how-much-fiber-per-day-7c9de59e8bc1.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D05S06-0e35b91cc3a633b50572"
+  },
+  {
+    "id": "D05S07",
+    "slug": "hip-pain-when-sleeping-on-side",
+    "publishAt": "2027-01-04T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Joints & bone",
+    "topic": "Mobility",
+    "title": "Hip pain when sleeping on your side: Where the pillow goes",
+    "related": [
+      "D09S07",
+      "D01S05"
+    ],
+    "image": "/images/guides/hip-pain-when-sleeping-on-side-7128806f5828.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D05S07-68c48ab4ad25ff8ec89d"
+  },
+  {
+    "id": "D05S08",
+    "slug": "dry-scalp-vs-dandruff",
+    "publishAt": "2027-01-04T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Everyday changes",
+    "topic": "Skin changes",
+    "title": "Dry scalp vs. dandruff when the flakes look the same",
+    "related": [
+      "D06S08",
+      "D03S08"
+    ],
+    "image": "/images/guides/dry-scalp-vs-dandruff-0a244e665b45.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D05S08-e3e564a666cbd99ee6c2"
+  },
+  {
+    "id": "D05S09",
+    "slug": "what-blood-tests-require-fasting",
+    "publishAt": "2027-01-04T10:00:00-05:00",
+    "silo": "tests",
+    "category": "Tests & prevention",
+    "topic": "Walking and blood sugar",
+    "title": "What blood tests require fasting? Check your whole order",
+    "related": [
+      "D06S09",
+      "D02S09"
+    ],
+    "image": "/images/guides/what-blood-tests-require-fasting-36e1c6166367.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D05S09-fce65551ddb82da2b2e3"
+  },
+  {
+    "id": "D05S10",
+    "slug": "respite-care",
+    "publishAt": "2027-01-04T10:00:00-05:00",
+    "silo": "care-planning",
+    "category": "Daily life",
+    "topic": "Help at home",
+    "title": "What is respite care, and who pays for a few hours?",
+    "related": [
+      "D12S10",
+      "D01S10"
+    ],
+    "image": "/images/guides/respite-care-59f8deb3b265.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D05S10-c6ff2c9b34021300ae7b"
+  },
+  {
+    "id": "D06S01",
+    "slug": "cottage-cheese-vs-greek-yogurt",
+    "publishAt": "2027-01-05T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Food",
+    "topic": "Protein through the day",
+    "title": "Cottage cheese vs. Greek yogurt for protein, salt and calcium",
+    "related": [
+      "D01S01"
+    ],
+    "image": "/images/guides/cottage-cheese-vs-greek-yogurt-4b7edbd58077.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D06S01-e98d347dee28f5ef6904"
+  },
+  {
+    "id": "D06S02",
+    "slug": "does-walking-build-muscle",
+    "publishAt": "2027-01-05T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Movement",
+    "topic": "Strength for everyday tasks",
+    "title": "Does walking build muscle? What stronger legs can tell you",
+    "related": [
+      "D10S02",
+      "D04S02"
+    ],
+    "image": "/images/guides/does-walking-build-muscle-e892972d7e52.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D06S02-4b5045dbccd3c84d81cf"
+  },
+  {
+    "id": "D06S03",
+    "slug": "retinol-vs-retinoid",
+    "publishAt": "2027-01-05T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Skin",
+    "topic": "Sun exposure and everyday skin care",
+    "title": "Retinol vs. retinoid and how to compare the labels",
+    "related": [
+      "D01S03",
+      "D04S03"
+    ],
+    "image": "/images/guides/retinol-vs-retinoid-fd1a9b4409b9.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D06S03-e24d4a01971669de4713"
+  },
+  {
+    "id": "D06S04",
+    "slug": "benadryl-for-sleep",
+    "publishAt": "2027-01-05T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Medicines",
+    "topic": "Waking in the night",
+    "title": "Benadryl for sleep: Why the next morning matters after 65",
+    "related": [
+      "D01S05"
+    ],
+    "image": "/images/guides/benadryl-for-sleep-0e9f344621ac.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D06S04-885f279e8880e5f17f75"
+  },
+  {
+    "id": "D06S05",
+    "slug": "hearing-loss-and-dementia",
+    "publishAt": "2027-01-05T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Sleep & mind",
+    "topic": "Hearing",
+    "title": "Hearing loss and dementia risk after the ACHIEVE trial",
+    "related": [
+      "D03S10"
+    ],
+    "image": "/images/guides/hearing-loss-and-dementia-105d701b084e.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D06S05-b5fdde2c1cbf81c50fb6"
+  },
+  {
+    "id": "D06S06",
+    "slug": "vitamin-d2-vs-d3",
+    "publishAt": "2027-01-05T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Nutrition",
+    "topic": "Choosing a supplement",
+    "title": "Vitamin D2 vs. D3 and what those two units mean",
+    "related": [
+      "D03S06"
+    ],
+    "image": "/images/guides/vitamin-d2-vs-d3-b403fc259078.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D06S06-92eb9e29bfc9defecaee"
+  },
+  {
+    "id": "D06S07",
+    "slug": "frozen-shoulder",
+    "publishAt": "2027-01-05T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Joints & bone",
+    "topic": "Mobility",
+    "title": "Frozen shoulder and the difference between pain and stiffness",
+    "related": [
+      "D03S07",
+      "D02S07"
+    ],
+    "image": "/images/guides/frozen-shoulder-4f2e27820e65.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D06S07-a869a3f439e062bb9c49"
+  },
+  {
+    "id": "D06S08",
+    "slug": "itchy-skin-at-night",
+    "publishAt": "2027-01-05T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Everyday changes",
+    "topic": "Skin changes",
+    "title": "Itchy skin at night and what to check before bed",
+    "related": [
+      "D12S03",
+      "D05S03"
+    ],
+    "image": "/images/guides/itchy-skin-at-night-b218f0cd0b52.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D06S08-fc8bab10b5c9c906ce4d"
+  },
+  {
+    "id": "D06S09",
+    "slug": "urine-albumin-creatinine-ratio",
+    "publishAt": "2027-01-05T10:00:00-05:00",
+    "silo": "tests",
+    "category": "Tests & prevention",
+    "topic": "Walking and blood sugar",
+    "title": "Urine albumin-creatinine ratio: Read the result in mg/g",
+    "related": [
+      "D03S02",
+      "D01S09"
+    ],
+    "image": "/images/guides/urine-albumin-creatinine-ratio-f80790e71ed0.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D06S09-1c787e4d191bf6d089ea"
+  },
+  {
+    "id": "D06S10",
+    "slug": "grab-bars-for-shower",
+    "publishAt": "2027-01-05T10:00:00-05:00",
+    "silo": "care-planning",
+    "category": "Daily life",
+    "topic": "Balance and staying independent",
+    "title": "Grab bars for a shower: Plan the reach before installation",
+    "related": [
+      "D13S10",
+      "D02S02"
+    ],
+    "image": "/images/guides/grab-bars-for-shower-431f9ee35d4f.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D06S10-e951fce71041e3a10225"
+  },
+  {
+    "id": "D07S01",
+    "slug": "iron-rich-foods",
+    "publishAt": "2027-01-06T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Food",
+    "topic": "Blood count and iron",
+    "title": "Iron-rich foods and what to eat with them",
+    "related": [
+      "D04S05",
+      "D02S09"
+    ],
+    "image": "/images/guides/iron-rich-foods-7515811bfbe0.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D07S01-d6d53d41ec1330e15ad4"
+  },
+  {
+    "id": "D07S02",
+    "slug": "japanese-walking-method",
+    "publishAt": "2027-01-06T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Movement",
+    "topic": "Walking pace and distance",
+    "title": "Japanese walking method: How the three-minute intervals work",
+    "related": [
+      "D14S02",
+      "D03S02"
+    ],
+    "image": "/images/guides/japanese-walking-method-31c7d66196aa.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D07S02-3113ed0698c30174d14c"
+  },
+  {
+    "id": "D07S03",
+    "slug": "skin-tags",
+    "publishAt": "2027-01-06T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Skin",
+    "topic": "Skin changes",
+    "title": "Skin tags that catch on clothing or start to hurt",
+    "related": [
+      "D05S08",
+      "D01S03"
+    ],
+    "image": "/images/guides/skin-tags-6782580ba951.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D07S03-9f364bc1bb7c903957b5"
+  },
+  {
+    "id": "D07S04",
+    "slug": "cold-medicine-for-high-blood-pressure",
+    "publishAt": "2027-01-06T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Medicines",
+    "topic": "Blood pressure and everyday choices",
+    "title": "Cold medicine with high blood pressure: Read this line first",
+    "related": [
+      "D12S09",
+      "D01S09"
+    ],
+    "image": "/images/guides/cold-medicine-for-high-blood-pressure-b5cfe6842d75.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D07S04-c813dd422928b7813de3"
+  },
+  {
+    "id": "D07S05",
+    "slug": "how-long-does-caffeine-stay-in-your-system",
+    "publishAt": "2027-01-06T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Sleep & mind",
+    "topic": "Waking in the night",
+    "title": "How long does caffeine stay in your system after lunch?",
+    "related": [
+      "D11S05",
+      "D01S05"
+    ],
+    "image": "/images/guides/how-long-does-caffeine-stay-in-your-system-a72afef2cc54.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D07S05-1288c27c4ff07d22c428"
+  },
+  {
+    "id": "D07S06",
+    "slug": "high-protein-vegetarian-meals",
+    "publishAt": "2027-01-06T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Nutrition",
+    "topic": "Protein through the day",
+    "title": "High-protein vegetarian meals with beans, tofu and lentils",
+    "related": [
+      "D08S01",
+      "D02S06"
+    ],
+    "image": "/images/guides/high-protein-vegetarian-meals-eb0d46382797.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D07S06-876dd7833245915ab181"
+  },
+  {
+    "id": "D07S07",
+    "slug": "exercises-for-knee-pain",
+    "publishAt": "2027-01-06T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Joints & bone",
+    "topic": "Knees and stairs",
+    "title": "Exercises for knee pain you can discuss with a therapist",
+    "related": [
+      "D13S07",
+      "D05S02"
+    ],
+    "image": "/images/guides/exercises-for-knee-pain-5f308dff6dd5.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D07S07-34d7e0b8e5dcbd0c406f"
+  },
+  {
+    "id": "D07S08",
+    "slug": "otc-hearing-aids",
+    "publishAt": "2027-01-06T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Everyday changes",
+    "topic": "Hearing",
+    "title": "OTC hearing aids and the return policy worth checking first",
+    "related": [
+      "D13S08",
+      "D03S10"
+    ],
+    "image": "/images/guides/otc-hearing-aids-7f056490a967.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D07S08-c98cc63f05c91efd46ee"
+  },
+  {
+    "id": "D07S09",
+    "slug": "ferritin-blood-test",
+    "publishAt": "2027-01-06T10:00:00-05:00",
+    "silo": "tests",
+    "category": "Tests & prevention",
+    "topic": "Blood count and iron",
+    "title": "Ferritin blood test: What low and high results can mean",
+    "related": [
+      "D07S01",
+      "D02S09"
+    ],
+    "image": "/images/guides/ferritin-blood-test-715ba59c3c55.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D07S09-9fd31dd7662d1f6f447c"
+  },
+  {
+    "id": "D07S10",
+    "slug": "walker-vs-rollator",
+    "publishAt": "2027-01-06T10:00:00-05:00",
+    "silo": "care-planning",
+    "category": "Daily life",
+    "topic": "Knees and stairs",
+    "title": "Walker vs. rollator: When four wheels help and when they don’t",
+    "related": [
+      "D01S07",
+      "D02S10"
+    ],
+    "image": "/images/guides/walker-vs-rollator-5ff6e5c7f937.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D07S10-6152f6fae704370d9453"
+  },
+  {
+    "id": "D08S01",
+    "slug": "high-protein-snacks",
+    "publishAt": "2027-01-07T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Food",
+    "topic": "Protein through the day",
+    "title": "High-protein snacks you can pack for a long afternoon",
+    "related": [
+      "D06S01",
+      "D01S01"
+    ],
+    "image": "/images/guides/high-protein-snacks-c8ebd6a67799.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D08S01-727038db0313c58c17c8"
+  },
+  {
+    "id": "D08S02",
+    "slug": "wall-push-ups",
+    "publishAt": "2027-01-07T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Movement",
+    "topic": "Strength for everyday tasks",
+    "title": "Wall push-ups for beginners: Find a comfortable angle",
+    "related": [
+      "D04S10",
+      "D05S02"
+    ],
+    "image": "/images/guides/wall-push-ups-e520eeb323b2.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D08S02-4655a5b6a321bd8dec5a"
+  },
+  {
+    "id": "D08S03",
+    "slug": "what-does-hyaluronic-acid-do",
+    "publishAt": "2027-01-07T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Skin",
+    "topic": "Skin hydration",
+    "title": "What does hyaluronic acid do in a face serum?",
+    "related": [
+      "D14S03",
+      "D05S03"
+    ],
+    "image": "/images/guides/what-does-hyaluronic-acid-do-89d816b899f9.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D08S03-b8997542ca918bb91994"
+  },
+  {
+    "id": "D08S04",
+    "slug": "topical-diclofenac",
+    "publishAt": "2027-01-07T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Medicines",
+    "topic": "Joint comfort",
+    "title": "Topical diclofenac for arthritis: Is this the right joint?",
+    "related": [
+      "D11S07",
+      "D03S04"
+    ],
+    "image": "/images/guides/topical-diclofenac-63716138a872.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D08S04-b42856e72ba8624a360a"
+  },
+  {
+    "id": "D08S05",
+    "slug": "sleep-apnea-in-women",
+    "publishAt": "2027-01-07T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Sleep & mind",
+    "topic": "Waking in the night",
+    "title": "Sleep apnea in women who wake often but rarely snore",
+    "related": [
+      "D05S05",
+      "D01S05"
+    ],
+    "image": "/images/guides/sleep-apnea-in-women-3bed51293d42.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D08S05-a3edfdf724ab34631576"
+  },
+  {
+    "id": "D08S06",
+    "slug": "calcium-citrate-vs-carbonate",
+    "publishAt": "2027-01-07T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Nutrition",
+    "topic": "Keeping bones strong",
+    "title": "Calcium citrate vs. carbonate when meals and medicines matter",
+    "related": [
+      "D11S01",
+      "D06S06"
+    ],
+    "image": "/images/guides/calcium-citrate-vs-carbonate-136a0829b9f3.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D08S06-b0fc9bac90b4a8a9d6a8"
+  },
+  {
+    "id": "D08S07",
+    "slug": "osteopenia-vs-osteoporosis",
+    "publishAt": "2027-01-07T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Joints & bone",
+    "topic": "Keeping bones strong",
+    "title": "Osteopenia vs. osteoporosis and the fracture history that matters",
+    "related": [
+      "D09S09",
+      "D06S06"
+    ],
+    "image": "/images/guides/osteopenia-vs-osteoporosis-cf2bccb98b18.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D08S07-34bd62d566c196c5cc66"
+  },
+  {
+    "id": "D08S08",
+    "slug": "does-stress-cause-gray-hair",
+    "publishAt": "2027-01-07T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Everyday changes",
+    "topic": "Nails and hair",
+    "title": "Does stress cause gray hair? What individual strands reveal",
+    "related": [
+      "D01S08",
+      "D03S08"
+    ],
+    "image": "/images/guides/does-stress-cause-gray-hair-fcab5b398b47.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D08S08-da6ae8c5343f2a7dcf9a"
+  },
+  {
+    "id": "D08S09",
+    "slug": "hdl-vs-ldl",
+    "publishAt": "2027-01-07T10:00:00-05:00",
+    "silo": "tests",
+    "category": "Tests & prevention",
+    "topic": "Heart health",
+    "title": "HDL vs. LDL: How to read a cholesterol panel past “good” and “bad”",
+    "related": [
+      "D13S04",
+      "D04S09"
+    ],
+    "image": "/images/guides/hdl-vs-ldl-f3375074ac58.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D08S09-30e760ea29b212e6d636"
+  },
+  {
+    "id": "D08S10",
+    "slug": "how-long-do-leftovers-last-in-the-fridge",
+    "publishAt": "2027-01-07T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Daily life",
+    "topic": "Help at home",
+    "title": "How long do leftovers last in the fridge? A dinner timeline",
+    "related": [
+      "D01S10",
+      "D01S01"
+    ],
+    "image": "/images/guides/how-long-do-leftovers-last-in-the-fridge-0188d61c2bb0.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D08S10-feb98b9114be558327fb"
+  },
+  {
+    "id": "D09S01",
+    "slug": "brown-rice-vs-white-rice",
+    "publishAt": "2027-01-08T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Food",
+    "topic": "Fiber in everyday food",
+    "title": "Brown rice vs. white rice for fiber, texture and cooking",
+    "related": [
+      "D03S01",
+      "D04S01"
+    ],
+    "image": "/images/guides/brown-rice-vs-white-rice-8461ce9f2cbf.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D09S01-8647268fa1a5742fbdf4"
+  },
+  {
+    "id": "D09S02",
+    "slug": "brisk-walking",
+    "publishAt": "2027-01-08T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Movement",
+    "topic": "Walking pace and distance",
+    "title": "Brisk walking speed in mph and the talk test",
+    "related": [
+      "D07S02"
+    ],
+    "image": "/images/guides/brisk-walking-31359d8c33d5.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D09S02-c4581779b4b3fbb65b0b"
+  },
+  {
+    "id": "D09S03",
+    "slug": "menopause-skin-changes",
+    "publishAt": "2027-01-08T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Skin",
+    "topic": "Menopause",
+    "title": "Menopause skin changes when dryness and acne arrive together",
+    "related": [
+      "D03S05"
+    ],
+    "image": "/images/guides/menopause-skin-changes-180dd1040a2e.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D09S03-fc49cfbf7a8604913a79"
+  },
+  {
+    "id": "D09S04",
+    "slug": "polypharmacy",
+    "publishAt": "2027-01-08T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Medicines",
+    "topic": "Medication safety",
+    "title": "Polypharmacy: What to bring to a medication review",
+    "related": [
+      "D12S04",
+      "D01S04"
+    ],
+    "image": "/images/guides/polypharmacy-01020a9b3c3c.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D09S04-48bb338ad06fbe3c55a6"
+  },
+  {
+    "id": "D09S05",
+    "slug": "hot-flashes-at-night",
+    "publishAt": "2027-01-08T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Sleep & mind",
+    "topic": "Menopause",
+    "title": "Hot flashes at night and when to ask about night sweats",
+    "related": [
+      "D14S05",
+      "D03S05"
+    ],
+    "image": "/images/guides/hot-flashes-at-night-de5484defb72.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D09S05-e1536765b3f0ec2f02b5"
+  },
+  {
+    "id": "D09S06",
+    "slug": "flaxseed-vs-chia-seeds",
+    "publishAt": "2027-01-08T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Nutrition",
+    "topic": "Fiber in everyday food",
+    "title": "Flaxseed vs. chia seeds for oatmeal, baking and fiber",
+    "related": [
+      "D09S01",
+      "D05S06"
+    ],
+    "image": "/images/guides/flaxseed-vs-chia-seeds-827fa41703e7.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D09S06-775c7f1412b372939507"
+  },
+  {
+    "id": "D09S07",
+    "slug": "lower-back-stretches",
+    "publishAt": "2027-01-08T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Joints & bone",
+    "topic": "Mobility",
+    "title": "Lower back stretches and when to skip the floor routine",
+    "related": [
+      "D06S07",
+      "D05S02"
+    ],
+    "image": "/images/guides/lower-back-stretches-fa3186ab29a4.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D09S07-2b6d6cf46ed9baa84dd3"
+  },
+  {
+    "id": "D09S08",
+    "slug": "floaters-in-vision",
+    "publishAt": "2027-01-08T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Everyday changes",
+    "topic": "Vision",
+    "title": "Floaters in vision and the changes that need urgent care",
+    "related": [
+      "D11S08",
+      "D04S08"
+    ],
+    "image": "/images/guides/floaters-in-vision-cb21e52c9a27.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D09S08-d680a58e747e07dc4c60"
+  },
+  {
+    "id": "D09S09",
+    "slug": "bone-density-chart-by-age",
+    "publishAt": "2027-01-08T10:00:00-05:00",
+    "silo": "tests",
+    "category": "Tests & prevention",
+    "topic": "Keeping bones strong",
+    "title": "Bone density chart by age: Which DXA score should you read?",
+    "related": [
+      "D14S07",
+      "D08S07"
+    ],
+    "image": "/images/guides/bone-density-chart-by-age-0c0ff88652e4.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D09S09-b586b1321bfe2ad39e2d"
+  },
+  {
+    "id": "D09S10",
+    "slug": "fear-of-falling",
+    "publishAt": "2027-01-08T10:00:00-05:00",
+    "silo": "care-planning",
+    "category": "Daily life",
+    "topic": "Balance and staying independent",
+    "title": "Fear of falling after 65: How to plan a safer trip out",
+    "related": [
+      "D06S10",
+      "D02S02"
+    ],
+    "image": "/images/guides/fear-of-falling-eca0c5f86084.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D09S10-a623c6353832b80a653a"
+  },
+  {
+    "id": "D10S01",
+    "slug": "mediterranean-diet-food-list",
+    "publishAt": "2027-01-09T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Food",
+    "topic": "Eating patterns",
+    "title": "A Mediterranean diet food list for three easy dinners",
+    "related": [
+      "D10S06",
+      "D04S06"
+    ],
+    "image": "/images/guides/mediterranean-diet-food-list-b0948137f81d.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D10S01-477c22deb0657351f513"
+  },
+  {
+    "id": "D10S02",
+    "slug": "strength-training-for-women-over-50",
+    "publishAt": "2027-01-09T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Movement",
+    "topic": "Strength for everyday tasks",
+    "title": "Strength training for women over 50: A first week that fits",
+    "related": [
+      "D15S02",
+      "D06S02"
+    ],
+    "image": "/images/guides/strength-training-for-women-over-50-e24aaf47ffaf.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D10S02-a7230ee5c161e679116d"
+  },
+  {
+    "id": "D10S03",
+    "slug": "spf-30-vs-50",
+    "publishAt": "2027-01-09T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Skin",
+    "topic": "Sun exposure and everyday skin care",
+    "title": "SPF 30 vs. 50 and what the higher number buys you",
+    "related": [
+      "D15S03",
+      "D04S03"
+    ],
+    "image": "/images/guides/spf-30-vs-50-855bdc159dce.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D10S03-b0fa517d5858360e02b7"
+  },
+  {
+    "id": "D10S04",
+    "slug": "warfarin-and-vitamin-k",
+    "publishAt": "2027-01-09T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Medicines",
+    "topic": "Bleeding and bruises",
+    "title": "Warfarin and vitamin K: Can you still eat leafy greens?",
+    "related": [
+      "D05S04"
+    ],
+    "image": "/images/guides/warfarin-and-vitamin-k-8e705a34a198.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D10S04-f8a6180b53d14d1d2799"
+  },
+  {
+    "id": "D10S05",
+    "slug": "mild-cognitive-impairment",
+    "publishAt": "2027-01-09T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Sleep & mind",
+    "topic": "Memory and food",
+    "title": "Mild cognitive impairment and changes in everyday tasks",
+    "related": [
+      "D15S06",
+      "D06S05"
+    ],
+    "image": "/images/guides/mild-cognitive-impairment-7c5439afa6c1.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D10S05-3766b2b2dd788bee2c98"
+  },
+  {
+    "id": "D10S06",
+    "slug": "foods-high-in-omega-3",
+    "publishAt": "2027-01-09T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Nutrition",
+    "topic": "Eating patterns",
+    "title": "Foods high in omega-3s from the fish aisle to the pantry",
+    "related": [
+      "D13S01",
+      "D04S06"
+    ],
+    "image": "/images/guides/foods-high-in-omega-3-3d90bbda58de.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D10S06-54674771c034896fa9f0"
+  },
+  {
+    "id": "D10S07",
+    "slug": "trigger-finger",
+    "publishAt": "2027-01-09T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Joints & bone",
+    "topic": "Hands and fingers",
+    "title": "Trigger finger: Why a finger catches when you open your hand",
+    "related": [
+      "D11S10",
+      "D02S07"
+    ],
+    "image": "/images/guides/trigger-finger-7b61dd31892a.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D10S07-1a9b21bf5d6d351a0459"
+  },
+  {
+    "id": "D10S08",
+    "slug": "brittle-nails",
+    "publishAt": "2027-01-09T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Everyday changes",
+    "topic": "Nails and hair",
+    "title": "Brittle nails that split, peel or break at the tips",
+    "related": [
+      "D12S08",
+      "D01S08"
+    ],
+    "image": "/images/guides/brittle-nails-90a0ab6f7517.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D10S08-de86cdc87096098c981b"
+  },
+  {
+    "id": "D10S09",
+    "slug": "when-to-get-a-colonoscopy",
+    "publishAt": "2027-01-09T10:00:00-05:00",
+    "silo": "tests",
+    "category": "Tests & prevention",
+    "topic": "Screening and preventive care",
+    "title": "When should you get a colonoscopy? Ages and alternatives",
+    "related": [
+      "D13S09",
+      "D05S09"
+    ],
+    "image": "/images/guides/when-to-get-a-colonoscopy-e95b8fe9e03b.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D10S09-d9becaa2f5cb57cefbfa"
+  },
+  {
+    "id": "D10S10",
+    "slug": "how-to-read-nutrition-labels",
+    "publishAt": "2027-01-09T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Daily life",
+    "topic": "Blood pressure and everyday choices",
+    "title": "How to read a Nutrition Facts label in the grocery aisle",
+    "related": [
+      "D05S01"
+    ],
+    "image": "/images/guides/how-to-read-nutrition-labels-5b539c4dbc59.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D10S10-2896febe555e8c277cc3"
+  },
+  {
+    "id": "D11S01",
+    "slug": "foods-high-in-calcium",
+    "publishAt": "2027-01-10T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Food",
+    "topic": "Keeping bones strong",
+    "title": "Foods high in calcium if there’s no milk in the fridge",
+    "related": [
+      "D08S07",
+      "D08S06"
+    ],
+    "image": "/images/guides/foods-high-in-calcium-eb6fbc7a2a8f.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D11S01-00fc522448f06c021e42"
+  },
+  {
+    "id": "D11S02",
+    "slug": "nordic-walking",
+    "publishAt": "2027-01-10T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Movement",
+    "topic": "Walking pace and distance",
+    "title": "Nordic walking for beginners: How to use a pair of poles",
+    "related": [
+      "D01S02",
+      "D09S02"
+    ],
+    "image": "/images/guides/nordic-walking-8c71f48cd1ce.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D11S02-f26e7e9ed36b35fea267"
+  },
+  {
+    "id": "D11S03",
+    "slug": "bruising-on-arms",
+    "publishAt": "2027-01-10T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Skin",
+    "topic": "Bleeding and bruises",
+    "title": "Bruising on arms after a light bump or no obvious injury",
+    "related": [
+      "D10S04",
+      "D05S04"
+    ],
+    "image": "/images/guides/bruising-on-arms-684ded0c8699.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D11S03-5aadf5cbc1d91cc2c167"
+  },
+  {
+    "id": "D11S04",
+    "slug": "prednisone-side-effects",
+    "publishAt": "2027-01-10T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Medicines",
+    "topic": "Medication safety",
+    "title": "Prednisone side effects: What to track from the first week",
+    "related": [
+      "D09S04",
+      "D01S04"
+    ],
+    "image": "/images/guides/prednisone-side-effects-18fa67d6f4e3.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D11S04-32254344bc3f2c5a3bdf"
+  },
+  {
+    "id": "D11S05",
+    "slug": "alcohol-and-sleep",
+    "publishAt": "2027-01-10T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Sleep & mind",
+    "topic": "Waking in the night",
+    "title": "Alcohol and sleep: Why a nightcap can fool you",
+    "related": [
+      "D06S04",
+      "D07S05"
+    ],
+    "image": "/images/guides/alcohol-and-sleep-77165ea58896.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D11S05-abbd9bb4329d35b24f38"
+  },
+  {
+    "id": "D11S06",
+    "slug": "soluble-vs-insoluble-fiber",
+    "publishAt": "2027-01-10T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Nutrition",
+    "topic": "Fiber in everyday food",
+    "title": "Soluble vs. insoluble fiber in the foods you eat",
+    "related": [
+      "D04S01",
+      "D03S01"
+    ],
+    "image": "/images/guides/soluble-vs-insoluble-fiber-f15e8dc1db68.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D11S06-d39437cbbf51c8087224"
+  },
+  {
+    "id": "D11S07",
+    "slug": "heat-or-ice-for-arthritis",
+    "publishAt": "2027-01-10T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Joints & bone",
+    "topic": "Joint comfort",
+    "title": "Heat or ice for arthritis? Let the symptoms guide you",
+    "related": [
+      "D04S07"
+    ],
+    "image": "/images/guides/heat-or-ice-for-arthritis-9b8e760395ed.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D11S07-774281ac50c147e808a8"
+  },
+  {
+    "id": "D11S08",
+    "slug": "dry-eyes-causes",
+    "publishAt": "2027-01-10T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Everyday changes",
+    "topic": "Vision",
+    "title": "What causes dry eyes that also water?",
+    "related": [
+      "D02S08",
+      "D04S08"
+    ],
+    "image": "/images/guides/dry-eyes-causes-7cc8d5059f6a.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D11S08-5e0e52d56548be1bb873"
+  },
+  {
+    "id": "D11S09",
+    "slug": "tsh-blood-test",
+    "publishAt": "2027-01-10T10:00:00-05:00",
+    "silo": "tests",
+    "category": "Tests & prevention",
+    "topic": "Vitamins and bloodwork",
+    "title": "TSH blood test: Why a high number can mean a slow thyroid",
+    "related": [
+      "D04S04"
+    ],
+    "image": "/images/guides/tsh-blood-test-de63e3b68ec1.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D11S09-1169daef852a0097d486"
+  },
+  {
+    "id": "D11S10",
+    "slug": "how-to-improve-grip-strength",
+    "publishAt": "2027-01-10T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Daily life",
+    "topic": "Hands and fingers",
+    "title": "How to improve grip strength for everyday tasks",
+    "related": [
+      "D02S07"
+    ],
+    "image": "/images/guides/how-to-improve-grip-strength-8cf3771eb4cd.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D11S10-24c40680f29631f4bf90"
+  },
+  {
+    "id": "D12S01",
+    "slug": "how-much-water-should-you-drink-a-day",
+    "publishAt": "2027-01-11T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Food",
+    "topic": "Hydration and dry mouth",
+    "title": "How much water should you drink a day? Count your cup first",
+    "related": [
+      "D14S08",
+      "D02S01"
+    ],
+    "image": "/images/guides/how-much-water-should-you-drink-a-day-fe4ffecdd57f.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D12S01-9a6e0e9b4abc07670f5c"
+  },
+  {
+    "id": "D12S02",
+    "slug": "tai-chi-for-seniors",
+    "publishAt": "2027-01-11T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Movement",
+    "topic": "Balance and staying independent",
+    "title": "Tai chi for seniors: What to look for in a first class",
+    "related": [
+      "D09S10",
+      "D02S02"
+    ],
+    "image": "/images/guides/tai-chi-for-seniors-1a28f92ce465.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D12S02-f08473c87888afce3702"
+  },
+  {
+    "id": "D12S03",
+    "slug": "rosacea-triggers",
+    "publishAt": "2027-01-11T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Skin",
+    "topic": "Skin changes",
+    "title": "Rosacea triggers and how to find your own pattern",
+    "related": [
+      "D07S03",
+      "D04S03"
+    ],
+    "image": "/images/guides/rosacea-triggers-949a8c0b1b8a.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D12S03-27a4a303f34b2502a6d4"
+  },
+  {
+    "id": "D12S04",
+    "slug": "generic-vs-brand-name-drugs",
+    "publishAt": "2027-01-11T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Medicines",
+    "topic": "Medication safety",
+    "title": "Generic vs. brand-name drugs: Why did my pill change?",
+    "related": [
+      "D15S04",
+      "D01S04"
+    ],
+    "image": "/images/guides/generic-vs-brand-name-drugs-804c51a864e6.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D12S04-8b20a1f5c8dd5268dd25"
+  },
+  {
+    "id": "D12S05",
+    "slug": "nocturia",
+    "publishAt": "2027-01-11T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Sleep & mind",
+    "topic": "Waking in the night",
+    "title": "Nocturia: Why do I keep waking up to pee?",
+    "related": [
+      "D08S05",
+      "D01S05"
+    ],
+    "image": "/images/guides/nocturia-989ba9230642.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D12S05-91a174ec60046e11a8c7"
+  },
+  {
+    "id": "D12S06",
+    "slug": "dash-diet",
+    "publishAt": "2027-01-11T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Nutrition",
+    "topic": "Blood pressure and everyday choices",
+    "title": "The DASH diet from breakfast to dinner",
+    "related": [
+      "D10S10",
+      "D05S01"
+    ],
+    "image": "/images/guides/dash-diet-cdff955f0801.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D12S06-940d31a2b52deeaad6d4"
+  },
+  {
+    "id": "D12S07",
+    "slug": "leg-cramps-at-night",
+    "publishAt": "2027-01-11T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Joints & bone",
+    "topic": "Blood count and iron",
+    "title": "Leg cramps at night: What to do when your calf tightens",
+    "related": [
+      "D02S09",
+      "D04S05"
+    ],
+    "image": "/images/guides/leg-cramps-at-night-bf3538ffdf13.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D12S07-b1f004349b82349a4045"
+  },
+  {
+    "id": "D12S08",
+    "slug": "does-biotin-help-hair-growth",
+    "publishAt": "2027-01-11T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Everyday changes",
+    "topic": "Nails and hair",
+    "title": "Does biotin help hair growth? What the evidence shows",
+    "related": [
+      "D15S08",
+      "D03S08"
+    ],
+    "image": "/images/guides/does-biotin-help-hair-growth-a01f60bb695b.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D12S08-8e49211d1e5fb7996eee"
+  },
+  {
+    "id": "D12S09",
+    "slug": "dizziness-when-standing-up",
+    "publishAt": "2027-01-11T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Tests & prevention",
+    "topic": "Blood pressure and everyday choices",
+    "title": "Dizziness when standing up: What to do in the first seconds",
+    "related": [
+      "D01S09"
+    ],
+    "image": "/images/guides/dizziness-when-standing-up-65f61d813c27.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D12S09-cf553ebd2601c3a00cd7"
+  },
+  {
+    "id": "D12S10",
+    "slug": "meals-on-wheels-eligibility",
+    "publishAt": "2027-01-11T10:00:00-05:00",
+    "silo": "care-planning",
+    "category": "Daily life",
+    "topic": "Help at home",
+    "title": "Meals on Wheels eligibility and how to apply for a parent",
+    "related": [
+      "D14S01",
+      "D05S10"
+    ],
+    "image": "/images/guides/meals-on-wheels-eligibility-91fb790b12d9.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D12S10-5731bfef373f76bd372b"
+  },
+  {
+    "id": "D13S01",
+    "slug": "foods-that-lower-cholesterol",
+    "publishAt": "2027-01-12T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Food",
+    "topic": "Eating patterns",
+    "title": "Foods that lower LDL cholesterol and what to swap first",
+    "related": [
+      "D04S06",
+      "D08S09"
+    ],
+    "image": "/images/guides/foods-that-lower-cholesterol-7c204ee1ff4d.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D13S01-a66e51a738b7bfafbe8e"
+  },
+  {
+    "id": "D13S02",
+    "slug": "how-many-steps-a-day",
+    "publishAt": "2027-01-12T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Movement",
+    "topic": "Walking pace and distance",
+    "title": "How many steps a day after 60? What the studies found",
+    "related": [
+      "D09S02",
+      "D01S02"
+    ],
+    "image": "/images/guides/how-many-steps-a-day-d0c2c2f10282.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D13S02-ae6205de2235856cc304"
+  },
+  {
+    "id": "D13S03",
+    "slug": "vitamin-c-serum-benefits",
+    "publishAt": "2027-01-12T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Skin",
+    "topic": "Sun exposure and everyday skin care",
+    "title": "Vitamin C serum benefits for dark spots and fine lines",
+    "related": [
+      "D06S03"
+    ],
+    "image": "/images/guides/vitamin-c-serum-benefits-5cd097da60e8.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D13S03-0f4fa9beef78fb76eadf"
+  },
+  {
+    "id": "D13S04",
+    "slug": "aspirin-for-heart-attack-prevention",
+    "publishAt": "2027-01-12T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Medicines",
+    "topic": "Heart health",
+    "title": "Daily aspirin after 60: Should you start it for your heart?",
+    "related": [
+      "D04S09",
+      "D05S04"
+    ],
+    "image": "/images/guides/aspirin-for-heart-attack-prevention-6d360594d447.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D13S04-0fabb455584b2f30b8dc"
+  },
+  {
+    "id": "D13S05",
+    "slug": "sleep-inertia",
+    "publishAt": "2027-01-12T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Sleep & mind",
+    "topic": "Waking in the night",
+    "title": "Sleep inertia: Why you feel foggy right after waking up",
+    "related": [
+      "D07S05",
+      "D02S05"
+    ],
+    "image": "/images/guides/sleep-inertia-776b87575766.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D13S05-53e81a6f12d0a08093d5"
+  },
+  {
+    "id": "D13S06",
+    "slug": "supplement-third-party-testing",
+    "publishAt": "2027-01-12T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Nutrition",
+    "topic": "Choosing a supplement",
+    "title": "Third-party supplement testing and how to check a seal",
+    "related": [
+      "D06S06",
+      "D03S06"
+    ],
+    "image": "/images/guides/supplement-third-party-testing-ee0c10675c71.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D13S06-2cfa1021809bd8e2a3de"
+  },
+  {
+    "id": "D13S07",
+    "slug": "why-do-my-knees-crack",
+    "publishAt": "2027-01-12T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Joints & bone",
+    "topic": "Knees and stairs",
+    "title": "Why do my knees crack when I stand up?",
+    "related": [
+      "D02S10",
+      "D01S07"
+    ],
+    "image": "/images/guides/why-do-my-knees-crack-42c19681b5ce.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D13S07-aae0d0b369f4c852b4cb"
+  },
+  {
+    "id": "D13S08",
+    "slug": "tinnitus-causes",
+    "publishAt": "2027-01-12T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Everyday changes",
+    "topic": "Hearing",
+    "title": "Tinnitus causes and when ringing needs urgent care",
+    "related": [
+      "D06S05",
+      "D07S08"
+    ],
+    "image": "/images/guides/tinnitus-causes-9fffa5c0e7bc.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D13S08-1272dfac90ac426d6907"
+  },
+  {
+    "id": "D13S09",
+    "slug": "psa-test",
+    "publishAt": "2027-01-12T10:00:00-05:00",
+    "silo": "tests",
+    "category": "Tests & prevention",
+    "topic": "Screening and preventive care",
+    "title": "PSA blood test: What can raise it besides prostate cancer?",
+    "related": [
+      "D14S09",
+      "D05S09"
+    ],
+    "image": "/images/guides/psa-test-f2c3fab0a26c.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D13S09-d91dc7652f33071e556a"
+  },
+  {
+    "id": "D13S10",
+    "slug": "bed-rails-for-elderly",
+    "publishAt": "2027-01-12T10:00:00-05:00",
+    "silo": "care-planning",
+    "category": "Daily life",
+    "topic": "Balance and staying independent",
+    "title": "Bed rails for older adults: When a handhold can become a trap",
+    "related": [
+      "D15S10",
+      "D09S10"
+    ],
+    "image": "/images/guides/bed-rails-for-elderly-955ab350e1b6.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D13S10-282f6be0c2a0bb9414a1"
+  },
+  {
+    "id": "D14S01",
+    "slug": "healthy-meals-for-one",
+    "publishAt": "2027-01-13T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Food",
+    "topic": "Help at home",
+    "title": "Healthy meals for one without a week of the same leftovers",
+    "related": [
+      "D08S10",
+      "D01S10"
+    ],
+    "image": "/images/guides/healthy-meals-for-one-6516657cc25a.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D14S01-d38e67c7056534e55f3a"
+  },
+  {
+    "id": "D14S02",
+    "slug": "walking-pad-vs-treadmill",
+    "publishAt": "2027-01-13T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Movement",
+    "topic": "Walking pace and distance",
+    "title": "Walking pad vs. treadmill: What fits your pace and your room?",
+    "related": [
+      "D11S02",
+      "D09S02"
+    ],
+    "image": "/images/guides/walking-pad-vs-treadmill-805e08a39633.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D14S02-e588d46c9b741373ee0d"
+  },
+  {
+    "id": "D14S03",
+    "slug": "dry-hands",
+    "publishAt": "2027-01-13T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Skin",
+    "topic": "Skin hydration",
+    "title": "Dry hands that crack despite regular hand cream",
+    "related": [
+      "D01S06",
+      "D05S03"
+    ],
+    "image": "/images/guides/dry-hands-212d9038df22.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D14S03-4d05acd1890318ec5b40"
+  },
+  {
+    "id": "D14S04",
+    "slug": "shingles-vaccine-side-effects",
+    "publishAt": "2027-01-13T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Medicines",
+    "topic": "Screening and preventive care",
+    "title": "Shingles vaccine side effects and when to call for help",
+    "related": [
+      "D15S09",
+      "D01S04"
+    ],
+    "image": "/images/guides/shingles-vaccine-side-effects-2e039f0a3575.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D14S04-0b2a34f40f836dab6aaa"
+  },
+  {
+    "id": "D14S05",
+    "slug": "menopause-brain-fog",
+    "publishAt": "2027-01-13T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Sleep & mind",
+    "topic": "Menopause",
+    "title": "Menopause brain fog and when to ask about memory changes",
+    "related": [
+      "D09S03",
+      "D03S05"
+    ],
+    "image": "/images/guides/menopause-brain-fog-9da99992040c.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D14S05-7ca7fd65a57fd35d887a"
+  },
+  {
+    "id": "D14S06",
+    "slug": "magnesium-rich-foods",
+    "publishAt": "2027-01-13T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Nutrition",
+    "topic": "Choosing a supplement",
+    "title": "Magnesium-rich foods for a week of ordinary meals",
+    "related": [
+      "D13S06",
+      "D03S06"
+    ],
+    "image": "/images/guides/magnesium-rich-foods-99fedef68c9e.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D14S06-9a4af68781ad46a29cf6"
+  },
+  {
+    "id": "D14S07",
+    "slug": "best-exercise-for-osteoporosis",
+    "publishAt": "2027-01-13T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Joints & bone",
+    "topic": "Keeping bones strong",
+    "title": "Best exercise for osteoporosis: A plan that includes balance",
+    "related": [
+      "D08S06",
+      "D08S07"
+    ],
+    "image": "/images/guides/best-exercise-for-osteoporosis-9da78dd5dd09.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D14S07-4c7bec7fb34cd2179f76"
+  },
+  {
+    "id": "D14S08",
+    "slug": "dry-mouth-causes",
+    "publishAt": "2027-01-13T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Everyday changes",
+    "topic": "Hydration and dry mouth",
+    "title": "What causes dry mouth at night and during meals?",
+    "related": [
+      "D12S01"
+    ],
+    "image": "/images/guides/dry-mouth-causes-b9c65a49a7d6.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D14S08-eda89554f490a70f7c39"
+  },
+  {
+    "id": "D14S09",
+    "slug": "mammogram-age",
+    "publishAt": "2027-01-13T10:00:00-05:00",
+    "silo": "tests",
+    "category": "Tests & prevention",
+    "topic": "Screening and preventive care",
+    "title": "Mammogram age guidelines from 40 through 74 and beyond",
+    "related": [
+      "D14S04",
+      "D10S09"
+    ],
+    "image": "/images/guides/mammogram-age-363151d08ef4.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D14S09-c1557287ec240d338e40"
+  },
+  {
+    "id": "D14S10",
+    "slug": "advance-directive-vs-living-will",
+    "publishAt": "2027-01-13T10:00:00-05:00",
+    "silo": "care-planning",
+    "category": "Daily life",
+    "topic": "Screening and preventive care",
+    "title": "Advance directive vs. living will and who can speak for you",
+    "related": [
+      "D10S09",
+      "D01S10"
+    ],
+    "image": "/images/guides/advance-directive-vs-living-will-a5050c72eda9.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D14S10-9ab638d411d5dcb65cc4"
+  },
+  {
+    "id": "D15S01",
+    "slug": "vitamin-b12-foods",
+    "publishAt": "2027-01-14T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Food",
+    "topic": "Vitamins and bloodwork",
+    "title": "Vitamin B12 foods for meat eaters, vegetarians and vegans",
+    "related": [
+      "D11S09",
+      "D04S04"
+    ],
+    "image": "/images/guides/vitamin-b12-foods-29bfefe0a1f3.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D15S01-d5ea3a2023d3897fe451"
+  },
+  {
+    "id": "D15S02",
+    "slug": "resistance-bands-for-seniors",
+    "publishAt": "2027-01-14T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Movement",
+    "topic": "Strength for everyday tasks",
+    "title": "Resistance bands for seniors: Choosing tension and a safe setup",
+    "related": [
+      "D08S02",
+      "D10S02"
+    ],
+    "image": "/images/guides/resistance-bands-for-seniors-e891d435493b.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D15S02-8149507996badaae718f"
+  },
+  {
+    "id": "D15S03",
+    "slug": "does-sunscreen-expire",
+    "publishAt": "2027-01-14T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Skin",
+    "topic": "Sun exposure and everyday skin care",
+    "title": "Does sunscreen expire? How to check a bottle without a date",
+    "related": [
+      "D13S03",
+      "D04S03"
+    ],
+    "image": "/images/guides/does-sunscreen-expire-18ab412a060f.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D15S03-a0f063a35973d4a6ba9f"
+  },
+  {
+    "id": "D15S04",
+    "slug": "how-to-dispose-of-old-medications",
+    "publishAt": "2027-01-14T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Medicines",
+    "topic": "Medication safety",
+    "title": "How to dispose of old medications safely at home",
+    "related": [
+      "D01S04",
+      "D09S04"
+    ],
+    "image": "/images/guides/how-to-dispose-of-old-medications-0049340159c2.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D15S04-7a0171c3c46327810639"
+  },
+  {
+    "id": "D15S05",
+    "slug": "how-much-sleep-do-adults-need",
+    "publishAt": "2027-01-14T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Sleep & mind",
+    "topic": "Waking in the night",
+    "title": "How much sleep do adults need at 40, 60 and 70?",
+    "related": [
+      "D02S05",
+      "D05S05"
+    ],
+    "image": "/images/guides/how-much-sleep-do-adults-need-e00ff781d2de.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D15S05-a912aeb9ba2af9cf9958"
+  },
+  {
+    "id": "D15S06",
+    "slug": "mind-diet",
+    "publishAt": "2027-01-14T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Nutrition",
+    "topic": "Memory and food",
+    "title": "The MIND diet food list and what the memory trial found",
+    "related": [
+      "D10S05"
+    ],
+    "image": "/images/guides/mind-diet-ab2002a6fd31.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D15S06-d32f38f6da2b664b7fc5"
+  },
+  {
+    "id": "D15S07",
+    "slug": "thumb-arthritis",
+    "publishAt": "2027-01-14T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Joints & bone",
+    "topic": "Hands and fingers",
+    "title": "Thumb arthritis at the base of the hand: Why pinching hurts",
+    "related": [
+      "D10S07",
+      "D02S07"
+    ],
+    "image": "/images/guides/thumb-arthritis-cb8b5011dfd8.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D15S07-e22c3988b36896ae3b63"
+  },
+  {
+    "id": "D15S08",
+    "slug": "hair-shedding-vs-hair-loss",
+    "publishAt": "2027-01-14T10:00:00-05:00",
+    "silo": "longevity",
+    "category": "Everyday changes",
+    "topic": "Nails and hair",
+    "title": "Hair shedding vs. hair loss when the brush fills up",
+    "related": [
+      "D03S08"
+    ],
+    "image": "/images/guides/hair-shedding-vs-hair-loss-e87c1bc8c7c4.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D15S08-4e1849cea385e84629e0"
+  },
+  {
+    "id": "D15S09",
+    "slug": "medicare-annual-wellness-visit",
+    "publishAt": "2027-01-14T10:00:00-05:00",
+    "silo": "care-planning",
+    "category": "Tests & prevention",
+    "topic": "Screening and preventive care",
+    "title": "Medicare annual wellness visit vs. a routine physical",
+    "related": [
+      "D14S10"
+    ],
+    "image": "/images/guides/medicare-annual-wellness-visit-6c4260238514.jpg",
+    "width": 738,
+    "height": 492,
+    "edition": "r150-D15S09-afb27691ad265aec40ee"
+  },
+  {
+    "id": "D15S10",
+    "slug": "medical-alert-systems-for-seniors",
+    "publishAt": "2027-01-14T10:00:00-05:00",
+    "silo": "care-planning",
+    "category": "Daily life",
+    "topic": "Balance and staying independent",
+    "title": "Medical alert systems for seniors to use at home or away",
+    "related": [
+      "D02S02",
+      "D09S10"
+    ],
+    "image": "/images/guides/medical-alert-systems-for-seniors-a5310a03e0b9.jpg",
+    "width": 1536,
+    "height": 1024,
+    "edition": "r150-D15S10-2a6e71baefdadf29da1d"
+  }
+]

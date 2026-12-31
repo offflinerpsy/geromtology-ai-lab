@@ -1,3 +1,4 @@
+import GuideShelf from '@/components/hubs/GuideShelf';
 import type { Metadata } from 'next';
 import Link from '@/components/site/research-link';
 import EmailLeadMagnet from '@/components/funnel/EmailLeadMagnet';
@@ -9,6 +10,8 @@ import HealthyAgingInteractive, {
 import { getActivePartnersBySlot } from '@/config/partners';
 import { getReviewer } from '@/config/reviewers';
 import { medicalWebPageSchema, pageMetadata } from '@/lib/seo';
+
+export const dynamic = 'force-dynamic';
 
 const path = '/healthy-aging';
 const title = 'Healthy Aging & Longevity Guides — Evidence-Backed US Hub';
@@ -239,6 +242,8 @@ export default function HealthyAgingHubPage() {
         reviewerName={reviewer.fullName}
         lastUpdated="December 20, 2026"
       />
+
+      <GuideShelf silo="longevity" />
 
       <section className="ha-bottom-section" aria-label="Checklist and partners">
         <div className="hub-shell ha-shell">

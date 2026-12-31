@@ -1,11 +1,21 @@
+import { Buffer } from 'node:buffer';
+import { findImage } from '@/lib/guide-calendar';
 import handler from 'vinext/server/fetch-handler';
 import { videoRange, videoSizes, videoSlice } from '@/lib/video-range';
 
-// A public asset takes precedence over an app route in vinext. Handle only
-// the three MP4s before that lookup. All other requests use the stock handler.
+// Scheduled illustrations are served by the Worker, never from public assets.
+// The existing three MP4s still go through the range handler.
 export default {
   fetch(request: Request, env: CloudflareBindings, ctx: ExecutionContext) {
-    const size = videoSizes.get(new URL(request.url).pathname);
+    const { pathname } = new URL(request.url);
+    if (pathname.startsWith('/images/guides/')) {
+      const guide = findImage(pathname);
+      if (!guide || !['GET', 'HEAD'].includes(request.method)) {
+        return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store' } });
+      }
+      return guideImage(env.DB, guide.edition, request.method === 'HEAD');
+    }
+    const size = videoSizes.get(pathname);
     if (size && (request.method === 'GET' || request.method === 'HEAD')) {
       return videoResponse(request, env.ASSETS, size);
     }
@@ -41,4 +51,19 @@ async function videoResponse(request: Request, assets: Fetcher, size: number) {
   // A seek cancels the previous response. pipeTo forwards stream errors.
   void asset.body.pipeThrough(videoSlice(start, end)).pipeTo(writable).catch(() => {});
   return new Response(readable, { status: 206, headers });
+}
+
+async function guideImage(db: D1Database, edition: string, head: boolean) {
+  const jpeg = await db.prepare('SELECT jpeg FROM guide_editions WHERE edition = ?')
+    .bind(edition).first<string>('jpeg');
+  if (!jpeg) return new Response(null, { status: 503, headers: { 'Cache-Control': 'no-store' } });
+  const bytes = Buffer.from(jpeg, 'base64');
+  return new Response(head ? null : bytes, {
+    headers: {
+      'Content-Type': 'image/jpeg',
+      'Content-Length': String(bytes.byteLength),
+      'Cache-Control': 'public, max-age=31536000, immutable',
+      'X-Content-Type-Options': 'nosniff',
+    },
+  });
 }
