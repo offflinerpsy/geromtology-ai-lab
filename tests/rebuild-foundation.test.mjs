@@ -50,6 +50,18 @@ test('partners registry stays pending for zero-lost-leads fallback safety', () =
   }
 });
 
+test('an editorial update alone does not imply medical review', () => {
+  const page = medicalWebPageSchema({
+    title: 'Aging in Place Checklist by Room',
+    path: '/care-planning',
+    description: 'Home checklist for families',
+    dateModified: '2026-12-31',
+  });
+  assert.equal(page.dateModified, '2026-12-31');
+  assert.ok(!('lastReviewed' in page));
+  assert.ok(!('reviewedBy' in page));
+});
+
 test('reviewers and JSON-LD helpers contain only verified URLs and valid schema types', () => {
   for (const id of Object.keys(MEDICAL_REVIEWERS)) {
     const schema = personSchema(id);

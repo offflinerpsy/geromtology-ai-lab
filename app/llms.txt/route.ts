@@ -27,7 +27,7 @@ const llmsTxt = `# ProAge Atlas (gerontology.app)
 - [Superpower Blood Test Review (2026)](${SITE_ORIGIN}/tests/superpower-blood-test-review): Objective US review of the Superpower annual blood test membership (~$199/year base tier) vs. Function Health and routine Quest/Labcorp PhenoAge testing.
 - [TruDiagnostic Review (2026)](${SITE_ORIGIN}/tests/trudiagnostic-review): Evidence-based US review of TruDiagnostic (TruAge and DunedinPACE epigenetic clocks, ~$399–$849 per kit), scientific limits, and comparison to Clinical PhenoAge blood panels.
 - [Healthy Aging & Longevity Guides Hub](${SITE_ORIGIN}/healthy-aging): Filterable index of all PubMed-cited ProAge Atlas evidence reviews across biomarkers, fitness, muscle, supplements, brain health, and AI literacy.
-- [Proactive Care Planning & Aging in Place Guide](${SITE_ORIGIN}/care-planning): Practical US family guide comparing Aging in Place, Concierge/In-Home Care, Independent Living, Life Plan Communities (CCRC Type A/B/C), and Memory Care, including Medicare coverage boundaries.
+- [Aging in Place Checklist by Room](${SITE_ORIGIN}/care-planning): Choose from 18 tasks across six areas of the home, print a plan, discuss five family questions and compare care options.
 
 ## Evidence-Based Reviews (PubMed-Cited)
 

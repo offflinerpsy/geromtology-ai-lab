@@ -1,5 +1,6 @@
 "use client";
 
+import HomeWalk, { printHomeChecklist } from "./HomeWalk";
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
@@ -8,7 +9,6 @@ import {
   HeartHandshake,
   Home,
   RotateCcw,
-  ShieldCheck,
   Stethoscope,
   Users,
   Wallet,
@@ -39,16 +39,12 @@ export interface ReadinessChecklistItem {
 export interface CarePlanningInteractiveProps {
   careFormats: readonly CareFormatItem[];
   readinessChecklist: readonly ReadinessChecklistItem[];
-  reviewerId: string;
-  reviewerName: string;
   lastUpdated: string;
 }
 
 export default function CarePlanningInteractive({
   careFormats,
   readinessChecklist,
-  reviewerId,
-  reviewerName,
   lastUpdated,
 }: CarePlanningInteractiveProps) {
   const [activeFormatId, setActiveFormatId] = useState<string>(
@@ -99,22 +95,14 @@ export default function CarePlanningInteractive({
             <div className="cp-hero-copy">
               <span className="hub-eyebrow-pill">
                 <Compass size={14} strokeWidth={1.9} aria-hidden="true" />
-                US Family Guide · Private Planning Tools
+                Family care planning
               </span>
-              <h1>Plan for independent living before an emergency forces a rush</h1>
+              <h1>Aging in place checklist, room by room</h1>
               <p className="cp-hero-lead">
-                Compare Aging in Place, In-Home Care, Independent Living, Life Plan Communities (CCRC), and Memory Care side by side — with clear US Medicare boundaries.
+                Start where you spend the most time. Can you reach the lamp from bed? Is the hallway clear all the way to the bathroom? Walk through six areas together, mark what needs fixing and choose one job to do first. Print the list to take along.
               </p>
 
-              <div className="cp-meta-strip" aria-label="Review and disclosure information">
-                <ShieldCheck size={15} strokeWidth={1.85} aria-hidden="true" />
-                <span>
-                  Reviewed by{" "}
-                  <Link href={`/medical-review-board#${reviewerId}`}>
-                    {reviewerName}
-                  </Link>
-                </span>
-                <span className="cp-meta-dot" aria-hidden="true">·</span>
+              <div className="cp-meta-strip" aria-label="Update and disclosure information">
                 <span>Updated {lastUpdated}</span>
                 <span className="cp-meta-dot" aria-hidden="true">·</span>
                 <Link href="/affiliate-disclosure">Affiliate disclosure</Link>
@@ -122,20 +110,24 @@ export default function CarePlanningInteractive({
 
               <div className="cp-hero-actions">
                 <BeButton
-                  href="/check-ins/aging-in-place"
+                  href="#home-walk"
                   variant="primary"
                   size="lg"
                   arrow
                 >
-                  Take the 2-Minute Readiness Check-In
+                  Walk through the rooms
                 </BeButton>
                 <BeButton
                   href="#format-comparison"
                   variant="secondary"
                   size="lg"
                 >
-                  Compare 5 Care Formats
+                  Compare five care options
                 </BeButton>
+              </div>
+              <div className="walk-shortcuts">
+                <button type="button" onClick={printHomeChecklist}>Print or save as PDF</button>
+                <a href="#readiness-checklist">Five family questions</a>
               </div>
             </div>
 
@@ -145,6 +137,117 @@ export default function CarePlanningInteractive({
                 caption="Interactive 3D · Proactive Care Planning"
               />
             </div>
+          </div>
+        </div>
+      </section>
+
+      <HomeWalk />
+      <section
+        id="readiness-checklist"
+        className="hub-section cp-checklist-section"
+        aria-labelledby="readiness-checklist-heading"
+      >
+        <div className="hub-shell cp-shell">
+          <div className="cp-checklist-head">
+            <div>
+              <h2 id="readiness-checklist-heading">
+                Five questions for the family
+              </h2>
+              <p>
+                These check marks track your conversation separately from the printed home checklist. They clear on reload.
+              </p>
+            </div>
+            <div className="cp-progress-card" aria-live="polite">
+              <div className="cp-progress-top">
+                <span className="cp-progress-label">
+                  <strong>{reviewedCount}</strong> of {totalCount} topics reviewed
+                </span>
+                {reviewedCount > 0 && (
+                  <button
+                    type="button"
+                    className="cp-reset-btn"
+                    onClick={() => setCheckedTitles([])}
+                  >
+                    <RotateCcw size={13} strokeWidth={2} aria-hidden="true" />
+                    Reset
+                  </button>
+                )}
+              </div>
+              <div
+                className="cp-progress-track"
+                role="progressbar"
+                aria-valuenow={reviewedCount}
+                aria-valuemin={0}
+                aria-valuemax={totalCount}
+                aria-label="Family readiness topics reviewed"
+              >
+                <motion.div
+                  className="cp-progress-fill"
+                  initial={false}
+                  animate={{ scaleX: progressRatio }}
+                  transition={
+                    prefersReducedMotion
+                      ? { duration: 0 }
+                      : { duration: 0.35, ease: EASE_OUT }
+                  }
+                />
+              </div>
+            </div>
+          </div>
+
+          <ul className="cp-checklist">
+            {readinessChecklist.map((item, idx) => {
+              const isChecked = checkedTitles.includes(item.title);
+              return (
+                <li key={item.title}>
+                  <button
+                    type="button"
+                    aria-pressed={isChecked}
+                    data-checked={isChecked ? "true" : "false"}
+                    className="cp-check-item"
+                    onClick={() => toggleChecklistItem(item.title)}
+                  >
+                    <span className="cp-check-circle" aria-hidden="true">
+                      <AnimatePresence initial={false}>
+                        {isChecked ? (
+                          <motion.span
+                            key="check"
+                            initial={
+                              prefersReducedMotion
+                                ? { scale: 1, opacity: 1 }
+                                : { scale: 0.5, opacity: 0 }
+                            }
+                            animate={{ scale: 1, opacity: 1 }}
+                            exit={
+                              prefersReducedMotion
+                                ? { opacity: 0 }
+                                : { scale: 0.6, opacity: 0 }
+                            }
+                            transition={
+                              prefersReducedMotion
+                                ? { duration: 0 }
+                                : SPRING_GENTLE
+                            }
+                            className="cp-check-icon"
+                          >
+                            <Check size={16} strokeWidth={2.6} />
+                          </motion.span>
+                        ) : (
+                          <span className="cp-check-num">{idx + 1}</span>
+                        )}
+                      </AnimatePresence>
+                    </span>
+                    <span className="cp-check-copy">
+                      <strong>{item.title}</strong>
+                      <span>{item.detail}</span>
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="family-next">
+            <p>For a closer look at daily routines, the <Link href="/check-ins/aging-in-place">private home check-in</Link> asks eight questions about getting around, medications and support.</p>
           </div>
         </div>
       </section>
@@ -324,113 +427,6 @@ export default function CarePlanningInteractive({
               </motion.div>
             )}
           </AnimatePresence>
-        </div>
-      </section>
-
-      <section
-        id="readiness-checklist"
-        className="hub-section cp-checklist-section"
-        aria-labelledby="readiness-checklist-heading"
-      >
-        <div className="hub-shell cp-shell">
-          <div className="cp-checklist-head">
-            <div>
-              <h2 id="readiness-checklist-heading">
-                Five-point family readiness checklist
-              </h2>
-              <p>
-                Tap each topic as your family reviews it during a calm visit or phone call. Progress stays private in this browser tab.
-              </p>
-            </div>
-            <div className="cp-progress-card" aria-live="polite">
-              <div className="cp-progress-top">
-                <span className="cp-progress-label">
-                  <strong>{reviewedCount}</strong> of {totalCount} topics reviewed
-                </span>
-                {reviewedCount > 0 && (
-                  <button
-                    type="button"
-                    className="cp-reset-btn"
-                    onClick={() => setCheckedTitles([])}
-                  >
-                    <RotateCcw size={13} strokeWidth={2} aria-hidden="true" />
-                    Reset
-                  </button>
-                )}
-              </div>
-              <div
-                className="cp-progress-track"
-                role="progressbar"
-                aria-valuenow={reviewedCount}
-                aria-valuemin={0}
-                aria-valuemax={totalCount}
-                aria-label="Family readiness topics reviewed"
-              >
-                <motion.div
-                  className="cp-progress-fill"
-                  initial={false}
-                  animate={{ scaleX: progressRatio }}
-                  transition={
-                    prefersReducedMotion
-                      ? { duration: 0 }
-                      : { duration: 0.35, ease: EASE_OUT }
-                  }
-                />
-              </div>
-            </div>
-          </div>
-
-          <ul className="cp-checklist">
-            {readinessChecklist.map((item, idx) => {
-              const isChecked = checkedTitles.includes(item.title);
-              return (
-                <li key={item.title}>
-                  <button
-                    type="button"
-                    aria-pressed={isChecked}
-                    data-checked={isChecked ? "true" : "false"}
-                    className="cp-check-item"
-                    onClick={() => toggleChecklistItem(item.title)}
-                  >
-                    <span className="cp-check-circle" aria-hidden="true">
-                      <AnimatePresence initial={false}>
-                        {isChecked ? (
-                          <motion.span
-                            key="check"
-                            initial={
-                              prefersReducedMotion
-                                ? { scale: 1, opacity: 1 }
-                                : { scale: 0.5, opacity: 0 }
-                            }
-                            animate={{ scale: 1, opacity: 1 }}
-                            exit={
-                              prefersReducedMotion
-                                ? { opacity: 0 }
-                                : { scale: 0.6, opacity: 0 }
-                            }
-                            transition={
-                              prefersReducedMotion
-                                ? { duration: 0 }
-                                : SPRING_GENTLE
-                            }
-                            className="cp-check-icon"
-                          >
-                            <Check size={16} strokeWidth={2.6} />
-                          </motion.span>
-                        ) : (
-                          <span className="cp-check-num">{idx + 1}</span>
-                        )}
-                      </AnimatePresence>
-                    </span>
-                    <span className="cp-check-copy">
-                      <strong>{item.title}</strong>
-                      <span>{item.detail}</span>
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
         </div>
       </section>
 

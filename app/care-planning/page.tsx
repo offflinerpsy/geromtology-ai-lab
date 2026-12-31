@@ -3,18 +3,15 @@ import Link from '@/components/site/research-link';
 import EmailLeadMagnet from '@/components/funnel/EmailLeadMagnet';
 import PartnerSpotlight from '@/components/funnel/PartnerSpotlight';
 import BeFaqAccordion from '@/components/hubs/BeFaqAccordion';
-import CarePlanningInteractive, {
-  type CareFormatItem,
-  type ReadinessChecklistItem,
-} from '@/components/hubs/CarePlanningInteractive';
+import type { CareFormatItem, ReadinessChecklistItem } from '@/components/hubs/CarePlanningInteractive';
+import CarePlanningInteractive from '@/components/hubs/CarePlanningInteractive';
 import { getActivePartnersBySlot } from '@/config/partners';
-import { getReviewer } from '@/config/reviewers';
 import { faqPageSchema, medicalWebPageSchema, pageMetadata } from '@/lib/seo';
 
 const path = '/care-planning';
-const title = 'Aging in Place Checklist & US Senior Care Planning Guide (2026)';
+const title = 'Aging in Place Checklist by Room (Printable)';
 const description =
-  'Calm, practical US family guide comparing Aging in Place, Concierge Home Care, Independent Living, Life Plan Communities (CCRC), and Memory Care, including Medicare coverage boundaries.';
+  'Check 18 everyday tasks in six areas of the home. Mark what needs fixing, choose who can help and print your aging in place checklist without signing up.';
 
 export const metadata: Metadata = pageMetadata(title, description, path, {
   keywords: [
@@ -110,30 +107,25 @@ const careFormats: readonly CareFormatItem[] = [
 
 const readinessChecklist: readonly ReadinessChecklistItem[] = [
   {
-    title: 'Walk the home for single-level flow and fall hazards',
-    detail:
-      'Note front-step barriers, bathroom grab bars, non-slip shower flooring, loose rugs, stair handrails, and motion-activated night lighting between bed and bath.',
+    title: "What would make a regular day easier?",
+    detail: "Ask the person who lives here to choose the first change. Agree on what should stay just as it is."
   },
   {
-    title: 'Map everyday backup support before an emergency',
-    detail:
-      'Write down who can cover groceries, pharmacy pickups, and doctor rides if driving slows down or a temporary illness keeps a parent home for two weeks.',
+    title: "Who could take over a regular errand?",
+    detail: "Choose a real trip, such as a Tuesday pharmacy pickup. Ask one person to cover it and agree on how to reach them if plans change."
   },
   {
-    title: 'Confirm legal, medical, and HIPAA documents',
-    detail:
-      'Verify where the Healthcare Proxy / Durable Power of Attorney, advance directive, updated medication list, and HIPAA release forms are stored and who holds copies.',
+    title: "Could the right person find the paperwork?",
+    detail: "Locate the medication list, health care proxy, advance directive and any signed release forms. Check who has the latest copies."
   },
   {
-    title: 'Separate Medicare myths from real out-of-pocket budgets',
-    detail:
-      'Compare local hourly home-care rates, Independent Living monthly rents, CCRC Type A/B/C entrance fee refund rules, and any active long-term care insurance policy triggers.',
+    title: "What would a week of help cost?",
+    detail: "Ask a local agency about its hourly rate and minimum visit length. Price a typical week and check what your plan would actually cover."
   },
   {
-    title: 'Schedule calm, unhurried family tours while health is stable',
-    detail:
-      'Visiting two or three local options early preserves personal choice, wait-list access, and clear preferences instead of deciding under hospital discharge pressure.',
-  },
+    title: "Which care options would you like to visit?",
+    detail: "Ask what matters most about staying home. Pick a service to call or a community to visit together, and put a date on the calendar."
+  }
 ];
 
 const faqItems = [
@@ -172,16 +164,13 @@ const faqItems = [
   },
 ];
 
-const reviewer = getReviewer('kiryl-prashchayeu');
-
 const structuredData = [
   medicalWebPageSchema({
     title,
     description,
     path,
     datePublished: '2026-12-19',
-    dateModified: '2026-12-19',
-    reviewerId: 'kiryl-prashchayeu',
+    dateModified: '2026-12-31',
   }),
   faqPageSchema(faqItems),
 ];
@@ -204,9 +193,7 @@ export default function CarePlanningHubPage() {
       <CarePlanningInteractive
         careFormats={careFormats}
         readinessChecklist={readinessChecklist}
-        reviewerId={reviewer.id}
-        reviewerName={reviewer.fullName}
-        lastUpdated="December 19, 2026"
+        lastUpdated="December 31, 2026"
       />
 
       <section className="cp-bottom-section" aria-label="Planning checklist and partners">

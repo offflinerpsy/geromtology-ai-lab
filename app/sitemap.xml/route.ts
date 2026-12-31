@@ -3,6 +3,8 @@ import { pages } from '@/lib/site-content';
 import { healthCheckIns } from '@/lib/health-checkins';
 
 const updated = new Set([
+  '/care-planning', '/tests', '/laboratory/ai-evaluation',
+  '/laboratory/biomarkers', '/laboratory/evidence',
   '/', '/healthy-aging', '/articles/strength-training-after-80',
   '/articles/grip-strength-test', '/editorial-policy', '/medical-review-board',
 ]);

@@ -91,9 +91,10 @@ export function medicalWebPageSchema(input: {
     publisher: { '@id': `${SITE_ORIGIN}/#organization` },
     ...(input.about ? { about: { '@type': 'MedicalCondition', name: input.about } } : {}),
     ...(input.datePublished ? { datePublished: input.datePublished } : {}),
-    ...(input.dateModified ? { dateModified: input.dateModified, lastReviewed: input.dateModified } : {}),
+    ...(input.dateModified ? { dateModified: input.dateModified } : {}),
     ...(reviewer
       ? {
+          ...(input.dateModified ? { lastReviewed: input.dateModified } : {}),
           reviewedBy: {
             '@type': 'Person',
             '@id': `${SITE_ORIGIN}${reviewer.profilePath}#person`,

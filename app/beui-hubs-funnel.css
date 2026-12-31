@@ -1110,3 +1110,68 @@
     transform: none !important;
   }
 }
+
+/* The same check marks appear on paper and on screen. */
+.walk {padding:clamp(32px,5vw,64px) 0; color:var(--ink); font:400 1.06rem/1.55 var(--font-sans)}
+.cp-page :is(#first-job,#home-walk,#readiness-checklist,#format-comparison){scroll-margin-top:4px}
+.walk-intro,.walk-actions {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px}
+.walk-intro>div {max-width:64ch}
+.walk h2,.walk h3,.walk legend {font: 550 clamp(1.65rem,2.45vw,2.25rem)/1.17 var(--font-display);letter-spacing:-.035em;margin:0 0 12px}
+.walk h3 {font-size:1.58rem}
+.walk p {margin:0}
+.walk a,.walk-actions button+button {text-decoration:underline;text-underline-offset:4px;color:#244a61}
+.walk a {display:inline-block;padding:7px 0}
+.walk-rooms {display:grid;grid-template-columns:1fr 1fr;gap:28px 58px;margin:30px 0}
+.walk fieldset {min-width:0;border:0;padding:0;margin:0}
+.walk legend {font-size:1.32rem;float:left;width:100%;padding:14px 0 0;border-top:1px solid #aab9bc}
+.walk fieldset label:first-of-type {clear:both}
+.walk label {cursor:pointer;display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:9px 0}
+.walk label:has(input:checked) span {color:#184f65;font-weight:600}
+.walk input:is([type=checkbox],[type=radio]) {appearance:auto;display:block;flex:0 0 21px;width:21px;height:21px;accent-color:#244a61;margin:3px 0 0;cursor:pointer}
+.walk :is(input,button,a):focus-visible {outline:3px solid #246888;outline-offset:4px}
+.walk-plan {background:#edf1f0;padding:clamp(20px,3vw,36px);border-radius:18px}
+.walk-choices>p {margin-bottom:8px}
+.walk-write {display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;max-width:780px;margin-top:12px}
+.walk-write label {display:block;min-width:0;font-weight:600}
+.walk-write input {background:white;font:400 1rem/1.5 var(--font-sans);padding:12px;margin-top:5px;border:1px solid #71858c;border-radius:8px;width:100%;display:block}
+.walk-actions {justify-content:start;margin:22px 0 14px}
+.walk-actions button {border:0;background:none;color:inherit;cursor:pointer;font:600 1rem var(--font-sans);min-height:46px;padding:6px 0}
+.walk-actions button:first-child {background:#203e51;color:white;padding:12px 22px;border-radius:26px}
+.walk .walk-private,.walk .walk-notes {color:#445860;font-size:.96rem;max-width:82ch}
+.walk .walk-notes {margin:24px 0 8px}
+.walk .walk-notes a {display:inline;padding:0}
+.walk-paper {display:none}
+.cp-hero .walk-shortcuts {display:flex;flex-wrap:wrap;gap:8px 24px;margin:14px 0 0;align-items:center}
+.walk-shortcuts a,.walk-shortcuts button {padding:10px 0;cursor:pointer;font:550 1rem/1.4 var(--font-sans);text-decoration:underline;text-underline-offset:4px;border:0;color:#244a61;background:none}
+@media(max-width:800px){
+  .walk-rooms,.walk-write {grid-template-columns:1fr;gap:18px}
+  .walk-write {gap:0}
+  .cp-hero .walk-shortcuts {gap:0 18px}
+  .walk-rooms {margin-top:15px}
+  .walk-actions {gap:8px 20px}
+  .cp-hero .cp-hero-visual {display:none}
+}
+@media print{
+  @page home-walk { margin:0.48in; size:auto }
+  html[data-print-home] .walk { page:home-walk }
+  html[data-print-home],html[data-print-home] body,html[data-print-home] :is(main,.walk,.walk .cp-shell) {background:white!important;color:#111!important;overflow:visible!important;height:auto!important;min-height:0!important;display:block!important;max-width:none!important;width:100%!important;padding:0!important;margin:0!important;transform:none!important}
+  html[data-print-home] body *:not(:has(.walk),.walk,.walk *) {display:none!important}
+  html[data-print-home] .walk :is(.walk-intro,.walk-choices,.walk-actions,.walk-private,.walk-notes,.walk-more) {display:none!important}
+  html[data-print-home] .walk .walk-paper {display:block;font:10pt/1.3 var(--font-sans)}
+  html[data-print-home] .walk h2.walk-paper {font:600 22pt/1.13 var(--font-display);margin:9pt 0 6pt}
+  .walk .walk-rooms {display:grid;grid-template-columns:1fr 1fr;gap:12pt 21pt;margin:18pt 0 14pt}
+  .walk fieldset {break-inside:avoid}
+  .walk legend {padding:8pt 0 0;margin-bottom:5pt;font-size:13pt}
+  .walk fieldset label {min-height:0;gap:8pt;font:11.5pt/1.31 var(--font-sans);padding:3pt 0}
+  .walk fieldset label span {font-weight:400!important;color:#111!important}
+  .walk input[type=checkbox] {appearance:none;flex:0 0 10pt;width:10pt;height:10pt;border:1pt solid #182e3d;border-radius:1pt;background:none;margin-top:1pt}
+  .walk input[type=checkbox]:checked {background:#1c3a4c!important;box-shadow:inset 0 0 0 1.4pt white;print-color-adjust:exact}
+  .walk .walk-plan {break-inside:avoid;padding:12pt 0;border-top:1pt solid #71858c;border-radius:0;background:white}
+  .walk h3 {font-size:14pt}
+  .walk-plan .walk-paper p {margin:9pt 0;overflow-wrap:anywhere}
+}
+.cp-page .family-next { max-width:68ch; margin-top:32px; font-size:1.08rem; line-height:1.65; }
+.family-next a {color:#244a61; text-decoration:underline; text-underline-offset:4px;}
+@media (scripting: none) {
+  .walk-shortcuts button, .walk-actions button, .walk-jump, .walk-plan { display:none; }
+}

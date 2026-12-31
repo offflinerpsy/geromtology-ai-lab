@@ -84,6 +84,9 @@ export default function Home() {
               </Link>
             </p>
             <div className="home-project-links">
+              <Link className="text-link" href="/healthy-aging">
+                Explore healthy aging guides
+              </Link>
               <Link className="text-link" href="/medical-review-board">
                 Medical Review Board
               </Link>

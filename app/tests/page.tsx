@@ -175,6 +175,22 @@ export default function TestsHubPage() {
         <div className="container">
           <p className="eyebrow">Next steps</p>
           <div>
+            <Link href="/tests/function-health-vs-superpower">
+              <span>Compare memberships</span>
+              <strong>Function Health vs. Superpower</strong>
+            </Link>
+            <Link href="/tests/function-health-review">
+              <span>Blood testing</span>
+              <strong>What Function Health includes</strong>
+            </Link>
+            <Link href="/tests/superpower-blood-test-review">
+              <span>Blood testing</span>
+              <strong>What to check before ordering Superpower</strong>
+            </Link>
+            <Link href="/tests/trudiagnostic-review">
+              <span>DNA methylation</span>
+              <strong>What a TruDiagnostic result can tell you</strong>
+            </Link>
             <Link href="/tests/phenoage-blood-test-panel">
               <span>Ordering guide</span>
               <strong>PhenoAge blood test panel (Quest &amp; Labcorp)</strong>
