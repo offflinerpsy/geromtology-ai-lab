@@ -10,6 +10,13 @@
 .art figcaption { font-size:0.935rem; line-height:1.5; color:var(--soft); margin-top:14px; max-width:52ch; }
 .issue .cite.cite { font-size:.79em; color:#2f5365; font-weight:600; text-decoration:none; white-space:nowrap; }
 .issue a:focus-visible, .issue summary:focus-visible { outline:2px solid #29566d; outline-offset:4px; }
+.toolLinks, .socialLinks { display:flex; flex-wrap:wrap; align-items:baseline; gap:10px 20px; line-height:1.55; }
+.toolLinks { margin-top:20px; }
+.story .nextStep { margin:0 0 20px; font-size:1.0625rem; line-height:1.8; }
+.story :global(.funnel-lead-eyebrow) { padding:0; background:none; color:var(--soft); font-size:.9rem; }
+.story :global(.funnel-lead-card) svg[aria-hidden="true"] { display:none; }
+.socialLinks { margin-block:24px 36px; color:var(--soft); font-size:.96rem; gap:8px 16px; }
+.toolLinks a, .socialLinks a { color:var(--ink); text-decoration:underline; text-underline-offset:4px; overflow-wrap:anywhere; }
 .table { margin:32px 0; container-type:inline-size; }
 .table table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:1rem; line-height:1.57; }
 .table thead { border-block:2px solid #304752; }

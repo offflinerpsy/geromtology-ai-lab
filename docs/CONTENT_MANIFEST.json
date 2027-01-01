@@ -89,7 +89,16 @@
       "primary_keyword_us": "function health vs superpower",
       "funnel_goal": "email_pdf_capture + blood_panel_partner",
       "partner_slot": "blood_panel",
-      "linked_social_videos": [],
+      "linked_social_videos": [
+        {
+          "platform": "youtube_shorts",
+          "url": "https://youtube.com/shorts/-cNHzwPll5U"
+        },
+        {
+          "platform": "instagram_reel",
+          "url": "https://www.instagram.com/gerontology.app/reel/DhLG62jxhS2/"
+        }
+      ],
       "status": "published"
     },
     {
@@ -246,7 +255,12 @@
       "primary_keyword_us": "grip strength test",
       "funnel_goal": "muscle_function_checkin + phenoage_calculator",
       "partner_slot": null,
-      "linked_social_videos": [],
+      "linked_social_videos": [
+        {
+          "platform": "instagram_reel",
+          "url": "https://www.instagram.com/gerontology.app/reel/DhlvrieRxlV/"
+        }
+      ],
       "status": "published"
     },
     {
@@ -790,7 +804,20 @@
       "primary_keyword_us": "high protein breakfast",
       "funnel_goal": "/healthy-aging",
       "partner_slot": null,
-      "linked_social_videos": [],
+      "linked_social_videos": [
+        {
+          "platform": "instagram_reel",
+          "url": "https://www.instagram.com/gerontology.app/reel/Dhn2JNjxlil/"
+        },
+        {
+          "platform": "youtube_shorts",
+          "url": "https://www.youtube.com/shorts/TUINvYHv-ZQ"
+        },
+        {
+          "platform": "facebook_reel",
+          "url": "https://www.facebook.com/reel/4783562491890599"
+        }
+      ],
       "status": "scheduled",
       "publish_at": "2026-12-31T10:00:00-05:00"
     },
@@ -801,7 +828,20 @@
       "primary_keyword_us": "how many steps in a mile",
       "funnel_goal": "/articles/vo2-max-smartwatch-accuracy",
       "partner_slot": null,
-      "linked_social_videos": [],
+      "linked_social_videos": [
+        {
+          "platform": "instagram_reel",
+          "url": "https://www.instagram.com/gerontology.app/reel/Dhn7GBzRPK4/"
+        },
+        {
+          "platform": "youtube_shorts",
+          "url": "https://www.youtube.com/shorts/qcx3Yr6Bed8"
+        },
+        {
+          "platform": "facebook_reel",
+          "url": "https://www.facebook.com/reel/1710738980405649"
+        }
+      ],
       "status": "scheduled",
       "publish_at": "2026-12-31T10:00:00-05:00"
     },
@@ -812,7 +852,20 @@
       "primary_keyword_us": "age spots on hands",
       "funnel_goal": "/tools/check-ins/skin",
       "partner_slot": null,
-      "linked_social_videos": [],
+      "linked_social_videos": [
+        {
+          "platform": "instagram_reel",
+          "url": "https://www.instagram.com/gerontology.app/reel/Dhn8v1cxSAy/"
+        },
+        {
+          "platform": "youtube_shorts",
+          "url": "https://www.youtube.com/shorts/ihLMInG0O6k"
+        },
+        {
+          "platform": "facebook_reel",
+          "url": "https://www.facebook.com/reel/5901283143429535"
+        }
+      ],
       "status": "scheduled",
       "publish_at": "2026-12-31T10:00:00-05:00"
     },
@@ -823,7 +876,20 @@
       "primary_keyword_us": "grapefruit and medications",
       "funnel_goal": "/tools/check-ins/general-health",
       "partner_slot": null,
-      "linked_social_videos": [],
+      "linked_social_videos": [
+        {
+          "platform": "instagram_reel",
+          "url": "https://www.instagram.com/gerontology.app/reel/Dhn-d-NxF7O/"
+        },
+        {
+          "platform": "youtube_shorts",
+          "url": "https://www.youtube.com/shorts/9SYDlZgsb8Y"
+        },
+        {
+          "platform": "facebook_reel",
+          "url": "https://www.facebook.com/reel/29356384967390001"
+        }
+      ],
       "status": "scheduled",
       "publish_at": "2026-12-31T10:00:00-05:00"
     },
@@ -834,7 +900,20 @@
       "primary_keyword_us": "why do i wake up at 3am",
       "funnel_goal": "/tools/check-ins/sleep",
       "partner_slot": null,
-      "linked_social_videos": [],
+      "linked_social_videos": [
+        {
+          "platform": "instagram_reel",
+          "url": "https://www.instagram.com/gerontology.app/reel/DhoAMrlRJjU/"
+        },
+        {
+          "platform": "youtube_shorts",
+          "url": "https://www.youtube.com/shorts/Jijv8EPrY_g"
+        },
+        {
+          "platform": "facebook_reel",
+          "url": "https://www.facebook.com/reel/2411782016250927"
+        }
+      ],
       "status": "scheduled",
       "publish_at": "2026-12-31T10:00:00-05:00"
     },
@@ -845,7 +924,20 @@
       "primary_keyword_us": "do collagen supplements work",
       "funnel_goal": "/tools/check-ins/skin",
       "partner_slot": null,
-      "linked_social_videos": [],
+      "linked_social_videos": [
+        {
+          "platform": "instagram_reel",
+          "url": "https://www.instagram.com/gerontology.app/reel/DhoBlPmxIY1/"
+        },
+        {
+          "platform": "youtube_shorts",
+          "url": "https://www.youtube.com/shorts/SBOmB48AjtI"
+        },
+        {
+          "platform": "facebook_reel",
+          "url": "https://www.facebook.com/reel/2643223619509557"
+        }
+      ],
       "status": "scheduled",
       "publish_at": "2026-12-31T10:00:00-05:00"
     },
@@ -856,7 +948,20 @@
       "primary_keyword_us": "knee pain going down stairs",
       "funnel_goal": "/tools/check-ins/pain",
       "partner_slot": null,
-      "linked_social_videos": [],
+      "linked_social_videos": [
+        {
+          "platform": "instagram_reel",
+          "url": "https://www.instagram.com/gerontology.app/reel/DhoDJAERKdo/"
+        },
+        {
+          "platform": "youtube_shorts",
+          "url": "https://www.youtube.com/shorts/OvvUQd7vzv4"
+        },
+        {
+          "platform": "facebook_reel",
+          "url": "https://www.facebook.com/reel/1878267943417218"
+        }
+      ],
       "status": "scheduled",
       "publish_at": "2026-12-31T10:00:00-05:00"
     },
@@ -867,7 +972,20 @@
       "primary_keyword_us": "ridges in fingernails",
       "funnel_goal": "/tools/check-ins/general-health",
       "partner_slot": null,
-      "linked_social_videos": [],
+      "linked_social_videos": [
+        {
+          "platform": "instagram_reel",
+          "url": "https://www.instagram.com/gerontology.app/reel/DhoFNqIRN62/"
+        },
+        {
+          "platform": "youtube_shorts",
+          "url": "https://www.youtube.com/shorts/RiekVXImT8g"
+        },
+        {
+          "platform": "facebook_reel",
+          "url": "https://www.facebook.com/reel/1225032443390840"
+        }
+      ],
       "status": "scheduled",
       "publish_at": "2026-12-31T10:00:00-05:00"
     },
@@ -878,7 +996,20 @@
       "primary_keyword_us": "how to measure blood pressure at home",
       "funnel_goal": "/tests",
       "partner_slot": null,
-      "linked_social_videos": [],
+      "linked_social_videos": [
+        {
+          "platform": "instagram_reel",
+          "url": "https://www.instagram.com/gerontology.app/reel/DhoG6uLxrM-/"
+        },
+        {
+          "platform": "youtube_shorts",
+          "url": "https://www.youtube.com/shorts/060aQJygEBw"
+        },
+        {
+          "platform": "facebook_reel",
+          "url": "https://www.facebook.com/reel/1863155401577235"
+        }
+      ],
       "status": "scheduled",
       "publish_at": "2026-12-31T10:00:00-05:00"
     },
@@ -889,7 +1020,20 @@
       "primary_keyword_us": "caregiver burnout",
       "funnel_goal": "/check-ins/aging-in-place",
       "partner_slot": null,
-      "linked_social_videos": [],
+      "linked_social_videos": [
+        {
+          "platform": "instagram_reel",
+          "url": "https://www.instagram.com/gerontology.app/reel/DhoIMzHR6RH/"
+        },
+        {
+          "platform": "youtube_shorts",
+          "url": "https://www.youtube.com/shorts/JvEXUwaZMDs"
+        },
+        {
+          "platform": "facebook_reel",
+          "url": "https://www.facebook.com/reel/2558550497968184"
+        }
+      ],
       "status": "scheduled",
       "publish_at": "2026-12-31T10:00:00-05:00"
     },
@@ -1209,8 +1353,8 @@
       "funnel_goal": "/tests",
       "partner_slot": null,
       "linked_social_videos": [],
-      "status": "scheduled",
-      "publish_at": "2027-01-03T10:00:00-05:00"
+      "status": "published",
+      "publish_at": "2027-01-01T10:00:00-05:00"
     },
     {
       "url": "/articles/30-second-chair-stand-test",

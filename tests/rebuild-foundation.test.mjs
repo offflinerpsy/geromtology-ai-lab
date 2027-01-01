@@ -6,6 +6,7 @@ import { activeSocialLinks, socialSameAsUrls } from '../config/socials.ts';
 import { PARTNER_OFFERS, getActivePartnersBySlot, getPartnersBySlot } from '../config/partners.ts';
 import { MEDICAL_REVIEWERS, personSchema } from '../config/reviewers.ts';
 import { validateLead } from '../lib/leads.ts';
+import { guidePaths } from '../lib/guide-calendar.ts';
 import { pages } from '../lib/site-content.ts';
 import { healthCheckIns } from '../lib/health-checkins.ts';
 
@@ -142,12 +143,15 @@ test('validateLead accepts valid submissions and rejects bots, bad emails, silos
   }
 });
 
-test('CONTENT_MANIFEST published URLs match sitemap publicPaths 1:1', () => {
+test('Published URLs and released calendar entries match the sitemap 1:1', () => {
   const manifestRaw = fs.readFileSync(new URL('../docs/CONTENT_MANIFEST.json', import.meta.url), 'utf8');
   const manifest = JSON.parse(manifestRaw);
   assert.ok(Array.isArray(manifest.pages), 'manifest.pages must be an array');
 
-  const published = manifest.pages.filter((p) => p.status === 'published').map((p) => p.url);
+  const cutoff = Date.parse('2027-01-01T15:00:00Z');
+  const published = manifest.pages
+    .filter(p => p.status === 'published' || (p.status === 'scheduled' && Date.parse(p.publish_at) <= cutoff))
+    .map(p => p.url);
   const publishedSet = new Set(published);
   assert.equal(published.length, publishedSet.size, 'duplicate published URLs found in CONTENT_MANIFEST.json');
 
@@ -158,7 +162,8 @@ test('CONTENT_MANIFEST published URLs match sitemap publicPaths 1:1', () => {
   const staticPaths = [...match[1].matchAll(/^\s*'([^']+)',?\s*$/gm)].map((m) => m[1]);
   const dynamicPages = Object.keys(pages).map((p) => '/' + p);
   const dynamicChecks = healthCheckIns.map((check) => '/tools/check-ins/' + check.slug);
-  const sitemapSet = new Set([...staticPaths, ...dynamicPages, ...dynamicChecks]);
+  const guides = guidePaths(cutoff).paths.map(g => g.path);
+  const sitemapSet = new Set([...staticPaths, ...dynamicPages, ...dynamicChecks, ...guides]);
 
   const missingInSitemap = [...publishedSet].filter((url) => !sitemapSet.has(url));
   const missingInManifest = [...sitemapSet].filter((url) => !publishedSet.has(url));

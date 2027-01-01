@@ -6,12 +6,15 @@ import MedicalReviewerBadge from '@/components/funnel/MedicalReviewerBadge';
 import ArticleFunnelStack from '@/components/funnel/ArticleFunnelStack';
 import VideoEmbed from '@/components/funnel/VideoEmbed';
 import BeFaqAccordion from '@/components/hubs/BeFaqAccordion';
+import { RecentGuides } from '@/components/hubs/GuideShelf';
 import {
   faqPageSchema,
   medicalWebPageSchema,
   pageMetadata,
   webApplicationSchema,
 } from '@/lib/seo';
+
+export const dynamic = 'force-dynamic';
 
 const path = '/calculators/phenoage-biological-age-calculator';
 const title = 'Biological Age Calculator: Free Levine PhenoAge Blood Test (US Units)';
@@ -383,6 +386,7 @@ export default function PhenoAgeCalculatorPage() {
               </ul>
             </div>
           </section>
+          <RecentGuides silos={['tests', 'longevity']} />
         </div>
       </div>
     </main>

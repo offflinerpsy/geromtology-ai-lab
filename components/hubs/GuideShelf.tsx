@@ -1,6 +1,25 @@
 import { hubs, publishedGuides, type Silo } from '@/lib/guide-calendar';
 import styles from './GuideShelf.module.css';
 
+export function RecentGuides({ silos }: { silos?: Silo[] }) {
+  const guides = publishedGuides()
+    .filter(guide => !silos || silos.includes(guide.silo))
+    .sort((a, b) => b.publishAt.localeCompare(a.publishAt) ||
+      (silos ? silos.indexOf(a.silo) - silos.indexOf(b.silo) : 0))
+    .slice(0, 4);
+  if (!guides.length) return null;
+  return (
+    <section aria-labelledby="recent-guides-heading" className={styles.shelf}>
+      <h2 id="recent-guides-heading">Recent practical guides</h2>
+      <ul>
+        {guides.map(guide => (
+          <li key={guide.slug}><a href={'/articles/' + guide.slug}>{guide.title}</a></li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export default function GuideShelf({ silo }: { silo: Silo }) {
   const articles = publishedGuides().filter(g => g.silo === silo)
     .sort((a, b) => b.publishAt.localeCompare(a.publishAt));

@@ -1,5 +1,31 @@
-import {pageMetadata} from '@/lib/seo';
-import {DocumentLink as Link} from '@/components/site/research-link';
+import { pageMetadata } from '@/lib/seo';
+import { DocumentLink as Link } from '@/components/site/research-link';
 import Instruments from '@/components/atlas/instruments';
+import { RecentGuides } from '@/components/hubs/GuideShelf';
+
+export const dynamic = 'force-dynamic';
+
 export const metadata=pageMetadata('Health check-ins & research tools — ProAge Atlas','Choose an English health questionnaire, explore clinical PhenoAge or calculate the sample size for a study.','/tools');
-export default function Page(){return <main id="main" className="atlas tools-directory"><div className="atlas-container"><header className="atlas-heading"><h1>A useful place<br/><em>to begin.</em></h1><p className="atlas-lead">Check in on everyday wellbeing, explore a measurement or plan a study.</p></header><Link className="checkins-feature" href="/tools/check-ins"><div><h2>Health <em>check-ins.</em></h2><p>Short, step-by-step questionnaires covering mood, sleep, strength and everyday health. Your answers stay in this tab.</p></div><span>Choose a check-in</span></Link><Instruments/><p className="workspace-secondary">These tools support reflection and research. Results do not provide a diagnosis.</p></div></main>}
+
+export default function Page() {
+  return (
+    <main id="main" className="atlas tools-directory">
+      <div className="atlas-container">
+        <header className="atlas-heading">
+          <h1>A useful place<br/><em>to begin.</em></h1>
+          <p className="atlas-lead">Check in on everyday wellbeing, explore a measurement or plan a study.</p>
+        </header>
+        <Link className="checkins-feature" href="/tools/check-ins">
+          <div>
+            <h2>Health <em>check-ins.</em></h2>
+            <p>Short, step-by-step questionnaires covering mood, sleep, strength and everyday health. Your answers stay in this tab.</p>
+          </div>
+          <span>Choose a check-in</span>
+        </Link>
+        <Instruments />
+        <p className="workspace-secondary">These tools support reflection and research. Results do not provide a diagnosis.</p>
+        <RecentGuides />
+      </div>
+    </main>
+  );
+}

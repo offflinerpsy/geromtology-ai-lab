@@ -9,7 +9,9 @@ const raw = path => readFileSync(new URL('../' + path, import.meta.url));
 const data = path => JSON.parse(raw(path));
 const items = data('content/guides/schedule.json');
 const manifest = data('docs/CONTENT_MANIFEST.json');
-const evergreen = new Set(manifest.pages.filter(p => p.status === 'published').map(p => p.url));
+const trial = 'D04S09';
+const trialPath = '/articles/lipoprotein-a-test';
+const evergreen = new Set(manifest.pages.filter(p => p.status === 'published' && p.url !== trialPath).map(p => p.url));
 const start = Date.parse('2026-12-31T15:00:00Z');
 const day = 86400000;
 
@@ -19,7 +21,9 @@ test('Each daily release is atomic, repeatable and finite, including New Year', 
   for (let i = 0; i < 15; i++) {
     const at = start + day * i;
     const live = publishedGuides(at);
-    assert.equal(live.length, (i + 1) * 10);
+    const broughtForward = i === 1 || i === 2;
+    assert.equal(live.length, (i + 1) * 10 + Number(broughtForward));
+    assert.equal(live.some(g => g.id === trial), i >= 1);
     assert.deepEqual(live, publishedGuides(at + day - 1));
     assert.deepEqual(guidePaths(at).paths, live.map(g => ({
       path: '/articles/' + g.slug, date: g.publishAt.slice(0,10),
@@ -38,18 +42,21 @@ test('Each daily release is atomic, repeatable and finite, including New Year', 
 
 test('Scheduled pages, media, manifest and destinations agree for every slot', () => {
   const scheduled = manifest.pages.filter(p => p.status === 'scheduled');
-  assert.equal(scheduled.length, items.length);
+  assert.equal(scheduled.length, items.length - 1);
+  const early = manifest.pages.find(p => p.url === trialPath);
+  assert.equal(early?.status, 'published');
+  assert.equal(items.find(g => g.id === trial)?.slug, 'lipoprotein-a-test');
   assert.equal(manifest.total_pages, manifest.pages.length);
   assert.equal(new Set(items.map(g => g.edition)).size, items.length);
   const urls = new Set();
   for (const [i,g] of items.entries()) {
-    const at = start + Math.floor(i / 10) * day;
+    const at = start + (g.id === trial ? 1 : Math.floor(i / 10)) * day;
     assert.equal(Date.parse(g.publishAt), at);
     assert.match(g.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/);
     const url = '/articles/' + g.slug;
     assert.ok(!urls.has(url) && !evergreen.has(url));
     urls.add(url);
-    const row = scheduled.find(p => p.url === url);
+    const row = g.id === trial ? early : scheduled.find(p => p.url === url);
     assert.equal(row.publish_at, g.publishAt);
     assert.equal(row.silo, g.silo);
     assert.equal(findGuide(g.slug, at - 1), undefined);

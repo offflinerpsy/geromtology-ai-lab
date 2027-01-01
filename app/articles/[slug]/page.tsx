@@ -2,6 +2,8 @@ import Link from '@/components/site/research-link';
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
 import ArticleReadingProgress from '@/components/editorial/ArticleReadingProgress';
 import ArticleToc from '@/components/editorial/ArticleToc';
+import GuideSocialBridge from '@/components/editorial/GuideSocialBridge';
+import ArticleFunnelStack from '@/components/funnel/ArticleFunnelStack';
 import sheet from '@/app/articles/grip-strength-test/article.module.css';
 import styles from './reader.module.css';
 import { notFound } from 'next/navigation';
@@ -11,6 +13,23 @@ import { env } from 'cloudflare:workers';
 import { cache } from 'react';
 
 export const dynamic = 'force-dynamic';
+
+const phenoAge = '/calculators/phenoage-biological-age-calculator';
+const guideTools: Record<Guide['silo'], { href: string; label: string }[]> = {
+  tests: [
+    { href: phenoAge, label: 'PhenoAge Blood Biomarker Calculator' },
+    { href: '/tests', label: 'Compare US Lab Panels' },
+    { href: '/laboratory/biomarkers', label: 'Measurement & Biomarker Methods' },
+  ],
+  longevity: [
+    { href: phenoAge, label: 'PhenoAge Calculator' },
+    { href: '/tools/check-ins', label: 'Health Check-Ins' },
+  ],
+  'care-planning': [
+    { href: '/check-ins/aging-in-place', label: 'Aging in Place Checklist' },
+    { href: '/tools/check-ins/muscle-function', label: 'Muscle Function (SARC-F) Check-In' },
+  ],
+};
 
 type Props = { params: Promise<{slug: string}> };
 type Block = ['h' | 'p', string] | ['check', [string, string[]]] | ['table', [string, string[][]]];
@@ -94,6 +113,7 @@ function Content({ block, id }: { block: Block; id: string }) {
 function Article({story: a}: {story: Story}) {
   const {id, cta} = a;
   const hub = hubs[a.silo];
+  const tools = guideTools[a.silo];
   const related = relatedGuides(a);
   const strength = a.id === 'D01S01';
   const date = a.publishAt.slice(0, 10);
@@ -141,7 +161,10 @@ function Article({story: a}: {story: Story}) {
     </header>
     <div className="container page-main-content">
       <div className="article-layout">
-        <ArticleToc items={toc} resources={<a className="aside-resource" href={hub.path+'#practical-guides'}>{hub.name}<small>Browse more guides</small></a>} />
+        <ArticleToc items={toc} resources={<>
+          {tools.map(({href, label}) => <Link key={href} className="aside-resource" href={href}>{label}</Link>)}
+          <Link className="aside-resource" href={hub.path+'#practical-guides'}>{hub.name}<small>Browse more guides</small></Link>
+        </>} />
         <details className={styles.mobileToc}><summary>In this article</summary>
           <nav aria-label="In this article">{toc.map(t=><a key={t.id} href={'#'+t.id}>{t.label}</a>)}</nav>
         </details>
@@ -153,8 +176,22 @@ function Article({story: a}: {story: Story}) {
           <section className="article-section" id={id+'-faq'}>
             <h2>Questions and answers</h2>
             {a.faq.map(([q,answer])=><details key={q} className={styles.faq}><summary>{q}</summary><p>{text(answer,id)}</p></details>)}
-            <aside className={sheet.check}><p>{cta[2]}</p><Link href={cta[0]} className={sheet.action}>{cta[1]}</Link></aside>
           </section>
+          <aside className={sheet.check} aria-label="Next steps">
+            <p className={styles.nextStep}>{cta[2]}</p>
+            <Link href={cta[0]} className={sheet.action}>{tools.find(tool => tool.href === cta[0])?.label ?? cta[1]}</Link>
+            <div className={styles.toolLinks}>
+              {tools.filter(tool => tool.href !== cta[0]).map(({href, label}) => (
+                <Link key={href} href={href}>{label}</Link>
+              ))}
+            </div>
+          </aside>
+          <ArticleFunnelStack
+            silo={a.silo}
+            slot={a.silo === 'care-planning' ? 'home_safety' : 'blood_panel'}
+            sourcePath={'/articles/' + a.slug}
+          />
+          <GuideSocialBridge slug={a.slug} title={a.h1} />
           <section className="article-section" id={id+'-sources'}>
             <h2>Sources</h2>
             <ol className={styles.refs}>{a.refs.map(([publisher,title,url,note],j)=>
