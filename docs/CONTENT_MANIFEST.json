@@ -2,7 +2,7 @@
   "last_updated": "2027-01-01",
   "market": "US",
   "published_routes": 71,
-  "total_pages": 221,
+  "total_pages": 228,
   "pages": [
     {
       "url": "/calculators/triglyceride-hdl-ratio",
@@ -2632,6 +2632,76 @@
       "linked_social_videos": [],
       "status": "scheduled",
       "publish_at": "2027-01-14T10:00:00-05:00"
+    },
+    {
+      "url": "/calculators/homa-ir-calculator",
+      "type": "tool",
+      "silo": "longevity",
+      "primary_keyword_us": "homa ir calculator",
+      "funnel_goal": "email_pdf_capture + blood_panel_partner",
+      "partner_slot": "blood_panel",
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/calculators/non-hdl-cholesterol-calculator",
+      "type": "tool",
+      "silo": "tests",
+      "primary_keyword_us": "non hdl cholesterol calculator",
+      "funnel_goal": "email_pdf_capture + blood_panel_partner",
+      "partner_slot": "blood_panel",
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/calculators/protein-intake-calculator",
+      "type": "tool",
+      "silo": "longevity",
+      "primary_keyword_us": "protein intake calculator",
+      "funnel_goal": "email_pdf_capture + supplements_partner",
+      "partner_slot": "blood_panel",
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/calculators/egfr-kidney-calculator",
+      "type": "tool",
+      "silo": "longevity",
+      "primary_keyword_us": "egfr calculator",
+      "funnel_goal": "email_pdf_capture + blood_panel_partner",
+      "partner_slot": "blood_panel",
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/articles/copper-peptides-for-skin",
+      "type": "article",
+      "silo": "longevity",
+      "primary_keyword_us": "copper peptides for skin",
+      "funnel_goal": "email_pdf_capture + lab_panel_cta",
+      "partner_slot": "blood_panel",
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/articles/ferritin-normal-range",
+      "type": "article",
+      "silo": "tests",
+      "primary_keyword_us": "ferritin normal range",
+      "funnel_goal": "email_pdf_capture + blood_panel_partner",
+      "partner_slot": "blood_panel",
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/articles/ai-blood-test-interpretation",
+      "type": "article",
+      "silo": "tests",
+      "primary_keyword_us": "ai blood test interpretation",
+      "funnel_goal": "evidence_copilot + calculator_suite",
+      "partner_slot": "blood_panel",
+      "linked_social_videos": [],
+      "status": "published"
     }
   ],
   "scheduled_routes": 150

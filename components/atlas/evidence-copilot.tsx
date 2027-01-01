@@ -8,8 +8,8 @@ import type { SourceReference, Retrieval } from '@/lib/research-assistant';
 import './research-chat.css';
 const prompts=['How does clinical PhenoAge differ from DunedinPACE?','What did CALERIE show about the pace of aging?','How is frailty measured in aging research?'];
 type Turn={question:string;answer?:CopilotAnswer;message?:string;sources:SourceReference[];retrieval?:Retrieval};
-export default function EvidenceCopilot({initialSource}:{initialSource?:string}){
-  const [question,setQuestion]=useState(''),[turns,setTurns]=useState<Turn[]>([]);
+export default function EvidenceCopilot({initialSource,initialQuestion}:{initialSource?:string;initialQuestion?:string}){
+  const [question,setQuestion]=useState((initialQuestion||'').slice(0,320)),[turns,setTurns]=useState<Turn[]>([]);
   const [mode,setMode]=useState<'literature'|'curated'>(initialSource?'curated':'literature');
   const [selected,setSelected]=useState<string[]>(initialSource&&evidenceSources.some(s=>s.id===initialSource)?[initialSource]:[]);
   const [status,setStatus]=useState<'checking'|'ready'|'setup'|'error'>('checking');

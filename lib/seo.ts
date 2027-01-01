@@ -50,8 +50,16 @@ export const websiteStructuredData = {
   alternateName: legacyBrand,
   url: `${SITE_ORIGIN}/`,
   description:
-    'Biological age calculator, longevity lab test comparisons, and evidence-based healthy aging guides reviewed by gerontology professors.',
+    'Biological age calculator, longevity lab test comparisons, and evidence-based healthy aging guides.',
   inLanguage: 'en-US',
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: `${SITE_ORIGIN}/laboratory/ask?q={search_term_string}`,
+    },
+    'query-input': 'required name=search_term_string',
+  },
 };
 
 export const organizationStructuredData = {
@@ -61,7 +69,12 @@ export const organizationStructuredData = {
   name: brand,
   alternateName: legacyBrand,
   url: `${SITE_ORIGIN}/`,
-  logo: `${SITE_ORIGIN}/favicon.svg`,
+  logo: {
+    '@type': 'ImageObject',
+    url: `${SITE_ORIGIN}/images/proage-atlas-share.png`,
+    width: 1200,
+    height: 630,
+  },
   description:
     'Independent US consumer platform for biological age measurement, lab test comparisons, healthy aging guides, and proactive care planning — backed by academic gerontology research.',
   sameAs: socialSameAsUrls(),
@@ -112,6 +125,7 @@ export function webApplicationSchema(input: {
   name: string;
   description: string;
   path: string;
+  image?: string;
   applicationCategory?: string;
   operatingSystem?: string;
 }) {
@@ -123,6 +137,7 @@ export function webApplicationSchema(input: {
     name: input.name,
     description: input.description,
     url,
+    ...(input.image ? { image: canonicalUrl(input.image) } : {}),
     applicationCategory: input.applicationCategory ?? 'HealthApplication',
     operatingSystem: input.operatingSystem ?? 'All',
     browserRequirements: 'Requires JavaScript for interactive calculation',
@@ -132,6 +147,13 @@ export function webApplicationSchema(input: {
       priceCurrency: 'USD',
     },
     publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+  };
+}
+
+export function speakableSchema(cssSelector: readonly string[] = ['h1', 'article p']) {
+  return {
+    '@type': 'SpeakableSpecification',
+    cssSelector: [...cssSelector],
   };
 }
 

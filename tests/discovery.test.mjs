@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { withCachePolicy } from '../lib/html-cache.ts';
-import { heartRate, lipids, waistRatio } from '../lib/measurements.ts';
+import { egfrCkdEpi2021, heartRate, homaIr, lipids, nonHdl, proteinTarget, waistRatio } from '../lib/measurements.ts';
 import pages from '../content/discovery.json' with { type: 'json' };
 import manifest from '../docs/CONTENT_MANIFEST.json' with { type: 'json' };
 import calendar from '../content/guides/schedule.json' with { type: 'json' };
@@ -23,6 +23,20 @@ test('Ratio boundaries and reserve arithmetic', () => {
   assert.equal(heartRate(50, 173).reserve, null);
   assert.deepEqual([39,40,50,60].map(n => waistRatio(n,100).band),
     ['Below the NICE chart','Healthy central adiposity','Increased central adiposity','High central adiposity']);
+  assert.ok(Math.abs(homaIr(90, 9, false).homa - 2.0) < 1e-10);
+  assert.equal(homaIr(85, 4, false).band, 'Optimal sensitivity');
+  assert.equal(homaIr(100, 12, false).band, 'Elevated insulin resistance signal');
+  assert.ok(Math.abs(homaIr(5.0, 62.505, true).gMg - 90.091) < 1e-2);
+  assert.deepEqual(nonHdl(200, 50, false, 120), { mgdl: 150, mmol: 150 / 38.67, remnantMgdl: 30, band: 'Near-optimal / borderline' });
+  assert.equal(nonHdl(170, 55, false).band, 'Desirable');
+  assert.equal(proteinTarget(70, true, 70, false).rda, 56);
+  assert.equal(proteinTarget(70, true, 70, true).low, 84);
+  assert.equal(proteinTarget(70, true, 70, true).high, 105);
+  const male50 = egfrCkdEpi2021(1.0, 50, false, false);
+  const female50 = egfrCkdEpi2021(0.8, 50, true, false);
+  assert.ok(male50.egfr > 85 && male50.egfr < 100, `unexpected male50 eGFR: ${male50.egfr}`);
+  assert.ok(female50.egfr > 85 && female50.egfr < 105, `unexpected female50 eGFR: ${female50.egfr}`);
+  assert.ok(Math.abs(egfrCkdEpi2021(88.4, 50, false, true).egfr - male50.egfr) < 1e-8);
 });
 
 test('Only public successful HTML receives a shared cache policy', () => {

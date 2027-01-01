@@ -303,5 +303,38 @@
     "path": "/tools/study-planner",
     "name": "Study Planner.",
     "summary": "Before collecting a single observation, understand the scale of the question. Explore effect size, power and the sample your design requires."
+  },
+  {
+    "path": "/articles/copper-peptides-for-skin",
+    "name": "Copper peptides (GHK-Cu) for skin: what the evidence supports",
+    "summary": "Reviewing GHK-Cu copper peptide skin research: gene-expression data, laboratory collagen findings, topical cosmetic limits, and how to compare it with sunscreen and retinoids (PMID 29986520, 22666519, 31809714).",
+    "published": "2027-01-02T00:00:00Z",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/29986520/",
+      "https://pubmed.ncbi.nlm.nih.gov/22666519/",
+      "https://pubmed.ncbi.nlm.nih.gov/31809714/"
+    ]
+  },
+  {
+    "path": "/articles/ferritin-normal-range",
+    "name": "Ferritin normal range: US ng/mL tiers, low stores, and inflammation spikes",
+    "summary": "Read serum ferritin (ng/mL) on US lab reports: why low ferritin signals depleted iron stores before anemia, and why acute inflammation elevates ferritin falsely (PMID 18835072, 20304033, 9028338).",
+    "published": "2027-01-02T00:00:00Z",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/18835072/",
+      "https://pubmed.ncbi.nlm.nih.gov/20304033/",
+      "https://pubmed.ncbi.nlm.nih.gov/9028338/"
+    ]
+  },
+  {
+    "path": "/articles/ai-blood-test-interpretation",
+    "name": "AI blood test interpretation: what works, common errors, and how to verify",
+    "summary": "Safe workflow for pairing browser-only lab calculators with PubMed-grounded AI, avoiding unit-swap errors and fabricated citations (PMID 37679503, 37337480, 38626948).",
+    "published": "2027-01-02T00:00:00Z",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/37679503/",
+      "https://pubmed.ncbi.nlm.nih.gov/37337480/",
+      "https://pubmed.ncbi.nlm.nih.gov/38626948/"
+    ]
   }
 ]

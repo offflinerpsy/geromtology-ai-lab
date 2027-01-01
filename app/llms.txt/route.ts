@@ -49,6 +49,9 @@ ${Object.values(calculators).map(c => `- [${c.name}](${SITE_ORIGIN}${c.path}): $
 - [Biological vs. Chronological Age: How Each Is Measured & What Matters](${SITE_ORIGIN}/articles/biological-vs-chronological-age): Compares clinical blood biomarker models (PhenoAge), DNA methylation clocks (GrimAge, DunedinPACE), and physical function measures with key limits (PMID 29676998, PMID 30669119, PMID 35029144).
 - [High Alkaline Phosphatase (ALP) on a Blood Test: Normal Range & Causes](${SITE_ORIGIN}/articles/high-alkaline-phosphatase-blood-test): US adult ALP reference ranges (~44 to 147 U/L), liver vs. bone causes with GGT context, warning symptoms, and ALP's role in Clinical PhenoAge (PMID 29676998).
 - [High RDW on a Blood Test: Normal Range, Causes & Biological Age](${SITE_ORIGIN}/articles/high-rdw-blood-test-meaning): Compares RDW-CV (%) vs. RDW-SD (fL), explains MCV + RDW pattern clues, and details why RDW-CV carries a strong weight in Clinical PhenoAge (PMID 29676998).
+- [Copper Peptides (GHK-Cu) for Skin: Human Evidence & Limits](${SITE_ORIGIN}/articles/copper-peptides-for-skin): Reviews GHK-Cu gene-expression and laboratory collagen findings alongside SPF and retinoid evidence tiers (PMID 29986520, PMID 22666519, PMID 31809714).
+- [Ferritin Normal Range: US Lab Units, Low vs. High Causes](${SITE_ORIGIN}/articles/ferritin-normal-range): Explains serum ferritin ng/mL (µg/L) iron-reserve tiers and how acute inflammation falsely elevates ferritin (PMID 18835072, PMID 20304033, PMID 9028338).
+- [AI Blood Test Interpretation: Safe Prompts, Errors & Citations](${SITE_ORIGIN}/articles/ai-blood-test-interpretation): Safe workflow combining browser-only calculators with grounded PubMed AI, unit-swap traps, and citation-hallucination audits (PMID 37679503, PMID 37337480, PMID 38626948).
 
 ## Medical Oversight & Editorial Standards
 

@@ -1,6 +1,6 @@
 import { DocumentLink as Link } from '@/components/site/research-link';
 import { calculators, type Measurement } from '@/lib/calculators';
-import { canonicalUrl, faqPageSchema, webApplicationSchema } from '@/lib/seo';
+import { canonicalUrl, faqPageSchema, speakableSchema, webApplicationSchema } from '@/lib/seo';
 import { publishedGuides } from '@/lib/guide-calendar';
 import ArticleFunnelStack from '@/components/funnel/ArticleFunnelStack';
 import Inputs from './Inputs';
@@ -8,15 +8,15 @@ import styles from './measure.module.css';
 
 export default function MeasurePage({ kind }: { kind: Measurement }) {
   const item = calculators[kind];
-  const { name, summary, path, faq, sources } = item;
-  const guide = kind === 'lipids' && publishedGuides().find(g => g.slug === 'lipoprotein-a-test');
+  const { name, summary, path, faq, sources, image, aiQuestion } = item;
+  const guide = (kind === 'lipids' || kind === 'nonHdl') && publishedGuides().find(g => g.slug === 'lipoprotein-a-test');
   const schema = [
-    webApplicationSchema({ name, path, description: summary }),
+    { ...webApplicationSchema({ name, path, description: summary, image }), speakable: speakableSchema(['h1', 'header p']) },
     faqPageSchema(faq),
     {
       '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-      itemListElement: [['Home', '/'], ['Tools', '/tools'], [name, path]].map(([name, href], i) =>
-        ({ '@type': 'ListItem', position: i + 1, name, item: canonicalUrl(href) })),
+      itemListElement: [['Home', '/'], ['Tools', '/tools'], [name, path]].map(([label, href], i) =>
+        ({ '@type': 'ListItem', position: i + 1, name: label, item: canonicalUrl(href) })),
     },
   ];
   return <main id="main" className={styles.page}>
@@ -27,6 +27,7 @@ export default function MeasurePage({ kind }: { kind: Measurement }) {
         <h1>{name}</h1>
         <p>{summary}</p>
         <p>{item.limit}</p>
+        <p><Link href={'/laboratory/ask?q=' + encodeURIComponent(aiQuestion)}>Ask AI Evidence Copilot about this marker (PubMed sources) →</Link></p>
       </header>
       <Inputs kind={kind}/>
     </div>
@@ -43,6 +44,6 @@ export default function MeasurePage({ kind }: { kind: Measurement }) {
       {item.links.map(([href, title]) => <a key={href} href={href}>{title}</a>)}
       {guide && <a href={'/articles/' + guide.slug}>{guide.title}</a>}
     </article>
-    <ArticleFunnelStack silo={kind === 'lipids' ? 'tests' : 'longevity'} slot="blood_panel" sourcePath={path}/>
+    <ArticleFunnelStack silo={kind === 'lipids' || kind === 'nonHdl' ? 'tests' : 'longevity'} slot="blood_panel" sourcePath={path}/>
   </main>;
 }

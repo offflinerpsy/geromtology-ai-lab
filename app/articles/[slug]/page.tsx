@@ -67,6 +67,7 @@ function structuredData(a: Story) {
     datePublished: a.publishAt, dateModified: a.publishAt, articleSection: a.category,
     author: organization, publisher: organization,
     image: { '@type': 'ImageObject', url: canonicalUrl(a.image), width: a.width, height: a.height, caption: a.caption.replace(/\s*\[\d+\]/g, '') },
+    speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', 'article p'] },
     citation: a.refs.map(([,name,link]) => ({ '@type': 'CreativeWork', name, url: link })),
   };
   const breadcrumbs = {
