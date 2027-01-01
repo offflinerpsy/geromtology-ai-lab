@@ -1352,7 +1352,20 @@
       "primary_keyword_us": "lipoprotein a test",
       "funnel_goal": "/tests",
       "partner_slot": null,
-      "linked_social_videos": [],
+      "linked_social_videos": [
+        {
+          "platform": "instagram_reel",
+          "url": "https://www.instagram.com/gerontology.app/reel/DhqfBLvR7R_/"
+        },
+        {
+          "platform": "youtube_shorts",
+          "url": "https://www.youtube.com/shorts/xPS3dJnKWN0"
+        },
+        {
+          "platform": "facebook_reel",
+          "url": "https://www.facebook.com/reel/1643824247765725/"
+        }
+      ],
       "status": "published",
       "publish_at": "2027-01-01T10:00:00-05:00"
     },
