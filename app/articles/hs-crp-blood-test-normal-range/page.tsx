@@ -30,10 +30,6 @@ const baseMetadata = pageMetadata(pageTitle, description, path);
 
 export const metadata: Metadata = {
   ...baseMetadata,
-  robots: {
-    index: true,
-    follow: true,
-  },
   keywords: [
     'hs-crp blood test',
     'hs-crp normal range',

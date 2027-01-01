@@ -35,10 +35,6 @@ const baseMetadata = pageMetadata(
 
 export const metadata: Metadata = {
   ...baseMetadata,
-  robots: {
-    index: true,
-    follow: true,
-  },
   keywords: [
     'partial reprogramming memory',
     'Yamanaka factors aging',
@@ -476,6 +472,7 @@ export default function PartialReprogrammingMemoryMicePage() {
                 </Link>
                 .
               </p>
+              <p>For a human comparison, see <Link className="text-link" href="/articles/superagers-memory-brain-scans">what brain scans reveal about SuperAgers</Link> and why a scan alone cannot explain memory.</p>
             </section>
 
             <section id="video-summary" className="article-section">

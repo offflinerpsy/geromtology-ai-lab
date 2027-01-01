@@ -1,3 +1,4 @@
+import { withCachePolicy } from '@/lib/html-cache';
 import { Buffer } from 'node:buffer';
 import { findImage } from '@/lib/guide-calendar';
 import handler from 'vinext/server/fetch-handler';
@@ -5,8 +6,8 @@ import { videoRange, videoSizes, videoSlice } from '@/lib/video-range';
 
 // Scheduled illustrations are served by the Worker, never from public assets.
 // The existing three MP4s still go through the range handler.
-export default {
-  fetch(request: Request, env: CloudflareBindings, ctx: ExecutionContext) {
+const worker = {
+  async fetch(request: Request, env: CloudflareBindings, ctx: ExecutionContext) {
     const { pathname } = new URL(request.url);
     if (pathname.startsWith('/images/guides/')) {
       const guide = findImage(pathname);
@@ -19,9 +20,11 @@ export default {
     if (size && (request.method === 'GET' || request.method === 'HEAD')) {
       return videoResponse(request, env.ASSETS, size);
     }
-    return handler.fetch(request, env, ctx);
+    return withCachePolicy(request, await handler.fetch(request, env, ctx));
   },
 };
+
+export default worker;
 
 async function videoResponse(request: Request, assets: Fetcher, size: number) {
   const asset = await assets.fetch(new Request(request.url, { method: request.method }));

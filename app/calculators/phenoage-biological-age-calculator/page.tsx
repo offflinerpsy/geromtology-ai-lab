@@ -25,10 +25,6 @@ const baseMetadata = pageMetadata(title, description, path);
 
 export const metadata: Metadata = {
   ...baseMetadata,
-  robots: {
-    index: true,
-    follow: true,
-  },
   keywords: [
     'biological age calculator',
     'phenoage calculator',

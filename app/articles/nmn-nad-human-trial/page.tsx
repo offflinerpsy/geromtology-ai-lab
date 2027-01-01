@@ -35,10 +35,6 @@ const baseMetadata = pageMetadata(
 
 export const metadata: Metadata = {
   ...baseMetadata,
-  robots: {
-    index: true,
-    follow: true,
-  },
   keywords: [
     'NMN human trial',
     'NMN and NAD+',
@@ -441,6 +437,7 @@ export default function NmnNadHumanTrialArticlePage() {
                 </Link>
                 .
               </p>
+              <p>If a chatbot cites this study as proof that NMN extends life, <Link className="text-link" href="/articles/ai-longevity-advice-verification">check the AI answer against the trial outcomes</Link>.</p>
             </section>
 
             <section id="video-summary" className="article-section">

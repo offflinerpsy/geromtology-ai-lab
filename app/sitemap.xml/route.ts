@@ -16,6 +16,9 @@ export const publicPaths = [...new Set([
   '/investors',
   '/roadmap',
   '/privacy',
+  '/calculators/triglyceride-hdl-ratio',
+  '/calculators/zone-2-heart-rate',
+  '/calculators/waist-to-height-ratio',
   '/calculators/phenoage-biological-age-calculator',
   '/check-ins/aging-in-place',
   '/tests',
@@ -59,7 +62,7 @@ export function GET() {
   const { paths, hubDates } = guidePaths();
   const base = publicPaths.map(path => ({
     path,
-    date: hubDates.get(path) ?? (updated.has(path) ? '2026-12-31' : '2026-12-20'),
+    date: path.startsWith('/calculators/') || path === '/tools' ? '2027-01-01' : hubDates.get(path) ?? (updated.has(path) ? '2026-12-31' : '2026-12-20'),
   }));
   const entries = [...base, ...paths].map(({path, date}) =>
     `<url><loc>${SITE_ORIGIN}${path}</loc><lastmod>${date}</lastmod></url>`

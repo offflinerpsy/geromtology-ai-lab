@@ -35,10 +35,6 @@ const baseMetadata = pageMetadata(
 
 export const metadata: Metadata = {
   ...baseMetadata,
-  robots: {
-    index: true,
-    follow: true,
-  },
   keywords: [
     'rapamycin human trial',
     'rapamycin muscle strength',

@@ -202,23 +202,19 @@ export function pageMetadata(
     images: [`${SITE_ORIGIN}/images/proage-atlas-share.png`],
   };
 
-  const baseRobots: NonNullable<Metadata['robots']> = {
+  const previews = {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-      'max-video-preview': -1,
-    },
-  };
+    'max-image-preview': 'large',
+    'max-snippet': -1,
+    'max-video-preview': -1,
+  } as const;
 
   return {
     title: documentTitle(title),
     description,
     ...overrides,
-    robots: overrides?.robots ?? baseRobots,
+    robots: overrides?.robots ?? { ...previews, googleBot: previews },
     alternates: {
       ...overrides?.alternates,
       canonical,

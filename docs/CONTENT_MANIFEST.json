@@ -1,9 +1,39 @@
 {
-  "last_updated": "2026-12-31",
+  "last_updated": "2027-01-01",
   "market": "US",
-  "published_routes": 68,
-  "total_pages": 218,
+  "published_routes": 71,
+  "total_pages": 221,
   "pages": [
+    {
+      "url": "/calculators/triglyceride-hdl-ratio",
+      "type": "tool",
+      "silo": "tests",
+      "primary_keyword_us": "triglyceride hdl ratio",
+      "funnel_goal": "email_pdf_capture + blood_panel_partner",
+      "partner_slot": "blood_panel",
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/calculators/zone-2-heart-rate",
+      "type": "tool",
+      "silo": "longevity",
+      "primary_keyword_us": "zone 2 heart rate calculator",
+      "funnel_goal": "email_pdf_capture + blood_panel_partner",
+      "partner_slot": "blood_panel",
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/calculators/waist-to-height-ratio",
+      "type": "tool",
+      "silo": "longevity",
+      "primary_keyword_us": "waist to height ratio chart",
+      "funnel_goal": "email_pdf_capture + blood_panel_partner",
+      "partner_slot": "blood_panel",
+      "linked_social_videos": [],
+      "status": "published"
+    },
     {
       "url": "/",
       "type": "hub",

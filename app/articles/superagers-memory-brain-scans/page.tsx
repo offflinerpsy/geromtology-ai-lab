@@ -35,10 +35,6 @@ const baseMetadata = pageMetadata(
 
 export const metadata: Metadata = {
   ...baseMetadata,
-  robots: {
-    index: true,
-    follow: true,
-  },
   keywords: [
     'SuperAgers brain scans',
     'SuperAgers memory',

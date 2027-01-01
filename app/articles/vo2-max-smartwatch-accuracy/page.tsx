@@ -35,10 +35,6 @@ const baseMetadata = pageMetadata(
 
 export const metadata: Metadata = {
   ...baseMetadata,
-  robots: {
-    index: true,
-    follow: true,
-  },
   keywords: [
     'VO2 max smartwatch accuracy',
     'Apple Watch VO2 max accuracy',

@@ -10,6 +10,11 @@ const ALLOWED_CRAWLERS = [
   'PerplexityBot',
   'ClaudeBot',
   'Applebot',
+  'GPTBot',
+  'Google-Extended',
+  'Meta-ExternalAgent',
+  'Amazonbot',
+  'Applebot-Extended',
   '*',
 ];
 

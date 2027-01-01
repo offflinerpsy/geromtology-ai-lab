@@ -1,3 +1,5 @@
+import { calculators } from '@/lib/calculators';
+import styles from '../calculators/measure.module.css';
 import { pageMetadata } from '@/lib/seo';
 import { DocumentLink as Link } from '@/components/site/research-link';
 import Instruments from '@/components/atlas/instruments';
@@ -22,6 +24,10 @@ export default function Page() {
           </div>
           <span>Choose a check-in</span>
         </Link>
+        <section className={styles.directory}>
+          <h2>Everyday measurements</h2>
+          {Object.values(calculators).map(({ path, name }) => <Link key={path} href={path}>{name}</Link>)}
+        </section>
         <Instruments />
         <p className="workspace-secondary">These tools support reflection and research. Results do not provide a diagnosis.</p>
         <RecentGuides />

@@ -1,0 +1,24 @@
+.page { background:#f2ede4; color:#112532; padding:clamp(120px,12vw,190px) max(5vw,calc((100vw - 1160px)/2)) 80px; font: 18px/1.6 'DM Sans', sans-serif; }
+.page nav, .panel small {font-size:15px;color:#445763}
+.page a, .directory a {color:inherit;text-decoration:underline;text-underline-offset:4px}
+.grid {display:grid;grid-template-columns:1.15fr 1fr;gap:6%;align-items:start;margin-top:40px}
+.page h1, .page h2, .directory h2 {font:500 clamp(36px,4.7vw,70px)/1.08 Manrope,sans-serif;letter-spacing:-.045em;overflow-wrap:anywhere}
+.page h2, .directory h2 {font-size:clamp(26px,3vw,38px);margin:48px 0 18px}
+.page p {margin:20px 0}
+.grid header p:last-child {font-size:16px;color:#445763}
+.panel {background:#fbf8f2;padding:clamp(18px,3vw,42px);border-radius:18px;min-width:0}
+.panel fieldset {padding:0;margin:0 0 20px;border:0;min-width:0}
+.panel legend {font-size:15px;margin-bottom:8px}
+.panel button {cursor:pointer;font:inherit;color:inherit;background:transparent;border:1px solid #63737b;padding:9px 15px}
+.panel button[aria-pressed=true] {background:#112532;color:white}
+.panel label,.panel small,.page article a {display:block;margin:14px 0}
+.panel span {display:flex;align-items:center;gap:12px;padding:8px 14px;border:1px solid #63737b;border-radius:6px;font-size:16px}
+.panel span:focus-within {outline:2px solid #112532;outline-offset:2px}
+.panel input {width:100%;min-width:0;height:36px;font:inherit;font-size:21px;color:inherit;background:transparent;border:0;outline:none}
+.panel output {display:block;font-size:21px;margin:24px 0}
+.page article {max-width:730px;margin:0 auto 60px}
+.page table {width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;font-size:clamp(15px,2vw,18px);overflow-wrap:anywhere}
+.page td,.page th,.directory a {padding:14px 6px;border-bottom:1px solid #aeb6b6}
+.directory {margin:42px 0}
+.directory a {display:block;font:500 20px/1.5 Manrope,sans-serif}
+@media(max-width:900px){.grid{grid-template-columns:100%;gap:12px;margin-top:24px}.page{font-size:17px}}

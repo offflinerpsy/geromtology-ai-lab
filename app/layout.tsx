@@ -31,5 +31,8 @@ export const metadata:Metadata={
 const structuredData = [websiteStructuredData, organizationStructuredData];
 
 export default function RootLayout({children}:Readonly<{children:React.ReactNode}>){
-  return <html lang="en"><head><link rel="preload" href="/fonts/dm-sans-regular.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/><link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structuredData).replace(/</g,'\u003c')}}/></head><body><a className="skip-link" href="#main">Skip to content</a><Header/><Motion/>{children}<Footer/></body></html>
+  return <html lang="en"><head>
+    <link rel="alternate" type="application/rss+xml" title="ProAge Atlas RSS" href="https://gerontology.app/rss.xml" />
+    <link rel="alternate" type="text/markdown" title="ProAge Atlas LLMs Index" href="https://gerontology.app/llms.txt" />
+    <link rel="preload" href="/fonts/dm-sans-regular.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/><link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structuredData).replace(/</g,'\u003c')}}/></head><body><a className="skip-link" href="#main">Skip to content</a><Header/><Motion/>{children}<Footer/></body></html>
 }

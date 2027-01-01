@@ -1,0 +1,307 @@
+[
+  {
+    "path": "/articles/ai-longevity-advice-verification",
+    "name": "AI longevity advice: can you trust the answer?",
+    "summary": "AI longevity advice often reads like a finished scientific summary even when underlying references are broken or missing. Peer-reviewed audits of ChatGPT health advice accuracy and AI medical citation hallucinations (PMID 37679503, PMID 37337480) show why fluent prose is not proof, and how three manual checks help you verify longevity claims in evidence-based aging research before acting on or sharing them.",
+    "published": "2026-12-17T20:52:00Z",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/37679503/",
+      "https://pubmed.ncbi.nlm.nih.gov/37337480/",
+      "https://pubmed.ncbi.nlm.nih.gov/41985884/"
+    ]
+  },
+  {
+    "path": "/articles/biological-vs-chronological-age",
+    "name": "Biological vs. chronological age: how each is measured and what matters",
+    "summary": "Everyone ages one calendar year every 12 months, yet physiology diverges widely between people born on the same day. Here is how researchers measure biological age, why test scores disagree, and which actions carry real human evidence.",
+    "published": "2026-12-19T00:00:00Z",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/29676998/",
+      "https://pubmed.ncbi.nlm.nih.gov/30669119/",
+      "https://pubmed.ncbi.nlm.nih.gov/35029144/"
+    ]
+  },
+  {
+    "path": "/articles/creatine-after-60",
+    "name": "Creatine after 60: does it help build muscle?",
+    "summary": "Evidence from randomized trials of creatine after 60 shows that creatine for older adults can modestly counter sarcopenia and add lean muscle mass, but only when paired with consistent resistance training. Creatine kidney safety hinges on separating harmless serum creatinine shifts from underlying renal disease.",
+    "published": "2026-12-17T19:20:00Z",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/29138605/",
+      "https://pubmed.ncbi.nlm.nih.gov/24576864/",
+      "https://pubmed.ncbi.nlm.nih.gov/33557850/"
+    ]
+  },
+  {
+    "path": "/articles/grip-strength-test",
+    "name": "Is opening a jar a grip strength test?",
+    "summary": "No. A grip strength test measures how hard you can squeeze a handle. Opening a jar also takes a twist and a steady hand on the glass. One stubborn lid tells you very little about aging. If carrying the same bag of groceries keeps getting harder, tell your doctor what’s changed.",
+    "published": "2026-12-31T00:53:00+03:00",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/21212013/",
+      "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/MGX_H.htm",
+      "https://pubmed.ncbi.nlm.nih.gov/25474696/"
+    ]
+  },
+  {
+    "path": "/articles/high-alkaline-phosphatase-blood-test",
+    "name": "High alkaline phosphatase (ALP) on a blood test: normal range and causes",
+    "summary": "Alkaline phosphatase shows up on almost every routine US Comprehensive Metabolic Panel (CMP). Here is how adult reference ranges work, how clinicians use GGT to separate liver from bone causes, and what ALP contributes to Clinical PhenoAge.",
+    "published": "2026-12-20T00:00:00Z",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/29676998/"
+    ]
+  },
+  {
+    "path": "/articles/high-rdw-blood-test-meaning",
+    "name": "High RDW on a blood test: normal range, causes, and biological age",
+    "summary": "Red cell distribution width (RDW) measures how evenly sized your red blood cells are. Learn the difference between RDW-CV and RDW-SD, how doctors pair RDW with MCV, and why a small shift moves Clinical PhenoAge noticeably.",
+    "published": "2026-12-20T00:00:00Z",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/29676998/"
+    ]
+  },
+  {
+    "path": "/articles/hs-crp-blood-test-normal-range",
+    "name": "hs-CRP blood test normal range: Quest/Labcorp units and PhenoAge guide",
+    "summary": "High-sensitivity C-reactive protein (hs-CRP) detects subtle, low-grade systemic inflammation that standard CRP panels miss. Learn how to read AHA/CDC risk tiers and avoid the mg/L vs. mg/dL unit mismatch when calculating PhenoAge.",
+    "published": "2026-12-19T00:00:00Z",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/12551878/",
+      "https://pubmed.ncbi.nlm.nih.gov/12551853/",
+      "https://pubmed.ncbi.nlm.nih.gov/29676998/"
+    ]
+  },
+  {
+    "path": "/articles/nmn-nad-human-trial",
+    "name": "NMN and NAD+: what did the human trial actually show?",
+    "summary": "Every well-run NMN human trial confirms that oral nicotinamide mononucleotide reliably raises blood NAD levels in adults, yet the gap between a short-term biomarker vs lifespan outcome explains why current data cannot answer does NMN slow aging.",
+    "published": "2026-12-17T20:36:10Z",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/35479740/",
+      "https://pubmed.ncbi.nlm.nih.gov/33888596/",
+      "https://pubmed.ncbi.nlm.nih.gov/36482258/"
+    ]
+  },
+  {
+    "path": "/articles/partial-reprogramming-memory-mice",
+    "name": "Partial reprogramming and memory: what happened in mice?",
+    "summary": "A 2026 Neuron study (PMID 41672073) used targeted OSK gene therapy to partially reprogram memory-trace engram neurons in aged mice and Alzheimer’s mouse models, recovering learning and memory to young-animal levels. Separating what happened in partial reprogramming memory experiments from premature claims about human anti-aging gene therapy requires checking the species, the targeted cells, and the measured endpoints.",
+    "published": "2026-12-17T20:44:04Z",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/41672073/",
+      "https://pubmed.ncbi.nlm.nih.gov/27984723/",
+      "https://pubmed.ncbi.nlm.nih.gov/33268865/"
+    ]
+  },
+  {
+    "path": "/articles/phenoage-biological-age",
+    "name": "Biological age: what can PhenoAge really tell you?",
+    "summary": "Clinical PhenoAge is a biological age blood test model from Levine et al. (2018) that combines chronological age with 9 blood markers from routine labs. It does not read an internal clock inside your DNA, but expresses population-calibrated health risk in years.",
+    "published": "2026-12-17T18:54:48Z",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/29676998/",
+      "https://doi.org/10.18632/aging.101414",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5940111/"
+    ]
+  },
+  {
+    "path": "/articles/rapamycin-muscle-strength-human-trial",
+    "name": "Rapamycin and muscle strength: what did the human trial find?",
+    "summary": "In the RAPA-EX-01 rapamycin human trial (PMID 41985884), 40 older adults completed the same 13-week exercise program with weekly sirolimus or placebo. Understanding how mTOR and exercise interact, and why rapamycin muscle strength outcomes showed no added benefit alongside higher adverse-event counts, is essential context for evaluating rapamycin longevity evidence.",
+    "published": "2026-12-17T20:41:00Z",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/41985884/",
+      "https://pubmed.ncbi.nlm.nih.gov/29408453/",
+      "https://pubmed.ncbi.nlm.nih.gov/29997249/"
+    ]
+  },
+  {
+    "path": "/articles/strength-training-after-80",
+    "name": "Strength training after 80: is it too late to get stronger?",
+    "summary": "Controlled clinical evidence, from the landmark Fiatarone 1994 study in nursing-home octogenarians to modern 22-trial meta-analyses, shows that resistance training for seniors remains a powerful tool for sarcopenia reversal, functional mobility, and preserving muscle mass over 80.",
+    "published": "2026-12-17T20:40:00Z",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/8190152/",
+      "https://pubmed.ncbi.nlm.nih.gov/2342214/",
+      "https://pubmed.ncbi.nlm.nih.gov/32740889/"
+    ]
+  },
+  {
+    "path": "/articles/superagers-memory-brain-scans",
+    "name": "SuperAgers and memory : what do brain scans reveal?",
+    "summary": "SuperAgers brain scans from longitudinal cohorts show that exceptional memory over 80 is paired with slower gray matter aging in memory-critical regions rather than total immunity to time. Comparing the Vallecas Project (PMID 37454673) with foundational cognitive aging MRI studies (PMID 23158231, PMID 23198888) clarifies what preserved SuperAgers memory looks like structurally, and why observational MRI patterns still leave causality unresolved.",
+    "published": "2026-12-17T20:45:16Z",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/37454673/",
+      "https://pubmed.ncbi.nlm.nih.gov/23158231/",
+      "https://pubmed.ncbi.nlm.nih.gov/23198888/"
+    ]
+  },
+  {
+    "path": "/articles/vo2-max-smartwatch-accuracy",
+    "name": "VO2 max: how accurate is your watch's fitness score?",
+    "summary": "VO2 max smartwatch accuracy depends on the gap between an algorithmic estimate and direct breath-by-breath gas exchange. Comparing VO2 max lab test vs watch measurements, including new 2026 trials on Apple Watch VO2 max accuracy (PMID 42094313) and Garmin wearables (PMID 40770433, PMID 31443347), show why watches underperform for exact individual numbers even though cardiorespiratory fitness longevity and VO2 max aging trajectories carry strong clinical meaning.",
+    "published": "2026-12-17T20:47:58Z",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/42094313/",
+      "https://pubmed.ncbi.nlm.nih.gov/40770433/",
+      "https://pubmed.ncbi.nlm.nih.gov/31443347/"
+    ]
+  },
+  {
+    "path": "/calculators/phenoage-biological-age-calculator",
+    "name": "Free PhenoAge Calculator.",
+    "summary": "Estimate your clinical biological age from 9 routine US blood biomarkers using the published Levine et al. (2018) formula. Pre-set to US conventional units with a one-click SI toggle; values stay in your browser.",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/29676998/",
+      "https://doi.org/10.18632/aging.101414"
+    ]
+  },
+  {
+    "path": "/care-planning",
+    "name": "Aging in place checklist, room by room",
+    "summary": "Start where you spend the most time. Can you reach the lamp from bed? Is the hallway clear all the way to the bathroom? Walk through six areas together, mark what needs fixing and choose one job to do first. Print the list to take along.",
+    "sources": [
+      "https://www.cdc.gov/steadi/pdf/steadi-brochure-checkforsafety-508.pdf"
+    ]
+  },
+  {
+    "path": "/check-ins/aging-in-place",
+    "name": "Aging in Place Readiness Check-In.",
+    "summary": "A calm, 2-minute reflection covering eight everyday factors that shape safe independent living at home in the United States. Your responses stay entirely inside your browser—nothing is sent to a server or AI, and this tool does not provide a medical diagnosis."
+  },
+  {
+    "path": "/healthy-aging",
+    "name": "Evidence-backed guides for healthy aging",
+    "summary": "Plain-English reviews of human studies on biological age, strength, supplements, and brain health — focused on years lived with mobility and clarity, not hype."
+  },
+  {
+    "path": "/laboratory/ask",
+    "name": "Ask a better research question.",
+    "summary": "Evidence Copilot answers aging research questions using up to six abstracts or curated notes. Check the cited studies for population, methods and outcomes. It does not review full texts."
+  },
+  {
+    "path": "/tests",
+    "name": "Which longevity test is actually worth paying for?",
+    "summary": "Start with 9 routine blood markers at Quest or Labcorp (~$60–$120) before paying $365+ for a longevity membership or DNA kit.",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/29676998/"
+    ]
+  },
+  {
+    "path": "/tests/function-health-review",
+    "name": "Function Health Review (2026): Cost, Biomarkers & PhenoAge Value",
+    "summary": "An independent look at what Function Health includes through Quest Diagnostics, how its ~$365 to $499/year US pricing compares to InsideTracker and Superpower, and when a simple 9-marker PhenoAge panel is the smarter first step."
+  },
+  {
+    "path": "/tests/function-health-vs-superpower",
+    "name": "Function Health vs. Superpower (2026): Cost, Biomarkers & PhenoAge",
+    "summary": "A clear side-by-side breakdown of Function Health, Superpower, and a routine Quest or Labcorp PhenoAge panel so you do not overpay for duplicate lab markers or miss a required input.",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/29676998/"
+    ]
+  },
+  {
+    "path": "/tests/phenoage-blood-test-panel",
+    "name": "How to order all 9 PhenoAge markers without a membership",
+    "summary": "Three standard US lab orders — CMP, CBC with differential, and hs-CRP — cover every input in the Clinical PhenoAge formula.",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/29676998/"
+    ]
+  },
+  {
+    "path": "/tests/superpower-blood-test-review",
+    "name": "Superpower Blood Test Review (2026): Cost, Markers & US Comparison",
+    "summary": "How Superpower's lower-cost preventive bloodwork membership (~$199/year base tier) stacks up against Function Health and a routine Quest or Labcorp PhenoAge panel, plus the exact markers to confirm before paying."
+  },
+  {
+    "path": "/tests/trudiagnostic-review",
+    "name": "TruDiagnostic Review (2026): TruAge, DunedinPACE & Blood Test Value",
+    "summary": "What TruDiagnostic's DNA methylation kits measure, how DunedinPACE differs from cumulative age clocks, and why most US adults still get more practical health value from a routine PhenoAge blood panel first."
+  },
+  {
+    "path": "/tools",
+    "name": "A useful place to begin.",
+    "summary": "Check in on everyday wellbeing, explore a measurement or plan a study."
+  },
+  {
+    "path": "/tools/check-ins",
+    "name": "A moment to check in.",
+    "summary": "Choose what you want to understand. Answer one question at a time, then keep a clear summary of your responses."
+  },
+  {
+    "path": "/tools/check-ins/anxiety",
+    "name": "Anxiety check-in.",
+    "summary": "Notice the frequency of anxiety symptoms over the past two weeks.",
+    "sources": [
+      "https://doi.org/10.1001/archinte.166.10.1092"
+    ]
+  },
+  {
+    "path": "/tools/check-ins/digital-wellbeing",
+    "name": "Digital wellbeing check-in.",
+    "summary": "Look at attention, online habits and the room you have to switch off."
+  },
+  {
+    "path": "/tools/check-ins/general-health",
+    "name": "General health check-in.",
+    "summary": "A simple record of how you see your health overall.",
+    "sources": [
+      "https://archive.cdc.gov/www_cdc_gov/hrqol/hrqol14_measure.htm"
+    ]
+  },
+  {
+    "path": "/tools/check-ins/illness-recovery",
+    "name": "Illness & recovery check-in.",
+    "summary": "Record recent illnesses, recovery and any concerns you want to discuss."
+  },
+  {
+    "path": "/tools/check-ins/memory",
+    "name": "Memory & attention check-in.",
+    "summary": "Reflect on everyday changes in attention, recall and familiar tasks."
+  },
+  {
+    "path": "/tools/check-ins/mood",
+    "name": "Mood check-in.",
+    "summary": "Reflect on depressive symptoms and their effect on everyday life.",
+    "sources": [
+      "https://doi.org/10.1046/j.1525-1497.2001.016009606.x"
+    ]
+  },
+  {
+    "path": "/tools/check-ins/muscle-function",
+    "name": "Muscle function check-in.",
+    "summary": "A short screen for difficulties with strength, movement and falls."
+  },
+  {
+    "path": "/tools/check-ins/pain",
+    "name": "Pain check-in.",
+    "summary": "Record pain intensity and how it affects your day."
+  },
+  {
+    "path": "/tools/check-ins/skin",
+    "name": "Skin comfort check-in.",
+    "summary": "Describe a skin concern and how it affects your comfort."
+  },
+  {
+    "path": "/tools/check-ins/sleep",
+    "name": "Sleep check-in.",
+    "summary": "Find a clearer picture of your recent nights and daytime energy."
+  },
+  {
+    "path": "/tools/check-ins/stiffness",
+    "name": "Movement & stiffness check-in.",
+    "summary": "Describe when stiffness appears and what it changes in daily life."
+  },
+  {
+    "path": "/tools/phenoage",
+    "name": "PhenoAge Explorer.",
+    "summary": "A published model. Your inputs. A transparent view of what a clinical age estimate can—and cannot—tell us."
+  },
+  {
+    "path": "/tools/study-planner",
+    "name": "Study Planner.",
+    "summary": "Before collecting a single observation, understand the scale of the question. Explore effect size, power and the sample your design requires."
+  }
+]

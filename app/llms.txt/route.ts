@@ -1,3 +1,4 @@
+import { calculators } from '@/lib/calculators';
 import { publishedGuides } from '@/lib/guide-calendar';
 import { SITE_ORIGIN } from '@/lib/seo';
 
@@ -6,6 +7,8 @@ const llmsTxt = `# ProAge Atlas (gerontology.app)
 > US guides to biological age, lab tests, healthy aging and planning for care. Articles link to primary research and explain how each study applies to people. The content is educational and cannot diagnose a condition or prescribe treatment.
 
 ## Interactive Tools
+
+${Object.values(calculators).map(c => `- [${c.name}](${SITE_ORIGIN}${c.path}): ${c.summary}`).join('\n')}
 
 - [Clinical PhenoAge Biological Age Calculator](${SITE_ORIGIN}/calculators/phenoage-biological-age-calculator): Free browser-based calculator implementing the Levine et al. (2018) clinical PhenoAge equation (PMID 29676998) using chronological age and 9 routine blood markers in US conventional units with SI toggle.
 - [PhenoAge Explorer](${SITE_ORIGIN}/tools/phenoage): Interactive view of the clinical PhenoAge model with assumptions, equations, and reference links.

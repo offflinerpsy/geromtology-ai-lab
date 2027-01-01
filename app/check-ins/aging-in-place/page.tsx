@@ -15,10 +15,6 @@ const baseMetadata = pageMetadata(title, description, path);
 
 export const metadata: Metadata = {
   ...baseMetadata,
-  robots: {
-    index: true,
-    follow: true,
-  },
   keywords: [
     'aging in place checklist',
     'home safety readiness check-in',

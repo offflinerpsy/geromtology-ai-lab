@@ -30,10 +30,6 @@ const baseMetadata = pageMetadata(pageTitle, description, path);
 
 export const metadata: Metadata = {
   ...baseMetadata,
-  robots: {
-    index: true,
-    follow: true,
-  },
   keywords: [
     'biological vs chronological age',
     'chronological age vs biological age',
