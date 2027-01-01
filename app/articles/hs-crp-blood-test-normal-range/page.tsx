@@ -21,10 +21,10 @@ import BeButton from '@/components/motion/BeButton';
 import { faqPageSchema, medicalWebPageSchema, pageMetadata, SITE_ORIGIN } from '@/lib/seo';
 
 const path = '/articles/hs-crp-blood-test-normal-range';
-const pageTitle = 'hs-CRP Blood Test Normal Range: Quest/Labcorp Units & PhenoAge Guide';
+const pageTitle = 'hs-CRP Blood Test Normal Range & mg/L to mg/dL Guide';
 const headline = 'hs-CRP blood test normal range: Quest/Labcorp units and PhenoAge guide';
 const description =
-  'Understand the hs-CRP blood test normal range under AHA/CDC guidelines (PMID 12551878), convert Quest or Labcorp mg/L values to mg/dL for PhenoAge (PMID 29676998), and learn what temporarily spikes results.';
+  'AHA/CDC hs-CRP cardiovascular risk tiers, Quest/Labcorp mg/L to mg/dL conversion for PhenoAge, and temporary spike causes (PMID 12551878, 29676998).';
 
 const baseMetadata = pageMetadata(pageTitle, description, path);
 

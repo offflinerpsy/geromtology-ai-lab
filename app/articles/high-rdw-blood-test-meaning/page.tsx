@@ -21,10 +21,10 @@ import BeButton from '@/components/motion/BeButton';
 import { faqPageSchema, medicalWebPageSchema, pageMetadata, SITE_ORIGIN } from '@/lib/seo';
 
 const path = '/articles/high-rdw-blood-test-meaning';
-const pageTitle = 'High RDW on a Blood Test: Normal Range, Causes & Biological Age';
+const pageTitle = 'High RDW Blood Test: Normal Range, Causes & PhenoAge';
 const headline = 'High RDW on a blood test: normal range, causes, and biological age';
 const description =
-  'Understand what high RDW means on a CBC blood test, RDW-CV (%) vs. RDW-SD (fL) US normal ranges, the MCV + RDW pattern grid for anemia clues, and why RDW-CV carries a strong weight in Clinical PhenoAge (PMID 29676998).';
+  'What high RDW means on a CBC test: US RDW-CV (%) vs RDW-SD (fL) ranges, MCV + RDW anemia patterns, and why RDW weighs heavily in PhenoAge.';
 
 const baseMetadata = pageMetadata(pageTitle, description, path);
 

@@ -72,9 +72,9 @@ export const GUIDE_SOCIALS: Record<string, GuideSocialEntry> = {
     title: 'Dad Wants the Dented One',
   },
   'lipoprotein-a-test': {
-    youtubeId: 'xPS3dJnKWN0',
-    instagramReelUrl: 'https://www.instagram.com/gerontology.app/reel/Dhqs3cvQZjM/',
-    facebookReelUrl: 'https://www.facebook.com/reel/1643824247765725/',
+    youtubeId: 'B4O3RULoX_8',
+    instagramReelUrl: 'https://www.instagram.com/reel/Dhq3DWIOf1c/',
+    facebookReelUrl: 'https://www.facebook.com/reel/1793759508386141/',
     title: 'Normal Cholesterol? Why a Lipoprotein(a) Test Can Still Flag Risk',
     description: 'Why routine cholesterol panels can miss lipoprotein(a), why 60 mg/dL and 60 nmol/L sit in opposite risk categories, and parallel 2024 NLA thresholds.',
     uploadDate: '2027-01-01',

@@ -11,7 +11,20 @@
       "primary_keyword_us": "triglyceride hdl ratio",
       "funnel_goal": "email_pdf_capture + blood_panel_partner",
       "partner_slot": "blood_panel",
-      "linked_social_videos": [],
+      "linked_social_videos": [
+        {
+          "platform": "instagram_reel",
+          "url": "https://www.instagram.com/reel/Dhq4PR4BRfh/"
+        },
+        {
+          "platform": "youtube_shorts",
+          "url": "https://www.youtube.com/shorts/QeTjLtVbT2E"
+        },
+        {
+          "platform": "facebook_reel",
+          "url": "https://www.facebook.com/reel/4211333492497838/"
+        }
+      ],
       "status": "published"
     },
     {
@@ -1385,15 +1398,15 @@
       "linked_social_videos": [
         {
           "platform": "instagram_reel",
-          "url": "https://www.instagram.com/gerontology.app/reel/Dhqs3cvQZjM/"
+          "url": "https://www.instagram.com/reel/Dhq3DWIOf1c/"
         },
         {
           "platform": "youtube_shorts",
-          "url": "https://www.youtube.com/shorts/xPS3dJnKWN0"
+          "url": "https://www.youtube.com/shorts/B4O3RULoX_8"
         },
         {
           "platform": "facebook_reel",
-          "url": "https://www.facebook.com/reel/1643824247765725/"
+          "url": "https://www.facebook.com/reel/1793759508386141/"
         }
       ],
       "status": "published",
