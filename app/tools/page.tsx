@@ -24,6 +24,13 @@ export default function Page() {
           </div>
           <span>Choose a check-in</span>
         </Link>
+        <Link className="checkins-feature" href="/atlas" style={{ marginTop: '14px' }}>
+          <div>
+            <h2>3D Longevity <em>Atlas.</em></h2>
+            <p>Rotate 6 human aging systems — heart, brain, kidneys, metabolism, muscle 50+ and skin — linked to free US calculators and PubMed guides.</p>
+          </div>
+          <span>Open 3D Atlas</span>
+        </Link>
         <section className={styles.directory}>
           <h2>Everyday measurements</h2>
           {Object.values(calculators).map(({ path, name }) => <Link key={path} href={path}>{name}</Link>)}

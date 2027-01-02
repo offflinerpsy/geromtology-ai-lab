@@ -16,6 +16,7 @@ import ArticleTakeawayBox from '@/components/editorial/ArticleTakeawayBox';
 import ArticleToc from '@/components/editorial/ArticleToc';
 import BeFaqAccordion from '@/components/hubs/BeFaqAccordion';
 import BeButton from '@/components/motion/BeButton';
+import ParallaxStoryBanner from '@/components/articles/ParallaxStoryBanner';
 import { faqPageSchema, medicalWebPageSchema, pageMetadata, SITE_ORIGIN, speakableSchema } from '@/lib/seo';
 
 const path = '/articles/copper-peptides-for-skin';
@@ -172,6 +173,32 @@ export default function CopperPeptidesGuidePage() {
           </p>
 
           <h2 id="evidence-table">Evidence level comparison: GHK-Cu vs. core skin staples</h2>
+          <ParallaxStoryBanner
+            title="From Skin Surface to Molecular Signal"
+            subtitle="Separating cosmetic dropper marketing from what lab reviews and human facial trials actually measure."
+            layers={[
+              {
+                tag: 'Surface · Barrier',
+                heading: 'Stratum corneum & UV load',
+                detail: 'Daily broad-spectrum SPF 30+ remains the strongest long-term human defense against collagen breakdown.',
+                accent: '#F5C26B',
+              },
+              {
+                tag: 'Dermis · PDB 1BKV',
+                heading: 'Collagen triple helix',
+                detail: 'Structural dermal collagen loses density with age and photoaging; retinoids lead randomized human data.',
+                accent: '#34D2B3',
+              },
+              {
+                tag: 'Peptide · CID 71587328',
+                heading: 'GHK-Cu signaling',
+                detail: 'Shows gene-expression and repair signals in cell models (PMID 29986520). Patch test 3–5 days; alternate acid nights.',
+                accent: '#E8824B',
+              },
+            ]}
+            ctaLabel="Inspect Skin Barrier in 3D Atlas"
+            ctaHref="/atlas"
+          />
           <div className="table-scroll">
             <table>
               <thead>

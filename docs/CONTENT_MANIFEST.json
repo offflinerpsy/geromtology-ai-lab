@@ -1,8 +1,8 @@
 {
-  "last_updated": "2027-01-01",
+  "last_updated": "2027-01-02",
   "market": "US",
-  "published_routes": 71,
-  "total_pages": 228,
+  "published_routes": 80,
+  "total_pages": 229,
   "pages": [
     {
       "url": "/calculators/triglyceride-hdl-ratio",
@@ -2680,7 +2680,20 @@
       "primary_keyword_us": "copper peptides for skin",
       "funnel_goal": "email_pdf_capture + lab_panel_cta",
       "partner_slot": "blood_panel",
-      "linked_social_videos": [],
+      "linked_social_videos": [
+        {
+          "platform": "instagram_reel",
+          "url": "https://www.instagram.com/reel/DhsC-SWqkXj/"
+        },
+        {
+          "platform": "youtube_shorts",
+          "url": "https://www.youtube.com/shorts/RlgDE-YgdhA"
+        },
+        {
+          "platform": "facebook_reel",
+          "url": "https://www.facebook.com/reel/1182548034747050/"
+        }
+      ],
       "status": "published"
     },
     {
@@ -2700,6 +2713,16 @@
       "primary_keyword_us": "ai blood test interpretation",
       "funnel_goal": "evidence_copilot + calculator_suite",
       "partner_slot": "blood_panel",
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/atlas",
+      "type": "tool",
+      "silo": "longevity",
+      "primary_keyword_us": "3d human anatomy longevity atlas",
+      "funnel_goal": "calculator_suite + evidence_copilot",
+      "partner_slot": null,
       "linked_social_videos": [],
       "status": "published"
     }

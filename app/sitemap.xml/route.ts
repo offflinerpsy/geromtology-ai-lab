@@ -12,6 +12,7 @@ const updated = new Set([
 
 export const publicPaths = [...new Set([
   '/',
+  '/atlas',
   '/about',
   '/investors',
   '/roadmap',
