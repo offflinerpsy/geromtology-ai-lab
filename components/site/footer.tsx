@@ -187,6 +187,23 @@ export default function Footer() {
           ))}
         </div>
 
+        <div className="footer-directory-badges" aria-label="Featured directories">
+          <a
+            href="https://twelve.tools"
+            target="_blank"
+            rel="noopener"
+            className="footer-dir-badge-link"
+          >
+            <img
+              src="https://twelve.tools/badge0-dark.svg"
+              alt="Featured on Twelve Tools"
+              width={160}
+              height={43}
+              loading="lazy"
+            />
+          </a>
+        </div>
+
         <div className="footer-bottom footer-slim-bottom">
           <span className="footer-slim-legal">
             © {new Date().getFullYear()} ProAge Atlas · Educational only, not

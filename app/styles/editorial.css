@@ -563,6 +563,35 @@ footer.global-footer.footer-slim {
   }
 }
 
+.footer-directory-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-dir-badge-link {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.9;
+  transition: opacity 0.16s ease;
+}
+
+.footer-dir-badge-link:hover,
+.footer-dir-badge-link:focus-visible {
+  opacity: 1;
+}
+
+.footer-dir-badge-link img {
+  display: block;
+  height: 38px;
+  width: auto;
+  border-radius: 7px;
+}
+
 /* Interactive Evidence Copilot Pipeline Preview */
 .copilot-live-stage {
   margin: 28px 0 32px;

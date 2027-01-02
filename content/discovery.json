@@ -359,5 +359,49 @@
       "https://pubmed.ncbi.nlm.nih.gov/20511692/",
       "https://pubmed.ncbi.nlm.nih.gov/24814383/"
     ]
+  },
+  {
+    "path": "/articles/how-to-fall-asleep-faster",
+    "name": "How to fall asleep faster: clinical methods that beat generic tips",
+    "summary": "Reduce sleep onset latency without sedatives: CBT-I stimulus control, fixed wake times, evening light cues, and honest limits on magnesium (PMID 38231522, 26054060, 26434673).",
+    "published": "2027-01-02T00:00:00Z",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/38231522/",
+      "https://pubmed.ncbi.nlm.nih.gov/26054060/",
+      "https://pubmed.ncbi.nlm.nih.gov/26434673/"
+    ]
+  },
+  {
+    "path": "/articles/vitamin-b12-deficiency-symptoms",
+    "name": "Vitamin B12 deficiency symptoms: US pg/mL tiers and confirmatory tests",
+    "summary": "Recognize early B12 deficiency symptoms — fatigue, tingling, and brain fog — and read US serum B12 (pg/mL), MMA, and homocysteine cutoffs (PMID 23301732, 15289425, 15189123).",
+    "published": "2027-01-02T00:00:00Z",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/23301732/",
+      "https://pubmed.ncbi.nlm.nih.gov/15289425/",
+      "https://pubmed.ncbi.nlm.nih.gov/15189123/"
+    ]
+  },
+  {
+    "path": "/articles/daily-mobility-routine",
+    "name": "Daily mobility routine: 12 minutes for desk stiffness and balance",
+    "summary": "Six controlled movements covering ankles, hips, thoracic spine, and shoulders — grounded in stretching and ROM systematic reviews (PMID 26642915, 26618062, 22579072).",
+    "published": "2027-01-02T00:00:00Z",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/26642915/",
+      "https://pubmed.ncbi.nlm.nih.gov/26618062/",
+      "https://pubmed.ncbi.nlm.nih.gov/22579072/"
+    ]
+  },
+  {
+    "path": "/articles/mediterranean-diet-meal-plan",
+    "name": "Mediterranean diet meal plan: 7 practical days for US kitchens",
+    "summary": "A realistic 7-day Mediterranean meal plan for US grocery stores backed by the republished 2018 PREDIMED trial and metabolic meta-analyses (PMID 29897866, 21392646, 22905215).",
+    "published": "2027-01-02T00:00:00Z",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/29897866/",
+      "https://pubmed.ncbi.nlm.nih.gov/21392646/",
+      "https://pubmed.ncbi.nlm.nih.gov/22905215/"
+    ]
   }
 ]

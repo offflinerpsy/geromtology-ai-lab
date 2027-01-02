@@ -54,6 +54,10 @@ ${Object.values(calculators).map(c => `- [${c.name}](${SITE_ORIGIN}${c.path}): $
 - [AI Blood Test Interpretation: Safe Prompts, Errors & Citations](${SITE_ORIGIN}/articles/ai-blood-test-interpretation): Safe workflow combining browser-only calculators with grounded PubMed AI, unit-swap traps, and citation-hallucination audits (PMID 37679503, PMID 37337480, PMID 38626948).
 - [TG/HDL Ratio Explained: US Cutoffs, Units & ApoB Context](${SITE_ORIGIN}/articles/triglyceride-to-hdl-ratio-explained): Explains US mg/dL vs. SI mmol/L TG/HDL cutoffs, insulin resistance sensitivity limits, and why ApoB adds precision (PMID 16054467, PMID 22449634, PMID 26791067, PMID 22453571).
 - [Back & Posture Strength After 50: Evidence & 3 Core Movements](${SITE_ORIGIN}/articles/posture-and-back-strength-after-50): Summarizes the SHEAF kyphosis RCT, ESPEN protein guidance (1.0–1.2 g/kg/day), and three joint-friendly resistance-band movements (PMID 28689306, PMID 20511692, PMID 24814383).
+- [How to Fall Asleep Faster: Evidence-Based Methods & CBT-I Tools](${SITE_ORIGIN}/articles/how-to-fall-asleep-faster): Covers CBT-I stimulus control, fixed wake times, evening light cues, and evidence limits on magnesium (PMID 38231522, PMID 26054060, PMID 26434673).
+- [Vitamin B12 Deficiency Symptoms & US Lab Cutoffs (pg/mL)](${SITE_ORIGIN}/articles/vitamin-b12-deficiency-symptoms): Explains fatigue, tingling, and cognitive symptoms alongside US serum B12 (pg/mL), MMA, and homocysteine thresholds (PMID 23301732, PMID 15289425, PMID 15189123).
+- [Daily Mobility Routine: 12-Minute Evidence-Based Plan](${SITE_ORIGIN}/articles/daily-mobility-routine): Six controlled joint-friendly movements targeting ankles, hips, thoracic spine, and shoulders grounded in ROM reviews (PMID 26642915, PMID 26618062, PMID 22579072).
+- [Mediterranean Diet Meal Plan: 7-Day US Grocery Guide](${SITE_ORIGIN}/articles/mediterranean-diet-meal-plan): Practical 7-day US grocery meal plan pairing extra-virgin olive oil, legumes, fish, and high protein with 2018 PREDIMED trial data (PMID 29897866, PMID 21392646, PMID 22905215).
 
 ## Medical Oversight & Editorial Standards
 

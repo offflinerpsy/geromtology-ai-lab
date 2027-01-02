@@ -1,8 +1,8 @@
 {
   "last_updated": "2027-01-02",
   "market": "US",
-  "published_routes": 82,
-  "total_pages": 231,
+  "published_routes": 86,
+  "total_pages": 235,
   "pages": [
     {
       "url": "/calculators/triglyceride-hdl-ratio",
@@ -2743,6 +2743,46 @@
       "primary_keyword_us": "posture and back strength after 50",
       "funnel_goal": "calculator_suite + email_pdf_capture",
       "partner_slot": "supplements",
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/articles/how-to-fall-asleep-faster",
+      "type": "guide",
+      "silo": "longevity",
+      "primary_keyword_us": "how to fall asleep faster",
+      "funnel_goal": "private_check_ins + email_pdf_capture",
+      "partner_slot": "blood_panel",
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/articles/vitamin-b12-deficiency-symptoms",
+      "type": "guide",
+      "silo": "tests",
+      "primary_keyword_us": "vitamin b12 deficiency symptoms",
+      "funnel_goal": "phenoage_calculator + blood_panel_partner",
+      "partner_slot": "blood_panel",
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/articles/daily-mobility-routine",
+      "type": "guide",
+      "silo": "longevity",
+      "primary_keyword_us": "daily mobility routine",
+      "funnel_goal": "zone_2_calculator + email_pdf_capture",
+      "partner_slot": "blood_panel",
+      "linked_social_videos": [],
+      "status": "published"
+    },
+    {
+      "url": "/articles/mediterranean-diet-meal-plan",
+      "type": "guide",
+      "silo": "longevity",
+      "primary_keyword_us": "mediterranean diet meal plan",
+      "funnel_goal": "protein_calculator + email_pdf_capture",
+      "partner_slot": "blood_panel",
       "linked_social_videos": [],
       "status": "published"
     }
