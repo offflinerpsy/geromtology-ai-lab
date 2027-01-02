@@ -1,7 +1,15 @@
 "use client";
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import Link from '@/components/site/research-link';
+import {
+  EASE_OUT,
+  SPRING_LAYOUT,
+  SPRING_PRESS,
+  useHydratedReducedMotion,
+} from '@/lib/ease';
+import { BeButton } from '@/components/motion/BeButton';
 import EmailLeadMagnet from './EmailLeadMagnet';
 import PartnerSpotlight from './PartnerSpotlight';
 
@@ -141,15 +149,34 @@ const TIER_META: Record<ReadinessTier, { title: string; summary: string; classNa
 };
 
 export default function AgingInPlaceCheckIn() {
+  const prefersReducedMotion = useHydratedReducedMotion();
   const [step, setStep] = useState(0);
+  const [direction, setDirection] = useState<1 | -1>(1);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [showSummary, setShowSummary] = useState(false);
   const resultHeadingRef = useRef<HTMLHeadingElement>(null);
+  const questionHeadingRef = useRef<HTMLHeadingElement>(null);
+  const hasInteractedRef = useRef(false);
 
   const currentQuestion = QUESTIONS[step];
   const selectedId = answers[currentQuestion.id];
   const isLastStep = step === QUESTIONS.length - 1;
   const completedCount = Object.keys(answers).length;
+  const progressValue = step + (selectedId ? 1 : 0);
+  const progressPct = (progressValue / QUESTIONS.length) * 100;
+
+  const focusActiveHeading = () => {
+    if (!hasInteractedRef.current) return;
+    if (showSummary) resultHeadingRef.current?.focus();
+    else questionHeadingRef.current?.focus();
+  };
+
+  useEffect(() => {
+    if (prefersReducedMotion && hasInteractedRef.current) {
+      if (showSummary) resultHeadingRef.current?.focus();
+      else questionHeadingRef.current?.focus();
+    }
+  }, [prefersReducedMotion, step, showSummary]);
 
   function handleSelect(optionId: string) {
     setAnswers((prev) => ({ ...prev, [currentQuestion.id]: optionId }));
@@ -157,15 +184,18 @@ export default function AgingInPlaceCheckIn() {
 
   function handleNext() {
     if (!selectedId) return;
+    hasInteractedRef.current = true;
+    setDirection(1);
     if (isLastStep) {
       setShowSummary(true);
-      requestAnimationFrame(() => resultHeadingRef.current?.focus());
     } else {
       setStep((prev) => prev + 1);
     }
   }
 
   function handleBack() {
+    hasInteractedRef.current = true;
+    setDirection(-1);
     if (showSummary) {
       setShowSummary(false);
     } else if (step > 0) {
@@ -174,6 +204,8 @@ export default function AgingInPlaceCheckIn() {
   }
 
   function handleReset() {
+    hasInteractedRef.current = true;
+    setDirection(-1);
     setAnswers({});
     setStep(0);
     setShowSummary(false);
@@ -193,6 +225,9 @@ export default function AgingInPlaceCheckIn() {
     }
   }
 
+  const enterOffset = prefersReducedMotion ? 0 : direction * 14;
+  const exitOffset = prefersReducedMotion ? 0 : direction * -14;
+
   return (
     <div className="checkin-workspace aip-workspace">
       <div className="checkin-context">
@@ -200,143 +235,183 @@ export default function AgingInPlaceCheckIn() {
         <span>Stays in browser memory only</span>
       </div>
 
-      {!showSummary ? (
-        <section className="checkin-question-card" aria-label="Aging in Place Readiness Check-In">
-          <div className="checkin-progress-heading">
-            <span>
-              Question {step + 1} of {QUESTIONS.length} · {currentQuestion.domain}
-            </span>
-            <span>{completedCount} of {QUESTIONS.length} answered</span>
-          </div>
-          <progress
-            className="checkin-progress"
-            max={QUESTIONS.length}
-            value={step + (selectedId ? 1 : 0)}
-            aria-label="Check-in progress"
-          />
-          <fieldset className="checkin-fieldset">
-            <legend>
-              <h2 data-long="true">{currentQuestion.prompt}</h2>
-            </legend>
-            <p className="checkin-question-help">{currentQuestion.helper}</p>
-            <div className="checkin-options aip-options">
-              {currentQuestion.options.map((option) => {
-                const isSelected = selectedId === option.id;
+      <AnimatePresence mode="wait" initial={false}>
+        {!showSummary ? (
+          <motion.section
+            key={`aip-step-${step}`}
+            className="checkin-question-card"
+            aria-label="Aging in Place Readiness Check-In"
+            initial={{ opacity: 0, x: enterOffset }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: exitOffset }}
+            transition={{
+              duration: prefersReducedMotion ? 0.08 : 0.18,
+              ease: EASE_OUT,
+            }}
+            onAnimationComplete={focusActiveHeading}
+          >
+            <div className="checkin-progress-heading">
+              <span>
+                Question {step + 1} of {QUESTIONS.length} · {currentQuestion.domain}
+              </span>
+              <span>{completedCount} of {QUESTIONS.length} answered</span>
+            </div>
+            <div
+              className="checkin-progress be-progress-track"
+              role="progressbar"
+              aria-label="Check-in progress"
+              aria-valuemin={0}
+              aria-valuemax={QUESTIONS.length}
+              aria-valuenow={progressValue}
+            >
+              <motion.span
+                className="be-progress-fill"
+                initial={false}
+                animate={{ width: `${progressPct}%` }}
+                transition={prefersReducedMotion ? { duration: 0 } : SPRING_LAYOUT}
+              />
+            </div>
+            <fieldset className="checkin-fieldset">
+              <legend>
+                <h2 ref={questionHeadingRef} tabIndex={-1} data-long="true">
+                  {currentQuestion.prompt}
+                </h2>
+              </legend>
+              <p className="checkin-question-help">{currentQuestion.helper}</p>
+              <div className="checkin-options aip-options">
+                {currentQuestion.options.map((option) => {
+                  const isSelected = selectedId === option.id;
+                  return (
+                    <motion.label
+                      key={option.id}
+                      className="checkin-option"
+                      data-selected={isSelected}
+                      whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
+                      transition={prefersReducedMotion ? { duration: 0 } : SPRING_PRESS}
+                    >
+                      <input
+                        type="radio"
+                        name={currentQuestion.id}
+                        value={option.id}
+                        checked={isSelected}
+                        onChange={() => handleSelect(option.id)}
+                      />
+                      <span>
+                        <strong>{option.label}</strong>
+                        <small>{option.hint}</small>
+                      </span>
+                    </motion.label>
+                  );
+                })}
+              </div>
+            </fieldset>
+
+            <div className="checkin-step-actions">
+              <BeButton
+                variant="ghost"
+                size="md"
+                onClick={handleBack}
+                disabled={step === 0}
+              >
+                Previous
+              </BeButton>
+              <BeButton
+                variant="primary"
+                size="md"
+                onClick={handleNext}
+                disabled={!selectedId}
+                arrow={!isLastStep}
+              >
+                {isLastStep ? 'View Readiness Summary' : 'Next Question'}
+              </BeButton>
+            </div>
+          </motion.section>
+        ) : (
+          <motion.section
+            key="aip-summary"
+            className="checkin-result aip-result"
+            aria-live="polite"
+            initial={{ opacity: 0, x: enterOffset }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: exitOffset }}
+            transition={{
+              duration: prefersReducedMotion ? 0.08 : 0.2,
+              ease: EASE_OUT,
+            }}
+            onAnimationComplete={focusActiveHeading}
+          >
+            <div className="checkin-result-heading">
+              <div>
+                <p>Private in-browser reflection · Not a medical diagnosis</p>
+                <h2 ref={resultHeadingRef} tabIndex={-1}>
+                  Your Aging in Place readiness summary
+                </h2>
+              </div>
+            </div>
+            <p className="checkin-interpretation">
+              This unscored reflection organizes your 8 responses into calm next steps for a family conversation or home walkthrough. Nothing was transmitted to a server or saved outside this browser tab.
+            </p>
+
+            <div className="aip-summary-grid">
+              {(['priority', 'review', 'strong'] as const).map((tier) => {
+                const items = grouped[tier];
+                if (items.length === 0) return null;
+                const meta = TIER_META[tier];
                 return (
-                  <label
-                    key={option.id}
-                    className="checkin-option"
-                    data-selected={isSelected}
-                  >
-                    <input
-                      type="radio"
-                      name={currentQuestion.id}
-                      value={option.id}
-                      checked={isSelected}
-                      onChange={() => handleSelect(option.id)}
-                    />
-                    <span>
-                      <strong>{option.label}</strong>
-                      <small>{option.hint}</small>
-                    </span>
-                  </label>
+                  <div key={tier} className={`aip-tier-group ${meta.className}`}>
+                    <div className="aip-tier-header">
+                      <h3>{meta.title}</h3>
+                      <span>{items.length} of {QUESTIONS.length}</span>
+                    </div>
+                    <p className="aip-tier-desc">{meta.summary}</p>
+                    <ul className="aip-tier-list">
+                      {items.map(({ question, option }) => (
+                        <li key={question.id}>
+                          <div className="aip-item-top">
+                            <strong>{question.domain}</strong>
+                            <span className="aip-item-choice">{option.label}</span>
+                          </div>
+                          <p>{tier === 'strong' ? option.hint : question.recommendation}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 );
               })}
             </div>
-          </fieldset>
 
-          <div className="checkin-step-actions">
-            <button
-              type="button"
-              className="checkin-button checkin-button-quiet"
-              onClick={handleBack}
-              disabled={step === 0}
-            >
-              Previous
-            </button>
-            <button
-              type="button"
-              className="checkin-button checkin-button-primary"
-              onClick={handleNext}
-              disabled={!selectedId}
-            >
-              {isLastStep ? 'View Readiness Summary' : 'Next Question'}
-            </button>
-          </div>
-        </section>
-      ) : (
-        <section className="checkin-result aip-result" aria-live="polite">
-          <div className="checkin-result-heading">
-            <div>
-              <p>Private in-browser reflection · Not a medical diagnosis</p>
-              <h2 ref={resultHeadingRef} tabIndex={-1}>
-                Your Aging in Place readiness summary
-              </h2>
+            <div className="checkin-result-actions">
+              <BeButton variant="secondary" size="md" onClick={handleBack}>
+                Review answers
+              </BeButton>
+              <BeButton variant="ghost" size="md" onClick={handleReset}>
+                Start over
+              </BeButton>
+              <BeButton variant="secondary" size="md" onClick={() => window.print()}>
+                Print summary
+              </BeButton>
             </div>
-          </div>
-          <p className="checkin-interpretation">
-            This unscored reflection organizes your 8 responses into calm next steps for a family conversation or home walkthrough. Nothing was transmitted to a server or saved outside this browser tab.
-          </p>
 
-          <div className="aip-summary-grid">
-            {(['priority', 'review', 'strong'] as const).map((tier) => {
-              const items = grouped[tier];
-              if (items.length === 0) return null;
-              const meta = TIER_META[tier];
-              return (
-                <div key={tier} className={`aip-tier-group ${meta.className}`}>
-                  <div className="aip-tier-header">
-                    <h3>{meta.title}</h3>
-                    <span>{items.length} of {QUESTIONS.length}</span>
-                  </div>
-                  <p className="aip-tier-desc">{meta.summary}</p>
-                  <ul className="aip-tier-list">
-                    {items.map(({ question, option }) => (
-                      <li key={question.id}>
-                        <div className="aip-item-top">
-                          <strong>{question.domain}</strong>
-                          <span className="aip-item-choice">{option.label}</span>
-                        </div>
-                        <p>{tier === 'strong' ? option.hint : question.recommendation}</p>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
-          </div>
+            <div className="aip-funnel-section">
+              <EmailLeadMagnet
+                silo="care-planning"
+                sourcePath="/check-ins/aging-in-place"
+              />
+              <PartnerSpotlight
+                slot="home_safety"
+                silo="care-planning"
+                sourcePath="/check-ins/aging-in-place"
+                fallbackToLeadMagnet={false}
+              />
+            </div>
 
-          <div className="checkin-result-actions">
-            <button type="button" className="checkin-button" onClick={handleBack}>
-              Review answers
-            </button>
-            <button type="button" className="checkin-button" onClick={handleReset}>
-              Start over
-            </button>
-            <button type="button" className="checkin-button" onClick={() => window.print()}>
-              Print summary
-            </button>
-          </div>
-
-          <div className="aip-funnel-section">
-            <EmailLeadMagnet
-              silo="care-planning"
-              sourcePath="/check-ins/aging-in-place"
-            />
-            <PartnerSpotlight
-              slot="home_safety"
-              silo="care-planning"
-              sourcePath="/check-ins/aging-in-place"
-              fallbackToLeadMagnet={false}
-            />
-          </div>
-
-          <p className="checkin-next">
-            Explore more US guides in <Link href="/care-planning">Care Planning</Link>, or check muscle strength with the validated{' '}
-            <Link href="/tools/check-ins/muscle-function">SARC-F Muscle Function Check-In</Link>.
-          </p>
-        </section>
-      )}
+            <p className="checkin-next">
+              Explore more US guides in <Link href="/care-planning">Care Planning</Link>, or check muscle strength with the validated{' '}
+              <Link href="/tools/check-ins/muscle-function">SARC-F Muscle Function Check-In</Link>.
+            </p>
+          </motion.section>
+        )}
+      </AnimatePresence>
 
       <p className="checkin-privacy">
         <strong>Privacy notice:</strong> Your check-in answers stay strictly in local browser memory and disappear when you close or reload this tab. They are never sent to our servers, analytics, or any AI tool.

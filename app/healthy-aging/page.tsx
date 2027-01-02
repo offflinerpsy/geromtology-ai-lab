@@ -9,7 +9,7 @@ import HealthyAgingInteractive, {
 } from '@/components/hubs/HealthyAgingInteractive';
 import { getActivePartnersBySlot } from '@/config/partners';
 import { getReviewer } from '@/config/reviewers';
-import { medicalWebPageSchema, pageMetadata } from '@/lib/seo';
+import { breadcrumbListSchema, medicalWebPageSchema, pageMetadata } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -213,14 +213,20 @@ const guides: readonly HealthyAgingGuide[] = [
 
 const reviewer = getReviewer('andrei-ilnitski');
 
-const structuredData = medicalWebPageSchema({
-  title,
-  description,
-  path,
-  datePublished: '2026-12-19',
-  dateModified: '2026-12-20',
-  reviewerId: 'andrei-ilnitski',
-});
+const structuredData = [
+  medicalWebPageSchema({
+    title,
+    description,
+    path,
+    datePublished: '2026-12-19',
+    dateModified: '2026-12-20',
+    reviewerId: 'andrei-ilnitski',
+  }),
+  breadcrumbListSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Healthy Aging', path },
+  ]),
+];
 
 export default function HealthyAgingHubPage() {
   const hasActiveSupplementsPartner =

@@ -1,8 +1,9 @@
 "use client";
 
 import type { MouseEventHandler, ReactNode } from "react";
+import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
-import ResearchLink from "@/components/site/research-link";
+import { SPRING_PRESS, useHydratedReducedMotion } from "@/lib/ease";
 import { cn } from "@/lib/utils";
 
 export type BeButtonVariant =
@@ -54,6 +55,7 @@ export function BeButton({
   ariaLabel,
   children,
 }: BeButtonProps) {
+  const prefersReducedMotion = useHydratedReducedMotion();
   const classes = cn(
     "be-btn",
     `be-btn-${variant}`,
@@ -61,6 +63,13 @@ export function BeButton({
     arrow && "be-btn-has-arrow",
     className,
   );
+  const pressProps =
+    prefersReducedMotion || disabled
+      ? {}
+      : {
+          whileTap: { scale: 0.97 },
+          transition: SPRING_PRESS,
+        };
 
   const inner = (
     <>
@@ -79,47 +88,36 @@ export function BeButton({
   );
 
   if (href) {
-    if (isExternalHref(href)) {
-      const safeRel =
-        target === "_blank" ? (rel ?? "noopener noreferrer") : rel;
-      return (
-        <a
-          href={href}
-          target={target}
-          rel={safeRel}
-          className={classes}
-          aria-label={ariaLabel}
-          onClick={onClick as MouseEventHandler<HTMLAnchorElement> | undefined}
-        >
-          {inner}
-        </a>
-      );
-    }
-
+    const safeRel =
+      isExternalHref(href) && target === "_blank"
+        ? (rel ?? "noopener noreferrer")
+        : rel;
     return (
-      <ResearchLink
+      <motion.a
         href={href}
         target={target}
-        rel={rel}
+        rel={safeRel}
         className={classes}
         aria-label={ariaLabel}
         onClick={onClick as MouseEventHandler<HTMLAnchorElement> | undefined}
+        {...pressProps}
       >
         {inner}
-      </ResearchLink>
+      </motion.a>
     );
   }
 
   return (
-    <button
+    <motion.button
       type={type}
       disabled={disabled}
       className={classes}
       aria-label={ariaLabel}
       onClick={onClick as MouseEventHandler<HTMLButtonElement> | undefined}
+      {...pressProps}
     >
       {inner}
-    </button>
+    </motion.button>
   );
 }
 

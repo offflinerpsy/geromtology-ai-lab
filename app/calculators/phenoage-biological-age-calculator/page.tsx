@@ -8,10 +8,11 @@ import VideoEmbed from '@/components/funnel/VideoEmbed';
 import BeFaqAccordion from '@/components/hubs/BeFaqAccordion';
 import { RecentGuides } from '@/components/hubs/GuideShelf';
 import {
+  breadcrumbListSchema,
   faqPageSchema,
   medicalWebPageSchema,
   pageMetadata,
-  webApplicationSchema,
+  softwareApplicationSchema,
 } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
@@ -163,7 +164,7 @@ const faqItems = [
 ];
 
 const structuredData = [
-  webApplicationSchema({
+  softwareApplicationSchema({
     name: 'Free PhenoAge Calculator (US Units)',
     description,
     path,
@@ -179,6 +180,11 @@ const structuredData = [
     about: 'Clinical Phenotypic Age (PhenoAge) Blood Biomarkers',
   }),
   faqPageSchema(faqItems),
+  breadcrumbListSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Tools', path: '/tools' },
+    { name: 'Free PhenoAge Calculator', path },
+  ]),
 ];
 
 export default function PhenoAgeCalculatorPage() {

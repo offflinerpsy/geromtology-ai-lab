@@ -20,7 +20,7 @@ import ArticleToc from '@/components/editorial/ArticleToc';
 import BeFaqAccordion from '@/components/hubs/BeFaqAccordion';
 import BeButton from '@/components/motion/BeButton';
 import { getActivePartnersBySlot } from '@/config/partners';
-import { faqPageSchema, medicalWebPageSchema, pageMetadata } from '@/lib/seo';
+import { breadcrumbListSchema, faqPageSchema, medicalWebPageSchema, pageMetadata } from '@/lib/seo';
 
 const path = '/tests/function-health-vs-superpower';
 const title = 'Function Health vs. Superpower (2026): Cost, Biomarkers & PhenoAge';
@@ -134,6 +134,11 @@ const structuredData = [
     reviewerId: 'andrei-ilnitski',
   }),
   faqPageSchema(faqItems),
+  breadcrumbListSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Lab Tests', path: '/tests' },
+    { name: title, path },
+  ]),
 ];
 
 export default function FunctionHealthVsSuperpowerPage() {

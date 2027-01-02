@@ -18,7 +18,7 @@ import BloodPanelInteractive, {
   type OrderCardItem,
 } from '@/components/hubs/BloodPanelInteractive';
 import { getActivePartnersBySlot } from '@/config/partners';
-import { faqPageSchema, medicalWebPageSchema, pageMetadata } from '@/lib/seo';
+import { breadcrumbListSchema, faqPageSchema, medicalWebPageSchema, pageMetadata } from '@/lib/seo';
 
 const path = '/tests/phenoage-blood-test-panel';
 const title = 'PhenoAge Blood Test & hs-CRP Blood Test Guide (Quest & Labcorp)';
@@ -184,6 +184,11 @@ const structuredData = [
     reviewerId: 'andrei-ilnitski',
   }),
   faqPageSchema(faqItems),
+  breadcrumbListSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Lab Tests', path: '/tests' },
+    { name: title, path },
+  ]),
 ];
 
 export default function PhenoAgeBloodTestPanelPage() {

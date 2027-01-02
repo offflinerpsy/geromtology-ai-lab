@@ -60,16 +60,6 @@ function createFallbackSvg(variant: ThreeHubVariant) {
         className="be-three-fallback-svg"
         aria-hidden="true"
       >
-        <ellipse
-          cx="180"
-          cy="180"
-          rx="128"
-          ry="44"
-          transform="rotate(-24 180 180)"
-          stroke="#3d5668"
-          strokeOpacity="0.22"
-          strokeWidth="1"
-        />
         <path
           d="M126 52C126 112 234 128 234 180C234 232 126 248 126 308"
           stroke="#3d5668"
@@ -119,32 +109,30 @@ function createFallbackSvg(variant: ThreeHubVariant) {
           cy="180"
           r="122"
           stroke="#3d5668"
-          strokeOpacity="0.48"
-          strokeWidth="2.5"
-        />
-        <ellipse
-          cx="180"
-          cy="180"
-          rx="102"
-          ry="44"
-          transform="rotate(-28 180 180)"
-          stroke="#9e8669"
-          strokeOpacity="0.58"
-          strokeWidth="2"
-        />
-        <ellipse
-          cx="180"
-          cy="180"
-          rx="80"
-          ry="58"
-          transform="rotate(34 180 180)"
-          stroke="#6f8492"
-          strokeOpacity="0.5"
+          strokeOpacity="0.42"
           strokeWidth="1.5"
         />
-        <circle cx="180" cy="180" r="24" fill="#d8d5cc" stroke="#3d5668" strokeOpacity="0.45" />
-        <line x1="180" y1="42" x2="180" y2="68" stroke="#3d5668" strokeOpacity="0.45" strokeWidth="1.5" />
-        <line x1="180" y1="292" x2="180" y2="318" stroke="#3d5668" strokeOpacity="0.45" strokeWidth="1.5" />
+        <circle
+          cx="180"
+          cy="180"
+          r="86"
+          stroke="#9e8669"
+          strokeOpacity="0.48"
+          strokeWidth="1.5"
+        />
+        <circle
+          cx="180"
+          cy="180"
+          r="50"
+          stroke="#6f8492"
+          strokeOpacity="0.45"
+          strokeWidth="1.5"
+        />
+        <circle cx="180" cy="180" r="14" fill="#d8d5cc" stroke="#3d5668" strokeOpacity="0.55" strokeWidth="1.5" />
+        <line x1="180" y1="36" x2="180" y2="70" stroke="#3d5668" strokeOpacity="0.48" strokeWidth="1.5" />
+        <line x1="180" y1="290" x2="180" y2="324" stroke="#3d5668" strokeOpacity="0.48" strokeWidth="1.5" />
+        <line x1="36" y1="180" x2="70" y2="180" stroke="#3d5668" strokeOpacity="0.48" strokeWidth="1.5" />
+        <line x1="290" y1="180" x2="324" y2="180" stroke="#3d5668" strokeOpacity="0.48" strokeWidth="1.5" />
       </svg>
     );
   }
@@ -157,43 +145,54 @@ function createFallbackSvg(variant: ThreeHubVariant) {
       className="be-three-fallback-svg"
       aria-hidden="true"
     >
-      <ellipse
-        cx="180"
-        cy="180"
-        rx="126"
-        ry="52"
-        transform="rotate(-18 180 180)"
+      {/* Subtle architectural vertical guides */}
+      {[104, 180, 256].map((x) => (
+        <line
+          key={`vx-${x}`}
+          x1={x}
+          y1="72"
+          x2={x}
+          y2="288"
+          stroke="#3d5668"
+          strokeOpacity="0.14"
+          strokeWidth="1"
+        />
+      ))}
+      {/* Three horizontal clinical panel reference bands (CMP, CBC, hs-CRP) */}
+      {[112, 180, 248].map((y) => (
+        <line
+          key={`hy-${y}`}
+          x1="60"
+          y1={y}
+          x2="300"
+          y2={y}
+          stroke="#3d5668"
+          strokeOpacity="0.28"
+          strokeWidth="1.25"
+        />
+      ))}
+      <rect
+        x="52"
+        y="68"
+        width="256"
+        height="224"
+        rx="18"
         stroke="#3d5668"
-        strokeOpacity="0.34"
-        strokeWidth="1.25"
+        strokeOpacity="0.18"
+        strokeWidth="1"
       />
-      <ellipse
-        cx="180"
-        cy="180"
-        rx="114"
-        ry="62"
-        transform="rotate(32 180 180)"
-        stroke="#6f8f72"
-        strokeOpacity="0.36"
-        strokeWidth="1.25"
-      />
-      <ellipse
-        cx="180"
-        cy="180"
-        rx="98"
-        ry="46"
-        transform="rotate(-62 180 180)"
-        stroke="#9a958b"
-        strokeOpacity="0.38"
-        strokeWidth="1.15"
-      />
-      <circle cx="180" cy="180" r="32" fill="#d6d2c8" stroke="#3d5668" strokeOpacity="0.4" />
-      <circle cx="82" cy="146" r="10" fill="#3d5668" fillOpacity="0.72" />
-      <circle cx="272" cy="216" r="9" fill="#3d5668" fillOpacity="0.62" />
-      <circle cx="236" cy="96" r="9" fill="#6f8f72" fillOpacity="0.74" />
-      <circle cx="122" cy="264" r="8" fill="#6f8f72" fillOpacity="0.62" />
-      <circle cx="152" cy="86" r="8" fill="#d8d5cc" stroke="#545e65" strokeOpacity="0.4" />
-      <circle cx="274" cy="144" r="7" fill="#d8d5cc" stroke="#545e65" strokeOpacity="0.4" />
+      {/* 9 aligned biomarker reference nodes */}
+      <circle cx="104" cy="112" r="9" fill="#3d5668" fillOpacity="0.8" />
+      <circle cx="180" cy="112" r="7" fill="#d8d5cc" stroke="#3d5668" strokeOpacity="0.65" strokeWidth="1.5" />
+      <circle cx="256" cy="112" r="9" fill="#2ea89c" fillOpacity="0.72" />
+
+      <circle cx="104" cy="180" r="7" fill="#d8d5cc" stroke="#545e65" strokeOpacity="0.55" strokeWidth="1.5" />
+      <circle cx="180" cy="180" r="11" fill="#3d5668" fillOpacity="0.88" />
+      <circle cx="256" cy="180" r="8" fill="#6f8f72" fillOpacity="0.74" />
+
+      <circle cx="104" cy="248" r="8" fill="#6f8f72" fillOpacity="0.7" />
+      <circle cx="180" cy="248" r="7" fill="#d8d5cc" stroke="#3d5668" strokeOpacity="0.6" strokeWidth="1.5" />
+      <circle cx="256" cy="248" r="9" fill="#9e8669" fillOpacity="0.72" />
     </svg>
   );
 }

@@ -4,7 +4,7 @@ import AgingInPlaceCheckIn from '@/components/funnel/AgingInPlaceCheckIn';
 import AffiliateDisclosure from '@/components/funnel/AffiliateDisclosure';
 import MedicalReviewerBadge from '@/components/funnel/MedicalReviewerBadge';
 import '@/components/atlas/health-checkins.css';
-import { medicalWebPageSchema, pageMetadata } from '@/lib/seo';
+import { breadcrumbListSchema, medicalWebPageSchema, pageMetadata } from '@/lib/seo';
 
 const path = '/check-ins/aging-in-place';
 const title = 'Aging in Place Readiness Check-In (Private 2-Minute Tool)';
@@ -24,15 +24,22 @@ export const metadata: Metadata = {
   ],
 };
 
-const structuredData = medicalWebPageSchema({
-  title,
-  description,
-  path,
-  datePublished: '2026-12-19',
-  dateModified: '2026-12-19',
-  reviewerId: 'kiryl-prashchayeu',
-  about: 'Aging in Place Home Safety and Functional Readiness',
-});
+const structuredData = [
+  medicalWebPageSchema({
+    title,
+    description,
+    path,
+    datePublished: '2026-12-19',
+    dateModified: '2026-12-19',
+    reviewerId: 'kiryl-prashchayeu',
+    about: 'Aging in Place Home Safety and Functional Readiness',
+  }),
+  breadcrumbListSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Care Planning', path: '/care-planning' },
+    { name: 'Aging in Place Readiness Check-In', path },
+  ]),
+];
 
 export default function AgingInPlaceCheckInPage() {
   return (

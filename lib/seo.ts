@@ -102,6 +102,15 @@ export function medicalWebPageSchema(input: {
     mainEntityOfPage: url,
     isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
     publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+    ...(input.path.startsWith('/articles/')
+      ? {
+          breadcrumb: breadcrumbListSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Healthy Aging', path: '/healthy-aging' },
+            { name: input.title, path: input.path },
+          ]),
+        }
+      : {}),
     ...(input.about ? { about: { '@type': 'MedicalCondition', name: input.about } } : {}),
     ...(input.datePublished ? { datePublished: input.datePublished } : {}),
     ...(input.dateModified ? { dateModified: input.dateModified } : {}),
@@ -118,6 +127,50 @@ export function medicalWebPageSchema(input: {
           },
         }
       : {}),
+  };
+}
+
+export function softwareApplicationSchema(input: {
+  name: string;
+  description: string;
+  path: string;
+  image?: string;
+  applicationCategory?: string;
+  operatingSystem?: string;
+}) {
+  const url = canonicalUrl(input.path);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    '@id': `${url}#software`,
+    name: input.name,
+    description: input.description,
+    url,
+    ...(input.image ? { image: canonicalUrl(input.image) } : {}),
+    applicationCategory: input.applicationCategory ?? 'HealthApplication',
+    operatingSystem: input.operatingSystem ?? 'Web',
+    browserRequirements: 'Requires JavaScript for interactive calculation',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+    publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+  };
+}
+
+export function breadcrumbListSchema(
+  items: readonly { name: string; path: string }[],
+) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: canonicalUrl(item.path),
+    })),
   };
 }
 

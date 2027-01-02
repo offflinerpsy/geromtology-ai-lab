@@ -1,11 +1,17 @@
 "use client";
 import { useEffect, useRef, useState } from 'react';
+import { motion } from 'motion/react';
+import { toast } from 'sonner';
 import { POWER3_OUT } from '@/lib/motion/tween';
+import { SPRING_LAYOUT, useHydratedReducedMotion } from '@/lib/ease';
 import { Download, RotateCcw } from 'lucide-react';
 import { biomarkerFields, sampleBiomarkers, convertUnits, calculatePhenoAge, validateBiomarkers, type BiomarkerKey, type BiomarkerValues, type UnitSystem } from '@/lib/phenoage';
 import { downloadJSON } from './export';
 import { AnimatedNumber } from './motion';
-import { ResearchNumber, ResearchSegment } from '@/components/ui/research-controls';
+import { BeAnimatedNumber } from '@/components/motion/BeAnimatedNumber';
+import { BeButton } from '@/components/motion/BeButton';
+import { BeTabs } from '@/components/motion/BeTabs';
+import { ResearchNumber } from '@/components/ui/research-controls';
 import { numericInput } from '@/lib/numeric-input';
 import Link from '@/components/site/research-link';
 import EmailLeadMagnet from '@/components/funnel/EmailLeadMagnet';
@@ -37,12 +43,25 @@ export default function PhenoAgeExplorer({
   showResultFunnel = false,
   sourcePath = '/tools/phenoage',
 }: PhenoAgeExplorerProps = {}) {
+  const prefersReducedMotion = useHydratedReducedMotion();
   const [fields,setFields]=useState(empty);const [units,setUnits]=useState<UnitSystem>(defaultUnits);const [errors,setErrors]=useState<Partial<Record<BiomarkerKey,string>>>({});
   const resultPanel=useRef<HTMLElement>(null);
   const [result,setResult]=useState<Result|null>(null);const [sample,setSample]=useState(false);
   const complete=biomarkerFields.filter(f=>fields[f.key].trim()!=='').length;
-  function sampleData(){const values=convertUnits(sampleBiomarkers,'si',units);setFields(Object.fromEntries(Object.entries(values).map(([k,v])=>[k,String(Number(v.toFixed(5)))])) as Record<BiomarkerKey,string>);setSample(true);setResult(null);setErrors({});}
-  function changeUnits(next:UnitSystem){if(next===units)return;const values=Object.fromEntries(biomarkerFields.map(f=>[f.key,fields[f.key]===''?NaN:numericInput(fields[f.key])])) as BiomarkerValues;const converted=convertUnits(values,units,next);setFields(Object.fromEntries(Object.entries(converted).map(([k,v])=>[k,Number.isFinite(v)?String(Number(v.toFixed(6))):''])) as Record<BiomarkerKey,string>);setUnits(next);setErrors({});setResult(null);}
+  function sampleData(){
+    const values=convertUnits(sampleBiomarkers,'si',units);
+    setFields(Object.fromEntries(Object.entries(values).map(([k,v])=>[k,String(Number(v.toFixed(5)))])) as Record<BiomarkerKey,string>);
+    setSample(true);setResult(null);setErrors({});
+    toast.message('Loaded synthetic example dataset');
+  }
+  function changeUnits(next:UnitSystem){
+    if(next===units)return;
+    const values=Object.fromEntries(biomarkerFields.map(f=>[f.key,fields[f.key]===''?NaN:numericInput(fields[f.key])])) as BiomarkerValues;
+    const converted=convertUnits(values,units,next);
+    setFields(Object.fromEntries(Object.entries(converted).map(([k,v])=>[k,Number.isFinite(v)?String(Number(v.toFixed(6))):''])) as Record<BiomarkerKey,string>);
+    setUnits(next);setErrors({});setResult(null);
+    toast.message(next === 'si' ? 'Converted inputs to SI (International) units' : 'Converted inputs to US Conventional units');
+  }
   function calculate(e:React.FormEvent){e.preventDefault();const values=Object.fromEntries(biomarkerFields.map(f=>[f.key,fields[f.key].trim()===''?NaN:numericInput(fields[f.key])])) as BiomarkerValues;const invalid=validateBiomarkers(values,units);setErrors(invalid);if(Object.keys(invalid).length){setResult(null);const first=biomarkerFields.find(f=>invalid[f.key]);if(first)document.getElementById(`pheno-${first.key}`)?.focus();return;}setResult(calculatePhenoAge(values,units));requestAnimationFrame(()=>resultPanel.current?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'}));}
   const field = (key: BiomarkerKey) => {
     const item = biomarkerFields.find(item => item.key === key)!;
@@ -65,9 +84,25 @@ export default function PhenoAgeExplorer({
   return <div className="atlas-workbench pheno-workbench">
     <form className="atlas-panel atlas-input-panel research-input-panel" onSubmit={calculate} noValidate>
       <div className="atlas-panel-heading"><h2>Blood biomarkers</h2><span className="research-input-count">{complete} of 10 entered</span></div>
-      <div className="research-progress" role="progressbar" aria-label="Blood panel input completion" aria-valuemin={0} aria-valuemax={10} aria-valuenow={complete}><span style={{width: `${complete * 10}%`}}/></div>
+      <div className="research-progress be-progress-track" role="progressbar" aria-label="Blood panel input completion" aria-valuemin={0} aria-valuemax={10} aria-valuenow={complete}>
+        <motion.span
+          className="be-progress-fill"
+          initial={false}
+          animate={{ width: `${complete * 10}%` }}
+          transition={prefersReducedMotion ? { duration: 0 } : SPRING_LAYOUT}
+        />
+      </div>
       <div className="atlas-form-toolbar">
-        <ResearchSegment label="Laboratory unit system" value={units} onValueChange={next=>changeUnits(next as UnitSystem)} options={[{value:'conventional',label:'US Conventional'},{value:'si',label:'SI (International)'}]}/>
+        <BeTabs
+          ariaLabel="Laboratory unit system"
+          variant="segment"
+          value={units}
+          onValueChange={next => changeUnits(next as UnitSystem)}
+          items={[
+            { value: 'conventional', label: 'US Conventional' },
+            { value: 'si', label: 'SI (International)' },
+          ]}
+        />
         <button type="button" className="research-example-button" onClick={sampleData}>Use example data</button>
       </div>
       <p className="research-form-note" id="pheno-units-note">Switching units converts your values. Dot or comma decimals; no thousands separators.</p>
@@ -77,7 +112,7 @@ export default function PhenoAgeExplorer({
         <legend>{group.title}</legend><div className="atlas-fields">{group.keys.map(field)}</div>
       </fieldset>)}</div>
       <div className="atlas-form-actions">
-        <button className="atlas-action atlas-action-primary" type="submit">Calculate PhenoAge</button>
+        <BeButton type="submit" variant="primary" size="md" className="pheno-submit-btn">Calculate PhenoAge</BeButton>
         <button className="atlas-quiet atlas-reset" type="button" onClick={() => {setFields(empty()); setErrors({}); setResult(null); setSample(false);}}><RotateCcw size={15}/>Reset all inputs</button>
       </div>
       <p className="research-form-note research-local-note">Calculated on this device. Blood values stay in your browser.</p>
@@ -88,21 +123,24 @@ export default function PhenoAgeExplorer({
         <span className="atlas-result-context">{sample ? 'Example-derived calculation' : 'Clinical phenotypic age estimate'}</span>
         <p className="atlas-result-number"><AnimatedNumber value={result.phenotypicAge} decimals={1}/><span>years</span></p>
         <div className="pheno-comparison">
-          <div><span>Chronological age</span><strong>{result.chronologicalAge.toFixed(1)} <small>years</small></strong></div>
-          <div><span>Model difference</span><strong>{result.difference > 0 ? '+' : ''}{result.difference.toFixed(1)} <small>years</small></strong></div>
+          <div><span>Chronological age</span><strong><BeAnimatedNumber value={result.chronologicalAge} decimals={1}/> <small>years</small></strong></div>
+          <div><span>Model difference</span><strong><BeAnimatedNumber value={result.difference} decimals={1} prefix={result.difference > 0 ? '+' : ''}/> <small>years</small></strong></div>
         </div>
         <AgeComparison chronological={result.chronologicalAge} phenotypic={result.phenotypicAge}/>
         <p className="atlas-interpretation">The difference compares two age values. It is not an estimate of your aging speed, remaining lifespan or the effect of a treatment.</p>
         {(result.phenotypicAge < 0 || result.phenotypicAge > 120) && <p className="atlas-error">This result is outside a usual human age range. Recheck units and values; the model can extrapolate.</p>}
         <CalculationTrace terms={result.terms}/>
-        <button type="button" className="atlas-quiet atlas-export" onClick={() => downloadJSON('proage-phenoage-result.json', {
-          tool: 'Clinical PhenoAge', version: result.version, exampleDerived: sample, enteredUnits: units,
-          enteredInputs: Object.fromEntries(biomarkerFields.map(item => [item.key, {value: numericInput(fields[item.key]), unit: units === 'si' ? item.si : item.conventional}])),
-          inputsInSI: result.normalized, normalizedUnits: Object.fromEntries(biomarkerFields.map(item => [item.key, item.si])),
-          outputUnits: {phenotypicAge: 'years', chronologicalAge: 'years', difference: 'years'},
-          phenotypicAge: result.phenotypicAge, chronologicalAge: result.chronologicalAge, difference: result.difference,
-          source: 'https://doi.org/10.18632/aging.101414', purpose: 'Research and education; not a diagnosis or pace-of-aging measure'
-        })}><Download size={16}/>Export calculation</button>
+        <button type="button" className="atlas-quiet atlas-export" onClick={() => {
+          downloadJSON('proage-phenoage-result.json', {
+            tool: 'Clinical PhenoAge', version: result.version, exampleDerived: sample, enteredUnits: units,
+            enteredInputs: Object.fromEntries(biomarkerFields.map(item => [item.key, {value: numericInput(fields[item.key]), unit: units === 'si' ? item.si : item.conventional}])),
+            inputsInSI: result.normalized, normalizedUnits: Object.fromEntries(biomarkerFields.map(item => [item.key, item.si])),
+            outputUnits: {phenotypicAge: 'years', chronologicalAge: 'years', difference: 'years'},
+            phenotypicAge: result.phenotypicAge, chronologicalAge: result.chronologicalAge, difference: result.difference,
+            source: 'https://doi.org/10.18632/aging.101414', purpose: 'Research and education; not a diagnosis or pace-of-aging measure'
+          });
+          toast.message('Downloaded PhenoAge calculation JSON');
+        }}><Download size={16}/>Export calculation</button>
         {showResultFunnel && (
           <div className="pheno-result-funnel">
             <p className="pheno-result-retest">

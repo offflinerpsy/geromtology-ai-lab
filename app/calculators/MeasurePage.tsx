@@ -1,6 +1,6 @@
 import { DocumentLink as Link } from '@/components/site/research-link';
 import { calculators, type Measurement } from '@/lib/calculators';
-import { canonicalUrl, faqPageSchema, speakableSchema, webApplicationSchema } from '@/lib/seo';
+import { breadcrumbListSchema, faqPageSchema, softwareApplicationSchema, speakableSchema } from '@/lib/seo';
 import { publishedGuides } from '@/lib/guide-calendar';
 import ArticleFunnelStack from '@/components/funnel/ArticleFunnelStack';
 import Inputs from './Inputs';
@@ -11,13 +11,13 @@ export default function MeasurePage({ kind }: { kind: Measurement }) {
   const { name, summary, path, faq, sources, image, aiQuestion } = item;
   const guide = (kind === 'lipids' || kind === 'nonHdl') && publishedGuides().find(g => g.slug === 'lipoprotein-a-test');
   const schema = [
-    { ...webApplicationSchema({ name, path, description: summary, image }), speakable: speakableSchema(['h1', 'header p']) },
+    { ...softwareApplicationSchema({ name, path, description: summary, image }), speakable: speakableSchema(['h1', 'header p']) },
     faqPageSchema(faq),
-    {
-      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-      itemListElement: [['Home', '/'], ['Tools', '/tools'], [name, path]].map(([label, href], i) =>
-        ({ '@type': 'ListItem', position: i + 1, name: label, item: canonicalUrl(href) })),
-    },
+    breadcrumbListSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Tools', path: '/tools' },
+      { name, path },
+    ]),
   ];
   return <main id="main" className={styles.page}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}/>

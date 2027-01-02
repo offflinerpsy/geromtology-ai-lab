@@ -1,21 +1,12 @@
 import type {Metadata} from "next";
 import Header from "@/components/site/header";
 import Footer from "@/components/site/footer";
+import { Toaster } from "@/components/ui/sonner";
 import Motion from "./motion";
-import "./globals.css";
-import "./premium.css";
-import "./hero-animation.css";
-import "./atlas.css";
-import "./atlas-cinematic.css";
-import "./audit-refinement.css";
-import "./visual-system.css";
-import "./funnel-system.css";
-import "./beui-redesign.css";
-import "./beui-home-footer.css";
-import "./beui-tests-hub.css";
-import "./beui-hubs-funnel.css";
-import "./beui-articles.css";
-import "./beui-polish.css";
+import "./styles/tokens.css";
+import "./styles/base.css";
+import "./styles/components.css";
+import "./styles/editorial.css";
 import { SITE_ORIGIN, organizationStructuredData, websiteStructuredData } from "@/lib/seo";
 
 export const metadata:Metadata={
@@ -34,5 +25,5 @@ export default function RootLayout({children}:Readonly<{children:React.ReactNode
   return <html lang="en"><head>
     <link rel="alternate" type="application/rss+xml" title="ProAge Atlas RSS" href="https://gerontology.app/rss.xml" />
     <link rel="alternate" type="text/markdown" title="ProAge Atlas LLMs Index" href="https://gerontology.app/llms.txt" />
-    <link rel="preload" href="/fonts/dm-sans-regular.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/><link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structuredData).replace(/</g,'\u003c')}}/></head><body><a className="skip-link" href="#main">Skip to content</a><Header/><Motion/>{children}<Footer/></body></html>
+    <link rel="preload" href="/fonts/dm-sans-regular.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/><link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structuredData).replace(/</g,'\u003c')}}/></head><body><a className="skip-link" href="#main">Skip to content</a><Header/><Motion/>{children}<Footer/><Toaster theme="light" position="bottom-right" duration={2400}/></body></html>
 }

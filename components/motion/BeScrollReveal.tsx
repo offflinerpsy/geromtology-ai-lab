@@ -1,8 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "motion/react";
-import { EASE_OUT } from "@/lib/motion-tokens";
+import { motion } from "motion/react";
+import { EASE_OUT, useHydratedReducedMotion } from "@/lib/ease";
 import { cn } from "@/lib/utils";
 
 export interface BeScrollRevealProps {
@@ -16,7 +16,7 @@ export function BeScrollReveal({
   delay = 0,
   className,
 }: BeScrollRevealProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useHydratedReducedMotion();
 
   if (prefersReducedMotion) {
     return <div className={className}>{children}</div>;

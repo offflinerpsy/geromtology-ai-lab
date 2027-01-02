@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site/research-link";
 
 // Preserved original hero. Add animated alternatives in separate components.
 export default function HomeHeroOriginal() {

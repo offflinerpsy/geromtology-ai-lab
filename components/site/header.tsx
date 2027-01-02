@@ -2,10 +2,19 @@
 
 import Link from './research-link';
 import {usePathname} from 'next/navigation';
-import {useState} from 'react';
+import {useRef, useState} from 'react';
 import {NavigationMenu} from 'radix-ui';
-import {Menu} from 'lucide-react';
-import {Sheet, SheetContent, SheetTitle, SheetDescription, SheetTrigger} from '@/components/ui/sheet';
+import {Menu, Search, X} from 'lucide-react';
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from '@/components/ui/drawer';
+import CommandPalette from './CommandPalette';
 
 const groups = [
   {
@@ -62,12 +71,20 @@ const groups = [
 
 export default function Header() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [menu, setMenu] = useState('');
+  const pendingSearchRef = useRef(false);
+
   const current = (href: string) =>
     href === '/calculators/phenoage-biological-age-calculator'
       ? pathname === href || pathname.startsWith('/calculators/phenoage-biological-age-calculator/') || pathname === '/tools/phenoage'
       : pathname === href || pathname.startsWith(href + '/');
+
+  const openSearchFromDrawer = () => {
+    pendingSearchRef.current = true;
+    setDrawerOpen(false);
+  };
 
   const groupItem = (group: (typeof groups)[number]) => (
     <NavigationMenu.Item value={group.href} key={group.href}>
@@ -103,87 +120,160 @@ export default function Header() {
   );
 
   return (
-    <header className={`site-header shared-header ${pathname === '/' ? 'header-home' : ''}`} data-menu-open={Boolean(menu)}>
-      <Link className="wordmark" href="/" aria-label="ProAge Atlas home">
-        <span className="brand-symbol" aria-hidden="true">a</span>
-        <span>
-          ProAge <em>Atlas</em>
-          <small>Healthy aging &amp; longevity</small>
-        </span>
-      </Link>
-      <NavigationMenu.Root
-        className="atlas-navigation"
-        aria-label="Main navigation"
-        value={menu}
-        onValueChange={setMenu}
-        delayDuration={160}
-        skipDelayDuration={250}
-      >
-        <NavigationMenu.List className="atlas-nav-list">
-          {groups.map((group) => groupItem(group))}
-        </NavigationMenu.List>
-        <div className="atlas-mega-position">
-          <NavigationMenu.Viewport className="atlas-mega-viewport" />
-        </div>
-      </NavigationMenu.Root>
-      <Link
-        className="header-contact header-laboratory"
-        href="/calculators/phenoage-biological-age-calculator"
-        aria-current={current('/calculators/phenoage-biological-age-calculator') ? 'page' : undefined}
-      >
-        Check Your Bio Age
-      </Link>
-      <Sheet open={open} onOpenChange={setOpen}>
-        <SheetTrigger className="mobile-menu-trigger" aria-label="Open navigation">
-          <span>Menu</span>
-          <Menu size={20} />
-        </SheetTrigger>
-        <SheetContent className="mobile-sheet" side="right">
-          <SheetTitle className="mobile-sheet-title">ProAge Atlas</SheetTitle>
-          <SheetDescription className="sr-only">
-            Biological age calculator, lab test comparisons, healthy aging guides, and care planning.
-          </SheetDescription>
-          <nav className="mobile-atlas-navigation" aria-label="Mobile navigation">
-            <Link
-              className="mobile-main-action"
-              href="/calculators/phenoage-biological-age-calculator"
-              onClick={() => setOpen(false)}
-            >
-              Check Your Bio Age
-            </Link>
-            {groups.map((group) => (
-              <details className="mobile-nav-group" key={group.href}>
-                <summary>
-                  {group.label}
-                  <span aria-hidden="true">+</span>
-                </summary>
-                <Link href={group.href} onClick={() => setOpen(false)}>
-                  {group.action}
-                </Link>
-                {group.links.map(([label, href]) => (
+    <>
+      <header className={`site-header shared-header ${pathname === '/' ? 'header-home' : ''}`} data-menu-open={Boolean(menu)}>
+        <Link className="wordmark" href="/" aria-label="ProAge Atlas home">
+          <span className="brand-symbol" aria-hidden="true">a</span>
+          <span>
+            ProAge <em>Atlas</em>
+            <small>Healthy aging &amp; longevity</small>
+          </span>
+        </Link>
+
+        <NavigationMenu.Root
+          className="atlas-navigation"
+          aria-label="Main navigation"
+          value={menu}
+          onValueChange={setMenu}
+          delayDuration={160}
+          skipDelayDuration={250}
+        >
+          <NavigationMenu.List className="atlas-nav-list">
+            {groups.map((group) => groupItem(group))}
+          </NavigationMenu.List>
+          <div className="atlas-mega-position">
+            <NavigationMenu.Viewport className="atlas-mega-viewport" />
+          </div>
+        </NavigationMenu.Root>
+
+        <div className="header-actions">
+          <button
+            type="button"
+            className="header-search-trigger"
+            aria-label="Search guides, calculators, and check-ins"
+            aria-haspopup="dialog"
+            aria-expanded={searchOpen}
+            onClick={() => setSearchOpen(true)}
+          >
+            <Search size={17} strokeWidth={1.9} aria-hidden="true" />
+            <span className="header-search-label">Search</span>
+            <kbd className="header-search-kbd" aria-hidden="true">⌘K</kbd>
+          </button>
+
+          <Link
+            className="header-contact header-laboratory"
+            href="/calculators/phenoage-biological-age-calculator"
+            aria-current={current('/calculators/phenoage-biological-age-calculator') ? 'page' : undefined}
+          >
+            Check Your Bio Age
+          </Link>
+
+          <Drawer
+            open={drawerOpen}
+            onOpenChange={(next) => {
+              setDrawerOpen(next);
+              if (!next && pendingSearchRef.current) {
+                pendingSearchRef.current = false;
+                window.setTimeout(() => setSearchOpen(true), 80);
+              }
+            }}
+            direction="bottom"
+          >
+            <DrawerTrigger asChild>
+              <button
+                type="button"
+                className="mobile-menu-trigger"
+                aria-label="Open navigation"
+                aria-expanded={drawerOpen}
+              >
+                <span>Menu</span>
+                <Menu size={20} aria-hidden="true" />
+              </button>
+            </DrawerTrigger>
+            <DrawerContent className="mobile-drawer-sheet">
+              <DrawerHeader className="mobile-drawer-header">
+                <div className="mobile-drawer-title-row">
+                  <DrawerTitle className="mobile-drawer-title">ProAge Atlas</DrawerTitle>
+                  <DrawerClose asChild>
+                    <button
+                      type="button"
+                      className="mobile-drawer-close"
+                      aria-label="Close navigation"
+                    >
+                      <X size={20} strokeWidth={1.9} aria-hidden="true" />
+                    </button>
+                  </DrawerClose>
+                </div>
+                <DrawerDescription className="sr-only">
+                  Biological age calculator, lab test comparisons, healthy aging guides, and care planning.
+                </DrawerDescription>
+              </DrawerHeader>
+
+              <div className="mobile-drawer-body">
+                <button
+                  type="button"
+                  className="mobile-drawer-search"
+                  onClick={openSearchFromDrawer}
+                >
+                  <Search size={18} strokeWidth={1.85} aria-hidden="true" />
+                  <span>Search guides, calculators &amp; check-ins...</span>
+                </button>
+
+                <nav className="mobile-atlas-navigation" aria-label="Mobile navigation">
                   <Link
-                    key={href}
-                    href={href}
-                    aria-current={current(href) ? 'page' : undefined}
-                    onClick={() => setOpen(false)}
+                    className="mobile-main-action"
+                    href="/calculators/phenoage-biological-age-calculator"
+                    onClick={() => setDrawerOpen(false)}
                   >
-                    {label}
+                    Check Your Bio Age
                   </Link>
-                ))}
-              </details>
-            ))}
+                  {groups.map((group) => (
+                    <details className="mobile-nav-group" key={group.href}>
+                      <summary>
+                        <span>{group.label}</span>
+                        <span className="mobile-nav-plus" aria-hidden="true">+</span>
+                      </summary>
+                      <Link href={group.href} onClick={() => setDrawerOpen(false)}>
+                        {group.action}
+                      </Link>
+                      {group.links.map(([label, href]) => (
+                        <Link
+                          key={href}
+                          href={href}
+                          aria-current={current(href) ? 'page' : undefined}
+                          onClick={() => setDrawerOpen(false)}
+                        >
+                          {label}
+                        </Link>
+                      ))}
+                    </details>
+                  ))}
+                  <div className="mobile-drawer-quick-links">
+                    <Link href="/atlas" onClick={() => setDrawerOpen(false)}>
+                      3D Longevity Atlas
+                    </Link>
+                    <Link href="/laboratory/ask" onClick={() => setDrawerOpen(false)}>
+                      Evidence Copilot (PubMed)
+                    </Link>
+                  </div>
+                </nav>
+              </div>
+            </DrawerContent>
+          </Drawer>
+        </div>
+
+        <noscript>
+          <nav className="header-nojs" aria-label="Navigation without JavaScript">
+            <Link href="/calculators/phenoage-biological-age-calculator">Biological Age</Link>
+            <Link href="/tests">Lab Tests</Link>
+            <Link href="/healthy-aging">Healthy Aging</Link>
+            <Link href="/care-planning">Care Planning</Link>
+            <Link href="/calculators/phenoage-biological-age-calculator">Check Your Bio Age</Link>
           </nav>
-        </SheetContent>
-      </Sheet>
-      <noscript>
-        <nav className="header-nojs" aria-label="Navigation without JavaScript">
-          <Link href="/calculators/phenoage-biological-age-calculator">Biological Age</Link>
-          <Link href="/tests">Lab Tests</Link>
-          <Link href="/healthy-aging">Healthy Aging</Link>
-          <Link href="/care-planning">Care Planning</Link>
-          <Link href="/calculators/phenoage-biological-age-calculator">Check Your Bio Age</Link>
-        </nav>
-      </noscript>
-    </header>
+        </noscript>
+      </header>
+
+      <CommandPalette open={searchOpen} onOpenChange={setSearchOpen} />
+    </>
   );
 }

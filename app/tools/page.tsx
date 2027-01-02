@@ -1,6 +1,6 @@
 import { calculators } from '@/lib/calculators';
 import styles from '../calculators/measure.module.css';
-import { pageMetadata } from '@/lib/seo';
+import { breadcrumbListSchema, pageMetadata } from '@/lib/seo';
 import { DocumentLink as Link } from '@/components/site/research-link';
 import Instruments from '@/components/atlas/instruments';
 import { RecentGuides } from '@/components/hubs/GuideShelf';
@@ -9,9 +9,20 @@ export const dynamic = 'force-dynamic';
 
 export const metadata=pageMetadata('Health check-ins & research tools — ProAge Atlas','Choose an English health questionnaire, explore clinical PhenoAge or calculate the sample size for a study.','/tools');
 
+const structuredData = breadcrumbListSchema([
+  { name: 'Home', path: '/' },
+  { name: 'Tools', path: '/tools' },
+]);
+
 export default function Page() {
   return (
     <main id="main" className="atlas tools-directory">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
+        }}
+      />
       <div className="atlas-container">
         <header className="atlas-heading">
           <h1>A useful place<br/><em>to begin.</em></h1>

@@ -7,7 +7,7 @@ import BeFaqAccordion from '@/components/hubs/BeFaqAccordion';
 import type { CareFormatItem, ReadinessChecklistItem } from '@/components/hubs/CarePlanningInteractive';
 import CarePlanningInteractive from '@/components/hubs/CarePlanningInteractive';
 import { getActivePartnersBySlot } from '@/config/partners';
-import { faqPageSchema, medicalWebPageSchema, pageMetadata } from '@/lib/seo';
+import { breadcrumbListSchema, faqPageSchema, medicalWebPageSchema, pageMetadata } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -176,6 +176,10 @@ const structuredData = [
     dateModified: '2026-12-31',
   }),
   faqPageSchema(faqItems),
+  breadcrumbListSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Care Planning', path },
+  ]),
 ];
 
 export default function CarePlanningHubPage() {

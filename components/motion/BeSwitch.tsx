@@ -1,8 +1,8 @@
 "use client";
 
 import { useId } from "react";
-import { motion, useReducedMotion } from "motion/react";
-import { SPRING_SNAPPY } from "@/lib/motion-tokens";
+import { motion } from "motion/react";
+import { SPRING_PRESS, useHydratedReducedMotion } from "@/lib/ease";
 import { cn } from "@/lib/utils";
 
 export interface BeSwitchProps {
@@ -28,14 +28,14 @@ export function BeSwitch({
   const switchId = id ?? `be-switch-${generatedId}`;
   const labelId = `${switchId}-label`;
   const descriptionId = description ? `${switchId}-desc` : undefined;
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useHydratedReducedMotion();
 
   return (
     <div
       className={cn("be-switch-row", className)}
       data-disabled={disabled ? "true" : "false"}
     >
-      <button
+      <motion.button
         id={switchId}
         type="button"
         role="switch"
@@ -46,14 +46,16 @@ export function BeSwitch({
         data-checked={checked ? "true" : "false"}
         className="be-switch"
         onClick={() => onCheckedChange(!checked)}
+        whileTap={prefersReducedMotion || disabled ? undefined : { scale: 0.96 }}
+        transition={prefersReducedMotion ? { duration: 0 } : SPRING_PRESS}
       >
         <motion.span
           layout={!prefersReducedMotion}
-          transition={prefersReducedMotion ? { duration: 0 } : SPRING_SNAPPY}
+          transition={prefersReducedMotion ? { duration: 0 } : SPRING_PRESS}
           className="be-switch-thumb"
           aria-hidden="true"
         />
-      </button>
+      </motion.button>
       <div className="be-switch-copy">
         <label htmlFor={switchId} id={labelId} className="be-switch-label">
           {label}

@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "../../vendor/shadcn-tailwind-4.13.0.css";
+
+/* ========================================================================= */
+/* ProAge Atlas · Layer 1: Fonts & Unified Design Tokens (DESIGN.md)         */
+/* ========================================================================= */
+@font-face{font-family:Manrope;src:url('/fonts/manrope-latin.woff2') format('woff2');font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:'DM Sans';src:url('/fonts/dm-sans-regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'DM Sans';src:url('/fonts/dm-sans-medium.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'DM Sans';src:url('/fonts/dm-sans-semibold.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url('/fonts/instrument-serif-regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url('/fonts/instrument-serif-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+
+:root {
+  /* Active warm-mineral editorial palette (winning visual-system values) */
+  --paper: #eceae4;
+  --surface: #faf9f6;
+  --surface-subtle: #e2e3de;
+  --ink: #20282e;
+  --text-secondary: #545e65;
+  --brand: #3d5668;
+  --brand-bright: #c2ced6;
+  --line: #cdd2d2;
+
+  /* Canonical BeUI semantic tokens (DESIGN.md) */
+  --surface-canvas: #F4F1EA;
+  --surface-paper: #FAF7F1;
+  --surface-muted: #ECE6DB;
+  --ink-primary: #111824;
+  --ink-secondary: #334155;
+  --ink-muted: #475569;
+  --accent-teal: #2EA89C;
+  --accent-teal-bright: #34D2B3;
+  --accent-coral: #D45238;
+  --accent-amber: #D9A043;
+  --stage-obsidian: #06131C;
+  --footer-obsidian: #0A0F14;
+  --border-hairline: rgba(17, 24, 36, 0.12);
+  --border-stage: rgba(255, 255, 255, 0.12);
+
+  /* Typography */
+  --font-sans: 'DM Sans', Arial, sans-serif;
+  --font-editorial: 'Manrope', 'DM Sans', Arial, sans-serif;
+  --font-display: 'Manrope', 'DM Sans', Arial, sans-serif;
+
+  /* Radii, elevation, motion durations, z-index & safe area */
+  --radius: 10px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --shadow-surface: 0 2px 3px #192d3803, 0 14px 40px -25px #162c4a40;
+  --dur-fast: 140ms;
+  --dur-ui: 200ms;
+  --dur-sheet: 320ms;
+  --ease-editorial: cubic-bezier(.22, .61, .36, 1);
+  --z-header: 50;
+  --z-drawer: 85;
+  --z-dialog: 95;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* shadcn / Radix semantic mappings */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --primary: var(--brand);
+  --primary-foreground: #fff;
+  --secondary: var(--surface-subtle);
+  --secondary-foreground: var(--ink);
+  --muted: var(--surface-subtle);
+  --muted-foreground: var(--text-secondary);
+  --accent: var(--surface-subtle);
+  --accent-foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --destructive: #a34238;
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--brand);
+  --lime: var(--brand-bright);
+  --workspace-accent: var(--brand);
+  --workspace-ink: var(--ink);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: 'DM Sans', Arial, sans-serif;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+}

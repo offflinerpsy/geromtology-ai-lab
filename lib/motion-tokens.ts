@@ -1,23 +1,23 @@
-export const EASE_OUT = [0.23, 1, 0.32, 1] as const;
+export {
+  EASE_DRAWER,
+  EASE_IN,
+  EASE_IN_OUT,
+  EASE_OUT,
+  SPRING_BOUNCE,
+  SPRING_GLIDE,
+  SPRING_LAYOUT,
+  SPRING_MORPH,
+  SPRING_MOUSE,
+  SPRING_PANEL,
+  SPRING_PRESS,
+  SPRING_SWAP,
+  SPRING_TABS,
+  useHydratedReducedMotion,
+} from "./ease";
 
-export const EASE_IN_OUT = [0.77, 0, 0.175, 1] as const;
-
-export const SPRING_SNAPPY = {
-  type: "spring" as const,
-  stiffness: 320,
-  damping: 32,
-  mass: 0.9,
-};
-
-export const SPRING_GENTLE = {
-  type: "spring" as const,
-  duration: 0.48,
-  bounce: 0.16,
-};
-
-export const SPRING_TAB = {
-  type: "spring" as const,
-  stiffness: 280,
-  damping: 34,
-  mass: 1.05,
-};
+// Legacy aliases kept for existing hub/editorial imports until Phase 2 cleanup.
+export {
+  SPRING_PRESS as SPRING_SNAPPY,
+  SPRING_PANEL as SPRING_GENTLE,
+  SPRING_TABS as SPRING_TAB,
+} from "./ease";

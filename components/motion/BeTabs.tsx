@@ -1,8 +1,8 @@
 "use client";
 
 import { useId, useRef, type KeyboardEvent, type ReactNode } from "react";
-import { motion, useReducedMotion } from "motion/react";
-import { SPRING_TAB } from "@/lib/motion-tokens";
+import { motion } from "motion/react";
+import { SPRING_TABS, useHydratedReducedMotion } from "@/lib/ease";
 import { cn } from "@/lib/utils";
 
 export interface BeTabItem {
@@ -31,7 +31,7 @@ export function BeTabs({
 }: BeTabsProps) {
   const rawId = useId();
   const layoutId = `be-tab-pill-${rawId.replace(/[^a-zA-Z0-9_-]/g, "")}`;
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useHydratedReducedMotion();
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const activeIndex = items.findIndex((item) => item.value === value);
@@ -102,7 +102,7 @@ export function BeTabs({
               {isActive && (
                 <motion.span
                   layoutId={prefersReducedMotion ? undefined : layoutId}
-                  transition={prefersReducedMotion ? { duration: 0 } : SPRING_TAB}
+                  transition={prefersReducedMotion ? { duration: 0 } : SPRING_TABS}
                   className="be-tab-pill"
                   aria-hidden="true"
                 />

@@ -1,12 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import {
-  motion,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from "motion/react";
+import { motion, useSpring, useTransform } from "motion/react";
+import { SPRING_GLIDE, useHydratedReducedMotion } from "@/lib/ease";
 import { cn } from "@/lib/utils";
 
 export interface BeAnimatedNumberProps {
@@ -38,19 +34,19 @@ export function BeAnimatedNumber({
   decimals = 0,
   className,
 }: BeAnimatedNumberProps) {
-  const prefersReducedMotion = useReducedMotion();
-  const spring = useSpring(value, {
-    stiffness: 110,
-    damping: 22,
-    mass: 0.9,
-  });
+  const prefersReducedMotion = useHydratedReducedMotion();
+  const spring = useSpring(value, SPRING_GLIDE);
   const display = useTransform(spring, (latest) =>
     formatNumericValue(latest, decimals, prefix, suffix),
   );
 
   useEffect(() => {
+    if (prefersReducedMotion) {
+      spring.jump(value);
+      return;
+    }
     spring.set(value);
-  }, [spring, value]);
+  }, [prefersReducedMotion, spring, value]);
 
   if (prefersReducedMotion) {
     return (

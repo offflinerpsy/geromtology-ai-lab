@@ -1,9 +1,14 @@
 "use client";
 
 import { useId, useState, type ReactNode } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { ChevronDown } from "lucide-react";
-import { EASE_OUT, SPRING_GENTLE } from "@/lib/motion-tokens";
+import {
+  EASE_OUT,
+  SPRING_PANEL,
+  SPRING_SWAP,
+  useHydratedReducedMotion,
+} from "@/lib/ease";
 import { cn } from "@/lib/utils";
 
 export interface BeAccordionItem {
@@ -28,7 +33,7 @@ export function BeAccordion({
   className,
 }: BeAccordionProps) {
   const baseId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useHydratedReducedMotion();
   const [openIds, setOpenIds] = useState<string[]>(() =>
     defaultOpenId ? [defaultOpenId] : [],
   );
@@ -84,7 +89,7 @@ export function BeAccordion({
                   className="be-accordion-chevron"
                   animate={{ rotate: isOpen ? 180 : 0 }}
                   transition={
-                    prefersReducedMotion ? { duration: 0 } : SPRING_GENTLE
+                    prefersReducedMotion ? { duration: 0 } : SPRING_SWAP
                   }
                   aria-hidden="true"
                 >
@@ -102,21 +107,27 @@ export function BeAccordion({
                   className="be-accordion-panel"
                   initial={
                     prefersReducedMotion
-                      ? { opacity: 1, height: "auto" }
+                      ? { opacity: 0 }
                       : { opacity: 0, height: 0 }
                   }
-                  animate={{ opacity: 1, height: "auto" }}
+                  animate={
+                    prefersReducedMotion
+                      ? { opacity: 1 }
+                      : { opacity: 1, height: "auto" }
+                  }
                   exit={
                     prefersReducedMotion
-                      ? { opacity: 0, height: 0 }
+                      ? { opacity: 0 }
                       : {
                           opacity: 0,
                           height: 0,
-                          transition: { duration: 0.24, ease: EASE_OUT },
+                          transition: { duration: 0.2, ease: EASE_OUT },
                         }
                   }
                   transition={
-                    prefersReducedMotion ? { duration: 0 } : SPRING_GENTLE
+                    prefersReducedMotion
+                      ? { duration: 0.12, ease: EASE_OUT }
+                      : SPRING_PANEL
                   }
                 >
                   <div className="be-accordion-content">{item.content}</div>

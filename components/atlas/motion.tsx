@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from 'react';
+import { BeAnimatedNumber } from '@/components/motion/BeAnimatedNumber';
 import { bindMotionPreference, revealOnScroll, staggeredIntro } from '@/lib/motion/reveal';
 import { createNumericTween, power2Out } from '@/lib/motion/tween';
 import { createPathMorph } from '@/lib/motion/path-morph';
@@ -15,8 +16,11 @@ export function AtlasMotion(){
   },[]);return <span ref={marker} hidden/>;
 }
 export function AnimatedNumber({value,decimals=0,grouped=false}:{value:number;decimals?:number;grouped?:boolean}){
-  const formatted=value.toLocaleString('en-US',{minimumFractionDigits:decimals,maximumFractionDigits:decimals,useGrouping:grouped});
-  return <b className="atlas-animated-number">{formatted}</b>;
+  return (
+    <b className="atlas-animated-number" data-grouped={grouped ? "true" : "false"}>
+      <BeAnimatedNumber value={value} decimals={decimals} />
+    </b>
+  );
 }
 
 export function MorphPath({d,...props}:{d:string;fill?:string;stroke?:string;strokeWidth?:string;opacity?:string;className?:string}){

@@ -16,7 +16,7 @@ import { BeAccordion } from '@/components/motion/BeAccordion';
 import { BeScrollReveal } from '@/components/motion/BeScrollReveal';
 import TestsHubInteractive from '@/components/hubs/TestsHubInteractive';
 import { getActivePartnersBySlot } from '@/config/partners';
-import { faqPageSchema, medicalWebPageSchema, pageMetadata } from '@/lib/seo';
+import { breadcrumbListSchema, faqPageSchema, medicalWebPageSchema, pageMetadata } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -84,6 +84,10 @@ const structuredData = [
     reviewerId: 'andrei-ilnitski',
   }),
   faqPageSchema(faqItems),
+  breadcrumbListSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Lab Tests', path },
+  ]),
 ];
 
 export default function TestsHubPage() {
