@@ -163,18 +163,20 @@ export default function AiBloodTestGuidePage() {
           </ArticleTakeawayBox>
 
           <h2 id="what-ai-does-well">Where AI helps vs. where deterministic math wins</h2>
-          <div className="table-scroll">
-            <table>
-              <thead>
-                <tr><th>Task</th><th>Best tool</th><th>Why</th></tr>
-              </thead>
-              <tbody>
-                <tr><td><strong>Ratios &amp; equations</strong> (PhenoAge, eGFR, HOMA-IR, TG/HDL)</td><td>Browser-only calculators</td><td>Exact formulas, zero hallucination, numbers stay on device</td></tr>
-                <tr><td><strong>Glossary &amp; visit prep questions</strong></td><td>AI assistant (no PII)</td><td>Turns abbreviations like RDW-CV or uACR into plain English</td></tr>
-                <tr><td><strong>Checking research claims</strong></td><td>PubMed-grounded Evidence Copilot</td><td>Validates live abstracts instead of guessing journal citations</td></tr>
-                <tr><td><strong>Diagnosis &amp; treatment decisions</strong></td><td>Your licensed clinician</td><td>Accounts for exam, medications, symptoms, and prior labs</td></tr>
-              </tbody>
-            </table>
+          <div className="article-table-wrap">
+            <div className="article-table-scroll" tabIndex={0} role="region" aria-label="AI vs deterministic lab math comparison table">
+              <table>
+                <thead>
+                  <tr><th>Task</th><th>Best tool</th><th>Why</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Ratios &amp; equations</strong> (PhenoAge, eGFR, HOMA-IR, TG/HDL)</td><td>Browser-only calculators</td><td>Exact formulas, zero hallucination, numbers stay on device</td></tr>
+                  <tr><td><strong>Glossary &amp; visit prep questions</strong></td><td>AI assistant (no PII)</td><td>Turns abbreviations like RDW-CV or uACR into plain English</td></tr>
+                  <tr><td><strong>Checking research claims</strong></td><td>PubMed-grounded Evidence Copilot</td><td>Validates live abstracts instead of guessing journal citations</td></tr>
+                  <tr><td><strong>Diagnosis &amp; treatment decisions</strong></td><td>Your licensed clinician</td><td>Accounts for exam, medications, symptoms, and prior labs</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <h2 id="common-failure-modes">Three documented failure modes on lab panels</h2>

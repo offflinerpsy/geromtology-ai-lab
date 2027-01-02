@@ -336,5 +336,28 @@
       "https://pubmed.ncbi.nlm.nih.gov/37337480/",
       "https://pubmed.ncbi.nlm.nih.gov/38626948/"
     ]
+  },
+  {
+    "path": "/articles/triglyceride-to-hdl-ratio-explained",
+    "name": "Triglyceride-to-HDL ratio explained: US mg/dL cutoffs and ApoB context",
+    "summary": "How to read the TG/HDL ratio in US mg/dL units vs. SI mmol/L, insulin resistance cutoffs, and why ApoB still adds risk precision (PMID 16054467, 22449634, 26791067, 22453571).",
+    "published": "2027-01-02T00:00:00Z",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/16054467/",
+      "https://pubmed.ncbi.nlm.nih.gov/22449634/",
+      "https://pubmed.ncbi.nlm.nih.gov/26791067/",
+      "https://pubmed.ncbi.nlm.nih.gov/22453571/"
+    ]
+  },
+  {
+    "path": "/articles/posture-and-back-strength-after-50",
+    "name": "Back and posture strength after 50: evidence-based training for upright mobility",
+    "summary": "SHEAF randomized trial on spine-strengthening exercise for hyperkyphosis, ESPEN protein guidance (1.0–1.2 g/kg/day), and three joint-friendly resistance-band movements (PMID 28689306, 20511692, 24814383).",
+    "published": "2027-01-02T00:00:00Z",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/28689306/",
+      "https://pubmed.ncbi.nlm.nih.gov/20511692/",
+      "https://pubmed.ncbi.nlm.nih.gov/24814383/"
+    ]
   }
 ]

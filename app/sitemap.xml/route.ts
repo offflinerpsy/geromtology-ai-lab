@@ -56,6 +56,8 @@ export const publicPaths = [...new Set([
   '/articles/copper-peptides-for-skin',
   '/articles/ferritin-normal-range',
   '/articles/ai-blood-test-interpretation',
+  '/articles/triglyceride-to-hdl-ratio-explained',
+  '/articles/posture-and-back-strength-after-50',
   '/tools',
   '/tools/phenoage',
   '/tools/study-planner',

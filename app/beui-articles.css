@@ -539,19 +539,29 @@
   box-shadow: 0 6px 24px -16px rgba(20, 38, 52, 0.12);
 }
 
-.article-editorial .article-table-scroll {
+.article-editorial .article-table-scroll,
+.article-editorial .table-scroll {
   width: 100%;
   max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
 
-.article-editorial .article-table-scroll:focus-visible {
+.article-editorial .table-scroll {
+  margin: 24px 0 32px;
+  border-radius: 14px;
+  border: 1px solid #d2d7d6;
+  background: #faf9f6;
+}
+
+.article-editorial .article-table-scroll:focus-visible,
+.article-editorial .table-scroll:focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: -2px;
 }
 
-.article-editorial .article-table-wrap table {
+.article-editorial .article-table-wrap table,
+.article-editorial .table-scroll table {
   border-collapse: collapse;
   width: 100%;
   min-width: 600px;
@@ -559,7 +569,8 @@
   margin: 0;
 }
 
-.article-editorial .article-table-wrap thead th {
+.article-editorial .article-table-wrap thead th,
+.article-editorial .table-scroll thead th {
   background: #f0efe9;
   border-bottom: 1px solid #d5dad9;
   padding: 14px 18px;
@@ -573,7 +584,9 @@
 }
 
 .article-editorial .article-table-wrap tbody th,
-.article-editorial .article-table-wrap tbody td {
+.article-editorial .article-table-wrap tbody td,
+.article-editorial .table-scroll tbody th,
+.article-editorial .table-scroll tbody td {
   padding: 16px 18px;
   border-bottom: 1px solid #e1e4e2;
   font-size: 0.95rem;

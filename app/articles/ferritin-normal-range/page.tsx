@@ -169,18 +169,20 @@ export default function FerritinNormalRangePage() {
           </p>
 
           <h2 id="us-range-table">US lab ferritin context table (ng/mL = µg/L)</h2>
-          <div className="table-scroll">
-            <table>
-              <thead>
-                <tr><th>Ferritin (ng/mL)</th><th>Context in non-inflamed adults</th><th>What clinicians pair with it</th></tr>
-              </thead>
-              <tbody>
-                <tr><td><strong>Below 15 ng/mL</strong></td><td>Consistent with iron deficiency</td><td>CBC (MCV, RDW, hemoglobin), source evaluation</td></tr>
-                <tr><td><strong>15 to 29 ng/mL</strong></td><td>Low / depleted iron stores</td><td>Transferrin saturation, symptoms, menstrual/GI history</td></tr>
-                <tr><td><strong>30 to 150 ng/mL</strong></td><td>Common adult reserve range</td><td>Compare against prior trend &amp; hs-CRP</td></tr>
-                <tr><td><strong>Above lab upper limit</strong></td><td>Inflammation, liver injury, alcohol, or iron overload</td><td>Transferrin saturation, hs-CRP, ALT/AST</td></tr>
-              </tbody>
-            </table>
+          <div className="article-table-wrap">
+            <div className="article-table-scroll" tabIndex={0} role="region" aria-label="US lab ferritin context table">
+              <table>
+                <thead>
+                  <tr><th>Ferritin (ng/mL)</th><th>Context in non-inflamed adults</th><th>What clinicians pair with it</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Below 15 ng/mL</strong></td><td>Consistent with iron deficiency</td><td>CBC (MCV, RDW, hemoglobin), source evaluation</td></tr>
+                  <tr><td><strong>15 to 29 ng/mL</strong></td><td>Low / depleted iron stores</td><td>Transferrin saturation, symptoms, menstrual/GI history</td></tr>
+                  <tr><td><strong>30 to 150 ng/mL</strong></td><td>Common adult reserve range</td><td>Compare against prior trend &amp; hs-CRP</td></tr>
+                  <tr><td><strong>Above lab upper limit</strong></td><td>Inflammation, liver injury, alcohol, or iron overload</td><td>Transferrin saturation, hs-CRP, ALT/AST</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <InlineToolCTA

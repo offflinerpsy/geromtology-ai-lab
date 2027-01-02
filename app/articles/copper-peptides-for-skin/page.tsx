@@ -199,17 +199,19 @@ export default function CopperPeptidesGuidePage() {
             ctaLabel="Inspect Skin Barrier in 3D Atlas"
             ctaHref="/atlas"
           />
-          <div className="table-scroll">
-            <table>
-              <thead>
-                <tr><th>Active</th><th>Primary evidence tier</th><th>Role in routine</th><th>Typical irritation risk</th></tr>
-              </thead>
-              <tbody>
-                <tr><td><strong>Daily broad-spectrum SPF 30+</strong></td><td>Strong long-term human prevention trials</td><td>Primary UV photoaging defense</td><td>Low (formula-dependent)</td></tr>
-                <tr><td><strong>Topical retinoids (retinol / tretinoin)</strong></td><td>Strong randomized human trials</td><td>Cell turnover &amp; fine lines</td><td>Moderate to high at start</td></tr>
-                <tr><td><strong>Copper tripeptide-1 (GHK-Cu)</strong></td><td>Gene/cell data + small cosmetic studies</td><td>Optional gentle serum</td><td>Generally low</td></tr>
-              </tbody>
-            </table>
+          <div className="article-table-wrap">
+            <div className="article-table-scroll" tabIndex={0} role="region" aria-label="Evidence level comparison table">
+              <table>
+                <thead>
+                  <tr><th>Active</th><th>Primary evidence tier</th><th>Role in routine</th><th>Typical irritation risk</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Daily broad-spectrum SPF 30+</strong></td><td>Strong long-term human prevention trials</td><td>Primary UV photoaging defense</td><td>Low (formula-dependent)</td></tr>
+                  <tr><td><strong>Topical retinoids (retinol / tretinoin)</strong></td><td>Strong randomized human trials</td><td>Cell turnover &amp; fine lines</td><td>Moderate to high at start</td></tr>
+                  <tr><td><strong>Copper tripeptide-1 (GHK-Cu)</strong></td><td>Gene/cell data + small cosmetic studies</td><td>Optional gentle serum</td><td>Generally low</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <InlineToolCTA

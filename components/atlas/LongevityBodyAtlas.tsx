@@ -29,6 +29,7 @@ const SYSTEMS: AtlasSystem[] = [
     keyMarkers: ['TG/HDL ratio (mg/dL)', 'Non-HDL cholesterol', 'Lp(a) (mg/dL vs nmol/L)', 'hs-CRP (mg/L)'],
     links: [
       { label: 'TG/HDL Ratio Calculator', href: '/calculators/triglyceride-hdl-ratio' },
+      { label: 'TG/HDL Ratio Guide', href: '/articles/triglyceride-to-hdl-ratio-explained' },
       { label: 'Non-HDL Calculator', href: '/calculators/non-hdl-cholesterol-calculator' },
       { label: 'Lp(a) Test Guide', href: '/articles/lipoprotein-a-test' },
     ],
@@ -88,6 +89,7 @@ const SYSTEMS: AtlasSystem[] = [
     keyMarkers: ['Daily protein (g/kg)', 'Grip strength', 'SARC-F reflection'],
     links: [
       { label: 'Protein Intake Calculator', href: '/calculators/protein-intake-calculator' },
+      { label: 'Back & Posture Strength 50+', href: '/articles/posture-and-back-strength-after-50' },
       { label: 'Balance Exercises 50+', href: '/articles/balance-exercises-for-seniors' },
       { label: 'Strength After 80', href: '/articles/strength-training-after-80' },
     ],
@@ -113,7 +115,7 @@ export default function LongevityBodyAtlas() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [selectedId, setSelectedId] = useState<AtlasSystemId>('heart');
   const [exploded, setExploded] = useState(false);
-  const [zoom, setZoom] = useState(7.4);
+  const [zoom, setZoom] = useState(9.8);
   const [webglError, setWebglError] = useState(false);
 
   const selectedRef = useRef<AtlasSystemId>(selectedId);
@@ -149,7 +151,7 @@ export default function LongevityBodyAtlas() {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(36, w / h, 0.1, 60);
-    camera.position.set(0, 0.25, zoomRef.current);
+    camera.position.set(0, 0.1, zoomRef.current);
 
     scene.add(new THREE.HemisphereLight(0xdcebf2, 0x152028, 1.25));
     const key = new THREE.DirectionalLight(0xfff7ea, 2.4);
@@ -332,7 +334,7 @@ export default function LongevityBodyAtlas() {
       root.rotation.y += (rotY - root.rotation.y) * 0.14;
       root.rotation.x += (rotX - root.rotation.x) * 0.14;
       camera.position.z += (zoomRef.current - camera.position.z) * 0.14;
-      camera.lookAt(0, -0.05, 0);
+      camera.lookAt(0, -0.18, 0);
 
       const ex = explodedRef.current ? 1 : 0;
       const sel = selectedRef.current;
@@ -413,8 +415,8 @@ export default function LongevityBodyAtlas() {
               Zoom
               <input
                 type="range"
-                min={5.2}
-                max={10.2}
+                min={6.0}
+                max={12.0}
                 step={0.2}
                 value={zoom}
                 onChange={(e) => setZoom(Number(e.target.value))}

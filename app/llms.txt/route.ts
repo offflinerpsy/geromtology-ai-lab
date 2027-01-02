@@ -52,6 +52,8 @@ ${Object.values(calculators).map(c => `- [${c.name}](${SITE_ORIGIN}${c.path}): $
 - [Copper Peptides (GHK-Cu) for Skin: Human Evidence & Limits](${SITE_ORIGIN}/articles/copper-peptides-for-skin): Reviews GHK-Cu gene-expression and laboratory collagen findings alongside SPF and retinoid evidence tiers (PMID 29986520, PMID 22666519, PMID 31809714).
 - [Ferritin Normal Range: US Lab Units, Low vs. High Causes](${SITE_ORIGIN}/articles/ferritin-normal-range): Explains serum ferritin ng/mL (µg/L) iron-reserve tiers and how acute inflammation falsely elevates ferritin (PMID 18835072, PMID 20304033, PMID 9028338).
 - [AI Blood Test Interpretation: Safe Prompts, Errors & Citations](${SITE_ORIGIN}/articles/ai-blood-test-interpretation): Safe workflow combining browser-only calculators with grounded PubMed AI, unit-swap traps, and citation-hallucination audits (PMID 37679503, PMID 37337480, PMID 38626948).
+- [TG/HDL Ratio Explained: US Cutoffs, Units & ApoB Context](${SITE_ORIGIN}/articles/triglyceride-to-hdl-ratio-explained): Explains US mg/dL vs. SI mmol/L TG/HDL cutoffs, insulin resistance sensitivity limits, and why ApoB adds precision (PMID 16054467, PMID 22449634, PMID 26791067, PMID 22453571).
+- [Back & Posture Strength After 50: Evidence & 3 Core Movements](${SITE_ORIGIN}/articles/posture-and-back-strength-after-50): Summarizes the SHEAF kyphosis RCT, ESPEN protein guidance (1.0–1.2 g/kg/day), and three joint-friendly resistance-band movements (PMID 28689306, PMID 20511692, PMID 24814383).
 
 ## Medical Oversight & Editorial Standards
 
