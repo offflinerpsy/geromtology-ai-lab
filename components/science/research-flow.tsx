@@ -122,14 +122,14 @@ function EvidenceCopilotLive() {
         })}
       </div>
 
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="popLayout" initial={false}>
         <motion.div
           key={active.id}
           className="copilot-live-pipeline"
-          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
+          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+          exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -4 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
         >
           <article className="copilot-stage-card">
             <header className="copilot-stage-head">

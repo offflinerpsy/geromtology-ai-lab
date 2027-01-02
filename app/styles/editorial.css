@@ -542,9 +542,7 @@ footer.global-footer.footer-slim {
 .footer-trust-copy strong {
   font: 600 0.78rem/1.25 var(--font-sans);
   color: #eef3f5;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: break-word;
 }
 
 .footer-trust-copy span {
@@ -560,7 +558,8 @@ footer.global-footer.footer-slim {
 
 @media (max-width: 640px) {
   .footer-trust-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
+    gap: 8px;
   }
 }
 

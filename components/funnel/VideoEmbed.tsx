@@ -32,7 +32,11 @@ export default function VideoEmbed({
 }: VideoEmbedProps) {
   const [activated, setActivated] = useState(false);
 
-  const safeThumbnail = thumbnailUrl ?? `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`;
+  const safeThumbnail =
+    thumbnailUrl ??
+    (orientation === "portrait"
+      ? `https://i.ytimg.com/vi/${youtubeId}/oardefault.jpg`
+      : `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`);
   const embedUrl = `https://www.youtube-nocookie.com/embed/${youtubeId}?rel=0`;
   const watchUrl =
     orientation === "portrait"
@@ -67,7 +71,13 @@ export default function VideoEmbed({
       onClick={() => setActivated(true)}
       aria-label={`Play video: ${title}`}
     >
-      <img src={safeThumbnail} alt={title} width="480" height="360" loading="lazy" />
+      <img
+        src={safeThumbnail}
+        alt={title}
+        width={orientation === "portrait" ? 1080 : 480}
+        height={orientation === "portrait" ? 1920 : 360}
+        loading={orientation === "portrait" ? "eager" : "lazy"}
+      />
       <span className="funnel-video-scrim" aria-hidden="true" />
       <span className="funnel-video-play" aria-hidden="true">
         <Play size={20} fill="currentColor" strokeWidth={1.5} />
