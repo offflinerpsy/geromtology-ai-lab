@@ -17,8 +17,79 @@
 .shelf li a {display:block; padding-block:10px; line-height:1.55}
 .shelf a:is(:hover,:focus-visible) :is(h3), .shelf li a:is(:hover,:focus-visible) {text-decoration:underline; text-underline-offset:4px}
 .shelf :is(summary,a):focus-visible {outline:2px solid #29566d; outline-offset:4px}
+
+.recentShelf {
+  background: transparent;
+  border-bottom: 0;
+  padding-block: 42px 24px;
+}
+.recentShelf h2 {
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  letter-spacing: -0.03em;
+  margin-bottom: 18px;
+}
+.recentGrid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  margin: 0 !important;
+}
+.recentCard {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  height: 100%;
+  padding: 18px 20px !important;
+  border-radius: 14px;
+  border: 1px solid #d5dad9;
+  background: #faf9f6;
+  color: #182026;
+  text-decoration: none !important;
+  box-shadow: 0 4px 16px -14px rgba(20, 38, 52, 0.14);
+  transition-property: border-color, background-color, transform, box-shadow;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+.recentCard:hover,
+.recentCard:focus-visible {
+  border-color: #29566d;
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -18px rgba(20, 38, 52, 0.24);
+  text-decoration: none !important;
+}
+.recentCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.recentCopy small {
+  font: 600 0.72rem/1.2 var(--font-sans);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #485e68;
+}
+.recentCopy span {
+  font: 550 0.98rem/1.38 var(--font-display);
+  letter-spacing: -0.015em;
+  color: #182026;
+}
+.recentArrow {
+  flex: 0 0 auto;
+  color: #485e68;
+  transition-property: color, transform;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+.recentCard:hover .recentArrow {
+  color: #29566d;
+  transform: translate(2px, -2px);
+}
+
 @media(max-width:800px) {
-  .latest, .shelf ul {grid-template-columns:1fr}
+  .latest, .shelf ul, .recentGrid {grid-template-columns:1fr !important}
   .latest a, .latest a:only-child {display:grid; grid-template-columns:30% 1fr; gap:5%; align-items:start}
   .latest small {margin-top:0; font-size:.9rem}
   .latest h3 {font-size:1.1rem}

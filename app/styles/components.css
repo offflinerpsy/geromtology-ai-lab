@@ -833,6 +833,133 @@ body:has(.header-nojs) :is(.product-intro,.inner-page .page-hero){padding-top:45
   margin: 8px 0 0;
   font: 400 0.82rem/1.5 var(--font-sans);
 }
+.funnel-video-showcase {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  margin: 26px 0;
+  padding: 22px;
+  border-radius: 18px;
+  border: 1px solid #d2d7d6;
+  background: #faf9f6;
+  box-shadow: 0 10px 28px -20px rgba(20, 38, 52, 0.16);
+}
+.funnel-video-portrait-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0d161b;
+  border: 1px solid rgba(20, 32, 40, 0.18);
+  box-shadow: 0 16px 36px -22px rgba(10, 19, 25, 0.5);
+}
+.funnel-video-portrait-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.funnel-video-companion {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.funnel-video-badge {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e1efe9;
+  color: #1d5742;
+  font: 700 0.7rem/1.2 var(--font-sans);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.funnel-video-companion-title {
+  margin: 0;
+  font: 600 clamp(1.18rem, 1.8vw, 1.45rem)/1.28 var(--font-display);
+  letter-spacing: -0.02em;
+  color: #142028;
+}
+.funnel-video-companion-desc {
+  margin: 0;
+  font: 400 0.94rem/1.6 var(--font-sans);
+  color: #3f4d57;
+}
+.funnel-video-highlights {
+  list-style: none;
+  margin: 4px 0 6px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.funnel-video-highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font: 500 0.88rem/1.45 var(--font-sans);
+  color: #1d2b34;
+}
+.funnel-video-highlights svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: #216e54;
+}
+.funnel-video-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+.funnel-video-btn-primary,
+.funnel-video-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font: 600 0.84rem/1.2 var(--font-sans);
+  text-decoration: none;
+  transition-property: background-color, border-color, color;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+.funnel-video-btn-primary {
+  background: #142028;
+  color: #ffffff;
+  border: 1px solid #142028;
+}
+.funnel-video-btn-primary:hover,
+.funnel-video-btn-primary:focus-visible {
+  background: #243845;
+  color: #ffffff;
+}
+.funnel-video-btn-secondary {
+  background: #ffffff;
+  color: #182026;
+  border: 1px solid #c9d2d4;
+}
+.funnel-video-btn-secondary:hover,
+.funnel-video-btn-secondary:focus-visible {
+  border-color: #29566d;
+  color: #142028;
+}
+@media (max-width: 720px) {
+  .funnel-video-showcase {
+    grid-template-columns: 1fr;
+    justify-items: start;
+    gap: 18px;
+    padding: 18px;
+  }
+  .funnel-video-portrait-frame {
+    max-width: 240px;
+    margin-inline: auto;
+  }
+}
 
 /* Header & Footer 4-group / 3-column adjustments */
 .shared-header .header-laboratory {

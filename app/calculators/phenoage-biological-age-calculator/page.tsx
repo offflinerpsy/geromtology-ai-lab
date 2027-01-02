@@ -261,23 +261,46 @@ export default function PhenoAgeCalculatorPage() {
                 <table>
                   <thead>
                     <tr>
-                      <th scope="col">Marker</th>
-                      <th scope="col">System reflected</th>
-                      <th scope="col">Typical US lab panel</th>
-                      <th scope="col">US unit vs. SI unit</th>
-                      <th scope="col">Why it moves</th>
+                      <th scope="col">Biomarker</th>
+                      <th scope="col">US Lab Panel</th>
+                      <th scope="col">US Unit vs. SI Conversion</th>
+                      <th scope="col">Why It Moves PhenoAge</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {biomarkerRows.map((row) => (
-                      <tr key={row.marker}>
-                        <th scope="row">{row.marker}</th>
-                        <td>{row.system}</td>
-                        <td>{row.panel}</td>
-                        <td>{row.units}</td>
-                        <td>{row.moves}</td>
-                      </tr>
-                    ))}
+                    {biomarkerRows.map((row) => {
+                      const panelTag = row.panel.startsWith('CMP')
+                        ? 'cmp'
+                        : row.panel.startsWith('CBC')
+                          ? 'cbc'
+                          : 'crp';
+                      const [usPart, siPart] = row.units.split(' · ');
+                      return (
+                        <tr key={row.marker}>
+                          <th scope="row">
+                            <span className="biomarker-name">{row.marker}</span>
+                            <span className="biomarker-system">{row.system}</span>
+                          </th>
+                          <td>
+                            <span className={`lab-panel-pill lab-panel-${panelTag}`}>
+                              {row.panel.split(' (')[0]}
+                            </span>
+                            {row.panel.includes('(') ? (
+                              <span className="lab-panel-note">
+                                {row.panel.slice(row.panel.indexOf('(') + 1, row.panel.lastIndexOf(')'))}
+                              </span>
+                            ) : null}
+                          </td>
+                          <td>
+                            <div className="lab-unit-pair">
+                              <span className="lab-unit-us">{usPart}</span>
+                              {siPart ? <span className="lab-unit-si">{siPart}</span> : null}
+                            </div>
+                          </td>
+                          <td>{row.moves}</td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>
@@ -330,6 +353,12 @@ export default function PhenoAgeCalculatorPage() {
               description="A concise breakdown of Levine et al. (2018) clinical PhenoAge, the nine routine blood biomarkers it uses, and why a single blood draw is a risk estimate rather than a personal clock."
               uploadDate="2026-12-18"
               articleUrl="https://gerontology.app/articles/phenoage-biological-age"
+              orientation="portrait"
+              highlights={[
+                'Explains all 9 biomarkers from routine CBC, CMP & hs-CRP orders',
+                'Flags the #1 unit mistake: Quest/Labcorp mg/L vs. formula mg/dL',
+                'Clarifies risk-equivalent snapshot vs. DNA methylation pace',
+              ]}
             />
           </section>
 

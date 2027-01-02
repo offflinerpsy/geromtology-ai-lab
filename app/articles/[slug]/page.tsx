@@ -2,6 +2,7 @@ import Link from '@/components/site/research-link';
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
 import ArticleReadingProgress from '@/components/editorial/ArticleReadingProgress';
 import ArticleToc from '@/components/editorial/ArticleToc';
+import BeFaqAccordion from '@/components/hubs/BeFaqAccordion';
 import GuideSocialBridge from '@/components/editorial/GuideSocialBridge';
 import ArticleFunnelStack from '@/components/funnel/ArticleFunnelStack';
 import sheet from '@/app/articles/grip-strength-test/article.module.css';
@@ -175,8 +176,12 @@ function Article({story: a}: {story: Story}) {
             {section.blocks.map((block,i)=><Content key={i} block={block} id={id}/>)}
           </section>)}
           <section className="article-section" id={id+'-faq'}>
-            <h2>Questions and answers</h2>
-            {a.faq.map(([q,answer])=><details key={q} className={styles.faq}><summary>{q}</summary><p>{text(answer,id)}</p></details>)}
+            <h2>Frequently asked questions</h2>
+            <BeFaqAccordion
+              items={a.faq.map(([question, answer]) => ({ question, answer }))}
+              defaultOpenId={null}
+              className="calc-faq-accordion"
+            />
           </section>
           <aside className={sheet.check} aria-label="Next steps">
             <p className={styles.nextStep}>{cta[2]}</p>
