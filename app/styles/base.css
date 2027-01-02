@@ -484,10 +484,12 @@ html {scroll-padding-top: 112px;}
 /* --- 2.3 Cellular Hero Animation (from hero-animation.css) --- */
 /* Original artwork, crop and static fallback remain intact. */
 .hero-art-live {--hero-art-opacity: 1;will-change: auto;pointer-events: none;}
-.hero-art-live > img, .hero-cellular-canvas {transition: opacity 1s cubic-bezier(.22,.61,.36,1);}
-.hero-cellular-canvas {position: absolute;inset: 0;width: 100%;height: 100%;display: block;opacity: 0;pointer-events: none;}
+.hero-art-live > img, .hero-cellular-canvas, .hero-cinema-video {transition: opacity 0.9s cubic-bezier(.22,.61,.36,1);}
+.hero-cellular-canvas, .hero-cinema-video {position: absolute;inset: 0;width: 100%;height: 100%;display: block;opacity: 0;pointer-events: none;}
+.hero-cinema-video {object-fit: cover;object-position: 64% center;}
 .hero-art-live[data-ready="true"] > img {opacity: 0;}
-.hero-art-live[data-ready="true"] .hero-cellular-canvas {opacity: var(--hero-art-opacity);}
+.hero-art-live[data-ready="true"] .hero-cellular-canvas,
+.hero-art-live[data-ready="true"] .hero-cinema-video {opacity: var(--hero-art-opacity);}
 .hero-art-meta {display: flex;flex-direction: column;align-items: flex-end;gap: 3px;min-height: 67.5px;}
 .hero-animated .hero-bottom {z-index: 2;}
 .hero-motion-control {appearance: none;border: 0;background: transparent;color: #dadad9;font: inherit;font-size: .875rem;letter-spacing: 0;line-height: 1.5;min-height: 44px;padding: 4px 0;cursor: pointer;position: relative;}
@@ -501,7 +503,7 @@ html {scroll-padding-top: 112px;}
   .hero-animated .hero-bottom > .art-label {max-width: 115px;}
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-cellular-canvas, .hero-motion-control {display: none !important;}
+  .hero-cellular-canvas, .hero-cinema-video, .hero-motion-control {display: none !important;}
   .hero-art-live > img {transition: none !important;}
   .hero-art-live[data-ready="true"] > img {opacity: var(--hero-art-opacity);}
 }

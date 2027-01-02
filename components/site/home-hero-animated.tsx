@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Activity, ArrowUpRight, FlaskConical, Home } from "lucide-react";
 import { BeButton } from "@/components/motion/BeButton";
-import type { CellularHeroController } from "@/lib/cellular-hero";
 import { DocumentLink as Link } from "./research-link";
 
 const quickDecisions = [
@@ -28,68 +27,91 @@ const quickDecisions = [
 ];
 
 export default function HomeHeroAnimated() {
-  const artRef = useRef<HTMLDivElement>(null);
-  const imageRef = useRef<HTMLImageElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const controllerRef = useRef<CellularHeroController | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [motionEnabled, setMotionEnabled] = useState(true);
+  const [videoReady, setVideoReady] = useState(false);
 
   useEffect(() => {
-    const root = artRef.current;
-    const image = imageRef.current;
-    const canvas = canvasRef.current;
-    if (!root || !image || !canvas) return;
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let disposed = false;
-    let loading = false;
-    const initialize = async () => {
-      if (disposed || loading || controllerRef.current || media.matches) return;
-      loading = true;
-      try {
-        const [{ mountCellularHero }] = await Promise.all([
-          import("@/lib/cellular-hero"),
-          image.decode(),
-        ]);
-        if (disposed || media.matches) return;
-        controllerRef.current = mountCellularHero(root, image, canvas, () => {});
-      } catch {
-        if (!disposed) {
-          root.dataset.animationState = "static";
-          root.dataset.ready = "false";
-        }
-      } finally {
-        loading = false;
+    const syncMotion = () => {
+      const allowed = !media.matches;
+      setMotionEnabled(allowed);
+      const vid = videoRef.current;
+      if (!vid) return;
+      if (!allowed) {
+        vid.pause();
+        setVideoReady(false);
+      } else {
+        void vid.play().catch(() => {});
       }
     };
-    media.addEventListener("change", initialize);
-    void initialize();
+    syncMotion();
+    media.addEventListener("change", syncMotion);
+
+    const section = sectionRef.current;
+    let observer: IntersectionObserver | null = null;
+    if (section && "IntersectionObserver" in window) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          const vid = videoRef.current;
+          if (!vid) return;
+          const visible = entries.some((e) => e.isIntersecting);
+          if (visible && !media.matches) {
+            void vid.play().catch(() => {});
+          } else {
+            vid.pause();
+          }
+        },
+        { threshold: 0.05 },
+      );
+      observer.observe(section);
+    }
+
     return () => {
-      disposed = true;
-      media.removeEventListener("change", initialize);
-      controllerRef.current?.destroy();
-      controllerRef.current = null;
+      media.removeEventListener("change", syncMotion);
+      observer?.disconnect();
     };
   }, []);
 
   return (
     <section
+      ref={sectionRef}
       className="hero hero-animated hero-beui"
       id="top"
       aria-labelledby="hero-title"
     >
-      <div className="hero-art hero-art-live" ref={artRef} aria-hidden="true">
+      <div
+        className="hero-art hero-art-live"
+        data-ready={motionEnabled && videoReady ? "true" : "false"}
+        data-animation-state={motionEnabled && videoReady ? "playing" : "static"}
+        aria-hidden="true"
+      >
         <img
-          ref={imageRef}
-          src="/images/cellular-hero.webp"
+          src="/images/hero-longevity-poster.webp"
           alt=""
           fetchPriority="high"
-          width="1672"
-          height="941"
+          width="1600"
+          height="900"
         />
-        <canvas
-          ref={canvasRef}
-          className="hero-cellular-canvas"
-          aria-hidden="true"
-        />
+        {motionEnabled ? (
+          <video
+            ref={videoRef}
+            className="hero-cinema-video"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster="/images/hero-longevity-poster.webp"
+            onCanPlay={() => setVideoReady(true)}
+            onPlaying={() => setVideoReady(true)}
+            aria-hidden="true"
+          >
+            <source src="/videos/hero-longevity.webm" type="video/webm" />
+            <source src="/videos/hero-longevity.mp4" type="video/mp4" />
+          </video>
+        ) : null}
       </div>
       <div className="hero-shade" aria-hidden="true" />
 
